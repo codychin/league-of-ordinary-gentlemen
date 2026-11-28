@@ -11,5 +11,6 @@ export default async function TransactionFeed() {
   }
   const wire = getTransactionWire(edition);
   if (!wire.fresh) return <div className="parodyNote">CURRENT TRANSACTIONS ARE TEMPORARILY UNAVAILABLE.</div>;
+  if (!wire.transactions.length) return <div className="parodyNote">NO RECENT COMPLETED TRANSACTIONS.</div>;
   return <SchefterTransactionFeed transactions={wire.transactions} maxItems={20}/>;
 }

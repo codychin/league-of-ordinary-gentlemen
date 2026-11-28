@@ -12,7 +12,7 @@ const edition = (transactions, created_at = '2026-11-28T17:58:00.000Z') => ({
   league: { provider: 'yahoo', provider_league_key: '470.l.1' },
   snapshots: {
     rosters: {data:{data:[{teamKey:'470.l.1.t.2',teamName:'Our team'}]}},
-    transactions: {created_at,data:{data:{platform:'yahoo',league_id:'470.l.1',transactions}}},
+    transactions: {created_at,data:{success:true,data:{platform:'yahoo',league_id:'470.l.1',transactions}}},
   },
 });
 test('wire sorts newest first and rejects failed, unrecognized and wrong-league rows', () => {
@@ -44,4 +44,18 @@ test('ESPN roster IDs join exclusively against the authenticated edition roster'
   e.snapshots.transactions.data.data.league_id = '310731';
   e.snapshots.rosters.data.data = [{teamId:1,teamName:'Chosen Ones'}];
   assert.equal(getTransactionWire(e, now).transactions[0].team, 'Chosen Ones');
+});
+
+test('an unsuccessful provider observation cannot make embedded rows public', () => {
+  const e = edition([transaction]);
+  e.snapshots.transactions.data.success = false;
+  assert.deepEqual(getTransactionWire(e, now), {fresh:false,transactions:[]});
+  delete e.snapshots.transactions.data.success;
+  assert.deepEqual(getTransactionWire(e, now), {fresh:false,transactions:[]});
+});
+test('recent observation keeps fresh moves, not old or future rows', () => {
+  const old = {...transaction, transaction_id:'470.l.1.tr.old', date:'2026-10-14', timestamp:Date.parse('2026-10-14T09:00:00Z')};
+  const future = {...transaction, transaction_id:'470.l.1.tr.future', date:'2026-11-29', timestamp:now+86_400_000};
+  assert.deepEqual(getTransactionWire(edition([old,future]), now), {fresh:true,transactions:[]});
+  assert.deepEqual(getTransactionWire(edition([old,transaction,future]),now).transactions.map(row=>row.id), [transaction.transaction_id]);
 });
