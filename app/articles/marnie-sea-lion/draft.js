@@ -1,7 +1,7 @@
 // Direct-link editorial preview; not part of the public article inventory.
 export const seaLionArticle = {
   "section": "MATTERS OF CULTURE • SPORTING LIFE",
-  "title": "What the Hell is this Dude Doing",
+  "title": "What the Hell is this Dude Doing?",
   "date": "NOVEMBER 28, 2026",
   "author": "kells",
   "stagingOnly": true,

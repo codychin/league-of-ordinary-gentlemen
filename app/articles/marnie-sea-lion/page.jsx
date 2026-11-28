@@ -4,7 +4,7 @@ import {seaLionArticle} from './draft'
 import SeaLionHeadlineFrame from './HeadlineFrame'
 
 export const metadata = {
-  title: 'What the Hell is this Dude Doing • The Brief',
+  title: `${seaLionArticle.title} • The Brief`,
   description: seaLionArticle.dek,
   robots: {index: false, follow: false},
 }
