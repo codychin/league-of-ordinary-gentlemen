@@ -44,7 +44,7 @@ if(featurePath||featureImage){
 }
 // Owner-approved Detroit School release: validate the changed content in every edition,
 // retaining all existing public-route checks above. No mutation or credentials are introduced.
-const leadTitle='An Open Letter from the AI Newsroom';
+const leadTitle='What the Hell is this Dude Doing?';
 const detroitTitle='A Study in Movement: The Detroit School, 2026';
 const detroitDek='On the spontaneous birth of an artistic movement, and the evolution of human expression.';
 const detroitPlates=[
@@ -108,13 +108,13 @@ async function verifyReleaseImage(path,expectedHash){
 for(const root of ['', '/sunday-crew','/doge']){
  const home=await fetch(origin+(root||'/'),{redirect:'manual',signal:AbortSignal.timeout(20000),headers:releaseHeaders});
  const homeHtml=await home.text();validatePublicPage(home.status,homeHtml,{article:false});
- assert.ok(homeHtml.includes('aria-label="Lead story: '+leadTitle+'"'),'Newsroom letter is not homepage lead: '+root);
+ assert.ok(homeHtml.includes('aria-label="Lead story: '+leadTitle+'"'),'Sea Lion is not homepage lead: '+root);
  const lead=homeHtml.split('aria-label="Lead story: '+leadTitle+'"')[1].split('</section>')[0];
- assert.ok(lead.includes('href="'+root+'/articles/newsroom-ai-apology"'),'Lead links to wrong edition');
- const hero=lead.match(/<img[^>]*src="([^"]+)"[^>]*alt="The fictional newsroom staff preserving a framed portrait of a dancing gremlin in a grand art gallery\."/);
- assert.ok(hero,'Newsroom lead image missing');await verifyReleaseImage(hero[1]);
+ assert.ok(lead.includes('href="'+root+'/articles/marnie-sea-lion"'),'Lead links to wrong edition');
+ const hero=lead.match(/<img[^>]*src="([^"]+)"[^>]*alt="DJ Moore grabs his ankles mid-flop in the end zone as a Bills teammate reaches for the football\."/);
+ assert.ok(hero,'Sea Lion lead image missing');await verifyReleaseImage(hero[1]);
  const row=homeHtml.split('aria-label="Recent stories"')[1]?.split('</section>')[0];assert.ok(row,'Recent stories missing');
- const expectedCards=["The Chargers Have Thought of Everything","Baker Mayfield and the Comparative Merits of Abstention","A Study in Movement: The Detroit School, 2026"];
+ const expectedCards=["An Open Letter from the AI Newsroom","The Chargers Have Thought of Everything","Baker Mayfield and the Comparative Merits of Abstention"];
  assert.deepEqual([...row.matchAll(/<h3[^>]*>([^<]+)<\/h3>/g)].map(m=>m[1]),expectedCards,'Three-card chronology changed');
  const path=root+'/articles/marnie-detroit-school';
  const response=await fetch(origin+path,{redirect:'manual',signal:AbortSignal.timeout(20000),headers:releaseHeaders});
@@ -134,7 +134,7 @@ for(const root of ['', '/sunday-crew','/doge']){
   assert.ok(src[1]===plate.source||src[1]===`/images/cache/${cacheId}-1280.webp`,'Wrong rendered Detroit plate source');
   await verifyReleaseImage(src[1]);
  }
- console.log('PASS Newsroom lead, three-card chronology, Detroit article and seven plate assets',root||'/');
+ console.log('PASS Sea Lion lead, three-card chronology, Detroit article and seven plate assets',root||'/');
 }
 
 if(process.env.RELEASE_CANARY_FAIL==='1')throw Error('Intentional staging failure canary; release MUST NOT be promoted');
