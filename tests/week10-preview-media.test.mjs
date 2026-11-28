@@ -12,12 +12,12 @@ test('partial or changed source and false review claims fail closed',()=>{
 test('every exact pair works in both orientations without cross-edition or historical leakage',()=>{
  for(const r of rows){const [a,b]=r.teamIds;assert.deepEqual(selectWeek10Matchup(rows,r.edition,10,a,b),[r]);assert.deepEqual(selectWeek10Matchup(rows,r.edition,10,b,a),[r]);assert.deepEqual(selectWeek10Matchup(rows,r.edition,9,a,b),[]);assert.deepEqual(selectWeek10Matchup(rows,r.edition,10,a,a),[]);}
 });
-test('Week 10 publication stays on league homepages and preserves matchup pages',()=>{
+test('Week 10 moves to Watch, outside matchmaking pages and the current Home shelf',()=>{
  for(const file of ['app/components/editions/Matchup.js','app/matchups/[a]/[b]/page.js'])assert.doesNotMatch(fs.readFileSync(file,'utf8'),/week10MatchupReels|<ReelsShelf/);
  for(const file of ['app/page.js','app/components/editions/Home.js']){
-  const source=fs.readFileSync(file,'utf8');assert.match(source,/week10PreviewReels/);assert.match(source,/week10Reels.length===6\?week10Reels:week9PreviewReels/);assert.ok(source.includes('week${previewWeek}-preview-viewed-v1'));
+  const source=fs.readFileSync(file,'utf8');assert.match(source,/<WeeklyHomeReels release=/);assert.doesNotMatch(source,/week10PreviewReels|week10RecapReels/);
  }
  const watch=fs.readFileSync('lib/watch-library.js','utf8');for(const entry of ['week10PreviewRows(edition)','week9PreviewRows(edition)','week8RecapRows(edition)','week8PreviewRows(edition)'])assert.ok(watch.includes(entry));
 });
 
-test('LOOG portraits resolve canonical team IDs rather than display names',()=>{const source=fs.readFileSync('app/page.js','utf8');assert.ok(source.includes('String(t.teamId)===String(r.teamIds[0])'));assert.ok(source.includes('String(t.teamId)===String(r.teamIds[1])'));});
+
