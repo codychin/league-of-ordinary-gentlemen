@@ -80,7 +80,7 @@ export const seaLionArticle = {
     "I don’t blame anybody for wanting to look good on camera. But you can spend an afternoon watching other people’s best six seconds and come away thinking there’s something wrong with the rest of your day. Nobody posts the forty minutes they spent figuring out where to put their hands. After a while you start to think everybody else just knows.",
     "The kid on the desk would have to cut the whole clip to get rid of the part where he looks ridiculous. That’s the clip somebody else sees and decides to make one of their own. It gets as far as a man who’s just scored an NFL touchdown, who already has a highlight any one of those kids could spend his whole life wanting. He could’ve left the camera with that. He gave it the part everybody else would’ve cut. I think his daughter had the right idea.",
     "What the hell are the youth of society doing?",
-    "The Sea Lion, hit it with me."
+    "The Sea Lion. Hit it with me."
   ],
   "dek": "The internet spent years teaching kids how to look effortless. Then one of them showed her dad the Sea Lion."
 }
