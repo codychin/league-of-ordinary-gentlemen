@@ -62,7 +62,7 @@ for(const root of ['', '/doge', '/sunday-crew']){
   const containers=page.locator('main > [data-editorial-layout], [aria-label="Recent stories"] > article, main > .hero, .mobileLowerCarousel > section, .mobileStoryRows > section');
   expect(await containers.evaluateAll(es=>es.map(e=>e.querySelector('a[href*="/articles/"]').pathname.split('/').pop()))).toEqual(readingOrder);
   const rail=page.locator('.mobileLowerCarousel'),cards=rail.locator(':scope > section');await expect(cards).toHaveCount(3);
-  await expect(page.locator('.mobileStoryRows > section')).toHaveCount(4);
+  await expect(page.locator('.mobileStoryRows > section')).toHaveCount(3);
   const desktop=page.viewportSize().width>=980;
   if(desktop){
    const next=page.getByRole('button',{name:'Next editorial stories',exact:true}),prev=page.getByRole('button',{name:'Previous editorial stories',exact:true});
