@@ -43,9 +43,9 @@ test('Week 7 has exactly six authorized packaged recaps per edition',()=>{
   }
  }
 });
-test('Week 7 release binds only homepages; matchup text and historic assets remain separate',()=>{
+test('Week 7 Watch history and written matchup pages stay separate from current Home',()=>{
  const page=read('app/page.js'),config=read('lib/edition-content.js');
- assert.match(page,/week7Reels\('loog'\)/);assert.match(page,/loog-week7-recap-v2/);
+ assert.match(page,/<WeeklyHomeReels release=/);assert.doesNotMatch(page,/week7Reels|loog-week7-recap-v2/);assert.match(read('lib/watch-library.js'),/data\/week7-approved-homepage-media\.json/);
  for(const e of ['sunday-crew','doge']){assert.ok(config.includes(`week7Reels('${e}')`));assert.ok(config.includes(`${e}-week7-recap-v2`));}
  for(const p of ['app/matchups/[a]/[b]/page.js','app/components/editions/Matchup.js'])assert.ok(!read(p).includes('<video'));
 });
