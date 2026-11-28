@@ -1,0 +1,1657 @@
+{
+  "season": 2026,
+  "week": 11,
+  "source": "authenticated Flaim ESPN",
+  "updatedAt": "2026-11-24T09:01:12.196Z",
+  "status": "FINAL",
+  "sourceEvidence": {
+    "source": "authenticated Flaim ESPN",
+    "capturedAt": "2026-11-24T09:01:12.196Z",
+    "season": 2026,
+    "matchupPeriod": 11,
+    "providerCurrentWeek": 11,
+    "corrections": [
+      {
+        "teamId": 1,
+        "previousName": "Kupp Kupp Doubs",
+        "providerName": "Chat GPT's Chosen Ones",
+        "stableSlug": "kupp-doubs"
+      },
+      {
+        "week": 7,
+        "teamId": 1,
+        "opponentTeamId": 6,
+        "previousScore": 135.92,
+        "providerScore": 136.42,
+        "player": "49ers D/ST",
+        "previousPlayerPoints": -2,
+        "providerPlayerPoints": -1.5,
+        "reason": "Provider Week 7 scoring correction; mirrored as team 1 points for and team 6 points against.",
+        "source": "authenticated Flaim ESPN",
+        "retrievedAt": "2026-11-03T09:16:23Z",
+        "evidence": "data/week8-loog-final-evidence.json#week7Correction"
+      },
+      {
+        "week": 1,
+        "teamId": 5,
+        "opponentTeamId": 1,
+        "surface": "homepage Week 1 archive",
+        "previousScore": 130.72,
+        "providerScore": 131.22,
+        "reason": "The homepage archive lagged the authenticated provider and preserved team histories; no season totals changed.",
+        "source": "authenticated Flaim ESPN",
+        "retrievedAt": "2026-11-03T10:29:19Z",
+        "evidence": "data/week8-loog-final-evidence.json#week1DisplayCorrection"
+      },
+      {
+        "edition": "loog",
+        "season": 2026,
+        "week": 8,
+        "teamId": 11,
+        "previousScore": 140.3,
+        "providerScore": 141.05,
+        "retrievedDateUTC": "2026-11-05",
+        "source": "authenticated Flaim ESPN",
+        "changes": [
+          {
+            "teamId": 11,
+            "playerId": "4360761",
+            "playerName": "Michael Wilson",
+            "slot": "WR",
+            "previousPoints": 29.900000000000002,
+            "providerPoints": 30.650000000000002
+          }
+        ]
+      },
+      {
+        "teamId": 11,
+        "previousName": "Lloyd of the Rings",
+        "providerName": "New Team Name",
+        "stableSlug": "lloyd-rings",
+        "retrievedAt": "2026-11-10T09:03:37.891Z",
+        "evidence": "data/week9-loog-final-evidence.json"
+      }
+    ],
+    "rosterCumulativeNote": "Individual starts and points while rostered retained through Week 5; newly appearing players unknown, not zero.",
+    "completedWeek": 11,
+    "edition": "loog",
+    "leagueUuid": "65c573a0-535d-4edf-8332-2522ee13872f",
+    "provider": "espn",
+    "providerLeagueId": "310731",
+    "scoresStandingsRetrievedAt": "2026-11-24T09:01:12.196Z",
+    "scoringPeriod": 11,
+    "status": "FINAL",
+    "path": "data/week11-loog-final-evidence.json",
+    "priorSnapshot": "data/week10-loog-final-evidence.json",
+    "displayCurrentWeek": 11,
+    "runKey": "tuesday-closeout-20261124-week11-0900-loog",
+    "verifiedRosterCount": 12,
+    "allStarterSumsVerified": true,
+    "recordsPFPAReconciled": true,
+    "verifiedStatCorrection": {
+      "week": 11,
+      "teamId": 5,
+      "opponentTeamId": 11,
+      "playerId": "4567104",
+      "slot": "K",
+      "oldPoints": 3.5,
+      "newPoints": 4,
+      "oldScore": 96.26,
+      "newScore": 96.76,
+      "opponentScore": 95.94,
+      "source": "Authenticated Flaim ESPN; verified Nov 26 and rechecked Nov 28",
+      "verifiedFinalSnapshotIds": {
+        "scores": 153,
+        "playerDetails": 5
+      }
+    }
+  },
+  "teams": {
+    "1": {
+      "teamId": 1,
+      "teamName": "Chat GPT's Chosen Ones",
+      "snapshot": {
+        "type": "week",
+        "week": 11,
+        "providerScoringPeriodId": 11
+      },
+      "weeklyPlayers": [
+        {
+          "name": "Christian McCaffrey",
+          "lineupSlot": "RB",
+          "points": 16.4,
+          "playerId": "3117251",
+          "started": true
+        },
+        {
+          "name": "A.J. Brown",
+          "lineupSlot": "Bench",
+          "points": 0,
+          "playerId": "4047646",
+          "started": false
+        },
+        {
+          "name": "Javonte Williams",
+          "lineupSlot": "RB",
+          "points": 26.9,
+          "playerId": "4361579",
+          "started": true
+        },
+        {
+          "name": "DJ Moore",
+          "lineupSlot": "WR",
+          "points": 24.1,
+          "playerId": "3915416",
+          "started": true
+        },
+        {
+          "name": "Jameson Williams",
+          "lineupSlot": "WR",
+          "points": 23.3,
+          "playerId": "4426388",
+          "started": true
+        },
+        {
+          "name": "Jaylen Warren",
+          "lineupSlot": "FLEX",
+          "points": 4.8,
+          "playerId": "4569987",
+          "started": true
+        },
+        {
+          "name": "Josh Jacobs",
+          "lineupSlot": "IR",
+          "points": 0,
+          "playerId": "4047365",
+          "started": false
+        },
+        {
+          "name": "Jalen Coker",
+          "lineupSlot": "FLEX",
+          "points": 9.7,
+          "playerId": "4695883",
+          "started": true
+        },
+        {
+          "name": "Isaiah Likely",
+          "lineupSlot": "TE",
+          "points": 5.5,
+          "playerId": "4361050",
+          "started": true
+        },
+        {
+          "name": "Devaughn Vele",
+          "lineupSlot": "Bench",
+          "points": 13.600000000000001,
+          "playerId": "4569559",
+          "started": false
+        },
+        {
+          "name": "Brenton Strange",
+          "lineupSlot": "Bench",
+          "points": 3.6,
+          "playerId": "4430539",
+          "started": false
+        },
+        {
+          "name": "C.J. Stroud",
+          "lineupSlot": "QB",
+          "points": 24.060000000000002,
+          "playerId": "4432577",
+          "started": true
+        },
+        {
+          "name": "Vikings D/ST",
+          "lineupSlot": "D/ST",
+          "points": -1.5,
+          "playerId": "-16016",
+          "started": true
+        },
+        {
+          "name": "Packers D/ST",
+          "lineupSlot": "Bench",
+          "points": 0,
+          "playerId": "-16009",
+          "started": false
+        },
+        {
+          "name": "Evan McPherson",
+          "lineupSlot": "K",
+          "points": 10,
+          "playerId": "4360234",
+          "started": true
+        },
+        {
+          "name": "Darren Waller",
+          "lineupSlot": "Bench",
+          "points": 8.2,
+          "playerId": "2576925",
+          "started": false
+        },
+        {
+          "name": "49ers D/ST",
+          "lineupSlot": "Bench",
+          "points": 16.5,
+          "playerId": "-16025",
+          "started": false
+        }
+      ]
+    },
+    "2": {
+      "teamId": 2,
+      "teamName": "DarkHorse Danir",
+      "snapshot": {
+        "type": "week",
+        "week": 11,
+        "providerScoringPeriodId": 11
+      },
+      "weeklyPlayers": [
+        {
+          "name": "Jahmyr Gibbs",
+          "lineupSlot": "RB",
+          "points": 31.1,
+          "playerId": "4429795",
+          "started": true
+        },
+        {
+          "name": "Malik Nabers",
+          "lineupSlot": "WR",
+          "points": 19.5,
+          "playerId": "4595348",
+          "started": true
+        },
+        {
+          "name": "Breece Hall",
+          "lineupSlot": "FLEX",
+          "points": 22,
+          "playerId": "4427366",
+          "started": true
+        },
+        {
+          "name": "Bhayshul Tuten",
+          "lineupSlot": "FLEX",
+          "points": 8.3,
+          "playerId": "4882093",
+          "started": true
+        },
+        {
+          "name": "Tyler Warren",
+          "lineupSlot": "TE",
+          "points": 2.2,
+          "playerId": "4431459",
+          "started": true
+        },
+        {
+          "name": "Kyle Monangai",
+          "lineupSlot": "RB",
+          "points": 3.6,
+          "playerId": "4608686",
+          "started": true
+        },
+        {
+          "name": "Josh Downs",
+          "lineupSlot": "WR",
+          "points": 10.9,
+          "playerId": "4688813",
+          "started": true
+        },
+        {
+          "name": "Zach Charbonnet",
+          "lineupSlot": "Bench",
+          "points": 0,
+          "playerId": "4426385",
+          "started": false
+        },
+        {
+          "name": "Brock Purdy",
+          "lineupSlot": "QB",
+          "points": 23.200000000000003,
+          "playerId": "4361741",
+          "started": true
+        },
+        {
+          "name": "Steelers D/ST",
+          "lineupSlot": "D/ST",
+          "points": 6.5,
+          "playerId": "-16023",
+          "started": true
+        },
+        {
+          "name": "Keenan Allen",
+          "lineupSlot": "Bench",
+          "points": 7.800000000000001,
+          "playerId": "15818",
+          "started": false
+        },
+        {
+          "name": "Caleb Douglas",
+          "lineupSlot": "Bench",
+          "points": 4,
+          "playerId": "4869645",
+          "started": false
+        },
+        {
+          "name": "Jacory Croskey-Merritt",
+          "lineupSlot": "Bench",
+          "points": 18,
+          "playerId": "4575131",
+          "started": false
+        },
+        {
+          "name": "Jake Bates",
+          "lineupSlot": "K",
+          "points": 10.5,
+          "playerId": "4689936",
+          "started": true
+        },
+        {
+          "name": "Harold Fannin Jr.",
+          "lineupSlot": "Bench",
+          "points": 0,
+          "playerId": "5083076",
+          "started": false
+        },
+        {
+          "name": "Buccaneers D/ST",
+          "lineupSlot": "Bench",
+          "points": -2,
+          "playerId": "-16027",
+          "started": false
+        },
+        {
+          "name": "RJ Harvey",
+          "lineupSlot": "IR",
+          "points": 0,
+          "playerId": "4568490",
+          "started": false
+        }
+      ]
+    },
+    "3": {
+      "teamId": 3,
+      "teamName": "The All Ugly Team",
+      "snapshot": {
+        "type": "week",
+        "week": 11,
+        "providerScoringPeriodId": 11
+      },
+      "weeklyPlayers": [
+        {
+          "name": "Omarion Hampton",
+          "lineupSlot": "RB",
+          "points": 10.700000000000001,
+          "playerId": "4685382",
+          "started": true
+        },
+        {
+          "name": "Amon-Ra St. Brown",
+          "lineupSlot": "WR",
+          "points": 15.7,
+          "playerId": "4374302",
+          "started": true
+        },
+        {
+          "name": "DeVonta Smith",
+          "lineupSlot": "WR",
+          "points": 10.100000000000001,
+          "playerId": "4241478",
+          "started": true
+        },
+        {
+          "name": "Colston Loveland",
+          "lineupSlot": "TE",
+          "points": 12.9,
+          "playerId": "4723086",
+          "started": true
+        },
+        {
+          "name": "Jadarian Price",
+          "lineupSlot": "Bench",
+          "points": 0,
+          "playerId": "4685512",
+          "started": false
+        },
+        {
+          "name": "Christian Watson",
+          "lineupSlot": "Bench",
+          "points": 0,
+          "playerId": "4248528",
+          "started": false
+        },
+        {
+          "name": "Jonathon Brooks",
+          "lineupSlot": "Bench",
+          "points": 0,
+          "playerId": "4678008",
+          "started": false
+        },
+        {
+          "name": "Caleb Williams",
+          "lineupSlot": "QB",
+          "points": 15.740000000000002,
+          "playerId": "4431611",
+          "started": true
+        },
+        {
+          "name": "Woody Marks",
+          "lineupSlot": "Bench",
+          "points": 0,
+          "playerId": "4429059",
+          "started": false
+        },
+        {
+          "name": "Tank Bigsby",
+          "lineupSlot": "IR",
+          "points": 0,
+          "playerId": "4429013",
+          "started": false
+        },
+        {
+          "name": "Jared Goff",
+          "lineupSlot": "Bench",
+          "points": 23.86,
+          "playerId": "3046779",
+          "started": false
+        },
+        {
+          "name": "Ollie Gordon II",
+          "lineupSlot": "RB",
+          "points": 8.8,
+          "playerId": "4711533",
+          "started": true
+        },
+        {
+          "name": "Cam Little",
+          "lineupSlot": "K",
+          "points": 12,
+          "playerId": "4686361",
+          "started": true
+        },
+        {
+          "name": "Pat Bryant",
+          "lineupSlot": "FLEX",
+          "points": 7.2,
+          "playerId": "4600981",
+          "started": true
+        },
+        {
+          "name": "Malachi Fields",
+          "lineupSlot": "FLEX",
+          "points": 5.5,
+          "playerId": "4682648",
+          "started": true
+        },
+        {
+          "name": "Lions D/ST",
+          "lineupSlot": "D/ST",
+          "points": 7,
+          "playerId": "-16008",
+          "started": true
+        },
+        {
+          "name": "Konata Mumpfield",
+          "lineupSlot": "Bench",
+          "points": 0,
+          "playerId": "4710855",
+          "started": false
+        }
+      ]
+    },
+    "4": {
+      "teamId": 4,
+      "teamName": "The Route 22 Clubhouse",
+      "snapshot": {
+        "type": "week",
+        "week": 11,
+        "providerScoringPeriodId": 11
+      },
+      "weeklyPlayers": [
+        {
+          "name": "James Cook III",
+          "lineupSlot": "RB",
+          "points": 20.400000000000002,
+          "playerId": "4379399",
+          "started": true
+        },
+        {
+          "name": "Ashton Jeanty",
+          "lineupSlot": "RB",
+          "points": 31,
+          "playerId": "4890973",
+          "started": true
+        },
+        {
+          "name": "Rashee Rice",
+          "lineupSlot": "WR",
+          "points": 12.3,
+          "playerId": "4428331",
+          "started": true
+        },
+        {
+          "name": "Tetairoa McMillan",
+          "lineupSlot": "WR",
+          "points": 20.1,
+          "playerId": "4685472",
+          "started": true
+        },
+        {
+          "name": "Rome Odunze",
+          "lineupSlot": "FLEX",
+          "points": 9.5,
+          "playerId": "4431299",
+          "started": true
+        },
+        {
+          "name": "Kenny Gainwell",
+          "lineupSlot": "Bench",
+          "points": 9.3,
+          "playerId": "4371733",
+          "started": false
+        },
+        {
+          "name": "Xavier Worthy",
+          "lineupSlot": "Bench",
+          "points": 12.8,
+          "playerId": "4683062",
+          "started": false
+        },
+        {
+          "name": "Tyler Shough",
+          "lineupSlot": "QB",
+          "points": 13.580000000000002,
+          "playerId": "4360689",
+          "started": true
+        },
+        {
+          "name": "Emmett Johnson",
+          "lineupSlot": "FLEX",
+          "points": 30.6,
+          "playerId": "4832955",
+          "started": true
+        },
+        {
+          "name": "Brian Robinson Jr.",
+          "lineupSlot": "IR",
+          "points": 0,
+          "playerId": "4241474",
+          "started": false
+        },
+        {
+          "name": "Brock Bowers",
+          "lineupSlot": "Bench",
+          "points": 0,
+          "playerId": "4432665",
+          "started": false
+        },
+        {
+          "name": "Jaylen Wright",
+          "lineupSlot": "Bench",
+          "points": 2.75,
+          "playerId": "4682745",
+          "started": false
+        },
+        {
+          "name": "Ryan Flournoy",
+          "lineupSlot": "Bench",
+          "points": 3.1,
+          "playerId": "5083754",
+          "started": false
+        },
+        {
+          "name": "Chiefs D/ST",
+          "lineupSlot": "D/ST",
+          "points": 11,
+          "playerId": "-16012",
+          "started": true
+        },
+        {
+          "name": "Cameron Dicker",
+          "lineupSlot": "K",
+          "points": 8.75,
+          "playerId": "4362081",
+          "started": true
+        },
+        {
+          "name": "Matthew Stafford",
+          "lineupSlot": "Bench",
+          "points": 0,
+          "playerId": "12483",
+          "started": false
+        },
+        {
+          "name": "Mike Gesicki",
+          "lineupSlot": "TE",
+          "points": 11.7,
+          "playerId": "3116164",
+          "started": true
+        }
+      ]
+    },
+    "5": {
+      "teamId": 5,
+      "teamName": "I'm a Skatt man",
+      "snapshot": {
+        "type": "week",
+        "week": 11,
+        "providerScoringPeriodId": 11
+      },
+      "weeklyPlayers": [
+        {
+          "name": "Ja'Marr Chase",
+          "lineupSlot": "WR",
+          "points": 7.1,
+          "playerId": "4362628",
+          "started": true
+        },
+        {
+          "name": "Kyren Williams",
+          "lineupSlot": "Bench",
+          "points": 0,
+          "playerId": "4430737",
+          "started": false
+        },
+        {
+          "name": "Trey McBride",
+          "lineupSlot": "TE",
+          "points": 13.9,
+          "playerId": "4361307",
+          "started": true
+        },
+        {
+          "name": "Cam Skattebo",
+          "lineupSlot": "RB",
+          "points": 8.200000000000001,
+          "playerId": "4696981",
+          "started": true
+        },
+        {
+          "name": "Jaylen Waddle",
+          "lineupSlot": "FLEX",
+          "points": 10.100000000000001,
+          "playerId": "4372016",
+          "started": true
+        },
+        {
+          "name": "Carnell Tate",
+          "lineupSlot": "FLEX",
+          "points": 16.3,
+          "playerId": "4871023",
+          "started": true
+        },
+        {
+          "name": "Alec Pierce",
+          "lineupSlot": "IR",
+          "points": 0,
+          "playerId": "4360078",
+          "started": false
+        },
+        {
+          "name": "J.K. Dobbins",
+          "lineupSlot": "RB",
+          "points": 1.1,
+          "playerId": "4241985",
+          "started": true
+        },
+        {
+          "name": "Deebo Samuel Sr.",
+          "lineupSlot": "WR",
+          "points": 10.4,
+          "playerId": "3126486",
+          "started": true
+        },
+        {
+          "name": "Denzel Boston",
+          "lineupSlot": "Bench",
+          "points": 0,
+          "playerId": "4832800",
+          "started": false
+        },
+        {
+          "name": "Patriots D/ST",
+          "lineupSlot": "Bench",
+          "points": 0,
+          "playerId": "-16017",
+          "started": false
+        },
+        {
+          "name": "Will Reichard",
+          "lineupSlot": "K",
+          "points": 4,
+          "playerId": "4567104",
+          "started": true
+        },
+        {
+          "name": "Bryce Young",
+          "lineupSlot": "QB",
+          "points": 17.16,
+          "playerId": "4685720",
+          "started": true
+        },
+        {
+          "name": "Deshaun Watson",
+          "lineupSlot": "Bench",
+          "points": 0,
+          "playerId": "3122840",
+          "started": false
+        },
+        {
+          "name": "Makai Lemon",
+          "lineupSlot": "Bench",
+          "points": 2.3,
+          "playerId": "4870795",
+          "started": false
+        },
+        {
+          "name": "Xavier Hutchinson",
+          "lineupSlot": "Bench",
+          "points": 4.3,
+          "playerId": "4686422",
+          "started": false
+        },
+        {
+          "name": "Jets D/ST",
+          "lineupSlot": "D/ST",
+          "points": 8.5,
+          "playerId": "-16020",
+          "started": true
+        }
+      ]
+    },
+    "6": {
+      "teamId": 6,
+      "teamName": "Pollard Greens",
+      "snapshot": {
+        "type": "week",
+        "week": 11,
+        "providerScoringPeriodId": 11
+      },
+      "weeklyPlayers": [
+        {
+          "name": "Jaxon Smith-Njigba",
+          "lineupSlot": "Bench",
+          "points": 0,
+          "playerId": "4430878",
+          "started": false
+        },
+        {
+          "name": "Drake London",
+          "lineupSlot": "Bench",
+          "points": 0,
+          "playerId": "4426502",
+          "started": false
+        },
+        {
+          "name": "Chris Olave",
+          "lineupSlot": "WR",
+          "points": 20.700000000000003,
+          "playerId": "4361370",
+          "started": true
+        },
+        {
+          "name": "Quinshon Judkins",
+          "lineupSlot": "Bench",
+          "points": 0,
+          "playerId": "4685702",
+          "started": false
+        },
+        {
+          "name": "David Montgomery",
+          "lineupSlot": "RB",
+          "points": 22,
+          "playerId": "4035538",
+          "started": true
+        },
+        {
+          "name": "Mike Evans",
+          "lineupSlot": "Bench",
+          "points": 25.9,
+          "playerId": "16737",
+          "started": false
+        },
+        {
+          "name": "Wan'Dale Robinson",
+          "lineupSlot": "IR",
+          "points": 0,
+          "playerId": "4569587",
+          "started": false
+        },
+        {
+          "name": "Brandon Aubrey",
+          "lineupSlot": "K",
+          "points": 11,
+          "playerId": "3953687",
+          "started": true
+        },
+        {
+          "name": "Jordan Love",
+          "lineupSlot": "Bench",
+          "points": 0,
+          "playerId": "4036378",
+          "started": false
+        },
+        {
+          "name": "Kyle Pitts Sr.",
+          "lineupSlot": "Bench",
+          "points": 0,
+          "playerId": "4360248",
+          "started": false
+        },
+        {
+          "name": "Keaton Mitchell",
+          "lineupSlot": "FLEX",
+          "points": 1.35,
+          "playerId": "4596334",
+          "started": true
+        },
+        {
+          "name": "Antonio Williams",
+          "lineupSlot": "FLEX",
+          "points": 24.200000000000003,
+          "playerId": "5081432",
+          "started": true
+        },
+        {
+          "name": "Bears D/ST",
+          "lineupSlot": "D/ST",
+          "points": 18.5,
+          "playerId": "-16003",
+          "started": true
+        },
+        {
+          "name": "Chig Okonkwo",
+          "lineupSlot": "TE",
+          "points": 11.600000000000001,
+          "playerId": "4360635",
+          "started": true
+        },
+        {
+          "name": "Fernando Mendoza",
+          "lineupSlot": "QB",
+          "points": 24.28,
+          "playerId": "4837248",
+          "started": true
+        },
+        {
+          "name": "Elic Ayomanor",
+          "lineupSlot": "WR",
+          "points": 4.7,
+          "playerId": "4883647",
+          "started": true
+        },
+        {
+          "name": "Emari Demercado",
+          "lineupSlot": "RB",
+          "points": 6.4,
+          "playerId": "4362478",
+          "started": true
+        }
+      ]
+    },
+    "7": {
+      "teamId": 7,
+      "teamName": "Mr Hopkins Opus",
+      "snapshot": {
+        "type": "week",
+        "week": 11,
+        "providerScoringPeriodId": 11
+      },
+      "weeklyPlayers": [
+        {
+          "name": "Jonathan Taylor",
+          "lineupSlot": "RB",
+          "points": 6.799999999999999,
+          "playerId": "4242335",
+          "started": true
+        },
+        {
+          "name": "Kenneth Walker III",
+          "lineupSlot": "IR",
+          "points": 0,
+          "playerId": "4567048",
+          "started": false
+        },
+        {
+          "name": "George Pickens",
+          "lineupSlot": "WR",
+          "points": 26.9,
+          "playerId": "4426354",
+          "started": true
+        },
+        {
+          "name": "Ladd McConkey",
+          "lineupSlot": "Bench",
+          "points": 19.7,
+          "playerId": "4612826",
+          "started": false
+        },
+        {
+          "name": "Bucky Irving",
+          "lineupSlot": "RB",
+          "points": 19.8,
+          "playerId": "4596448",
+          "started": true
+        },
+        {
+          "name": "Tony Pollard",
+          "lineupSlot": "FLEX",
+          "points": 15.1,
+          "playerId": "3916148",
+          "started": true
+        },
+        {
+          "name": "Sam LaPorta",
+          "lineupSlot": "FLEX",
+          "points": 10.2,
+          "playerId": "4430027",
+          "started": true
+        },
+        {
+          "name": "KC Concepcion",
+          "lineupSlot": "Bench",
+          "points": 0,
+          "playerId": "4870653",
+          "started": false
+        },
+        {
+          "name": "Braelon Allen",
+          "lineupSlot": "Bench",
+          "points": 12,
+          "playerId": "4685247",
+          "started": false
+        },
+        {
+          "name": "Seahawks D/ST",
+          "lineupSlot": "Bench",
+          "points": 0,
+          "playerId": "-16026",
+          "started": false
+        },
+        {
+          "name": "Patrick Mahomes",
+          "lineupSlot": "QB",
+          "points": 27.96,
+          "playerId": "3139477",
+          "started": true
+        },
+        {
+          "name": "Spencer Shrader",
+          "lineupSlot": "K",
+          "points": 2,
+          "playerId": "4571557",
+          "started": true
+        },
+        {
+          "name": "T.J. Hockenson",
+          "lineupSlot": "TE",
+          "points": 10.5,
+          "playerId": "4036133",
+          "started": true
+        },
+        {
+          "name": "Courtland Sutton",
+          "lineupSlot": "WR",
+          "points": 1,
+          "playerId": "3128429",
+          "started": true
+        },
+        {
+          "name": "Bo Nix",
+          "lineupSlot": "Bench",
+          "points": 13.1,
+          "playerId": "4426338",
+          "started": false
+        },
+        {
+          "name": "Panthers D/ST",
+          "lineupSlot": "D/ST",
+          "points": 4.5,
+          "playerId": "-16029",
+          "started": true
+        },
+        {
+          "name": "Samaje Perine",
+          "lineupSlot": "Bench",
+          "points": 14.05,
+          "playerId": "3116389",
+          "started": false
+        }
+      ]
+    },
+    "8": {
+      "teamId": 8,
+      "teamName": "Shake 'N Baker",
+      "snapshot": {
+        "type": "week",
+        "week": 11,
+        "providerScoringPeriodId": 11
+      },
+      "weeklyPlayers": [
+        {
+          "name": "Bijan Robinson",
+          "lineupSlot": "Bench",
+          "points": 0,
+          "playerId": "4430807",
+          "started": false
+        },
+        {
+          "name": "Garrett Wilson",
+          "lineupSlot": "FLEX",
+          "points": 7.9,
+          "playerId": "4569618",
+          "started": true
+        },
+        {
+          "name": "Tee Higgins",
+          "lineupSlot": "WR",
+          "points": 11.3,
+          "playerId": "4239993",
+          "started": true
+        },
+        {
+          "name": "Jayden Daniels",
+          "lineupSlot": "QB",
+          "points": 18.66,
+          "playerId": "4426348",
+          "started": true
+        },
+        {
+          "name": "Rico Dowdle",
+          "lineupSlot": "RB",
+          "points": 6.9,
+          "playerId": "4038815",
+          "started": true
+        },
+        {
+          "name": "Stefon Diggs",
+          "lineupSlot": "WR",
+          "points": 9.5,
+          "playerId": "2976212",
+          "started": true
+        },
+        {
+          "name": "Jakobi Meyers",
+          "lineupSlot": "FLEX",
+          "points": 12,
+          "playerId": "3916433",
+          "started": true
+        },
+        {
+          "name": "Jason Myers",
+          "lineupSlot": "Bench",
+          "points": 0,
+          "playerId": "2473037",
+          "started": false
+        },
+        {
+          "name": "Tyler Allgeier",
+          "lineupSlot": "Bench",
+          "points": 2.0000000000000004,
+          "playerId": "4373626",
+          "started": false
+        },
+        {
+          "name": "Tre Tucker",
+          "lineupSlot": "Bench",
+          "points": 6,
+          "playerId": "4428718",
+          "started": false
+        },
+        {
+          "name": "Alvin Kamara",
+          "lineupSlot": "Bench",
+          "points": 6.299999999999999,
+          "playerId": "3054850",
+          "started": false
+        },
+        {
+          "name": "Chuba Hubbard",
+          "lineupSlot": "RB",
+          "points": 32.7,
+          "playerId": "4241416",
+          "started": true
+        },
+        {
+          "name": "Travis Kelce",
+          "lineupSlot": "TE",
+          "points": 26.4,
+          "playerId": "15847",
+          "started": true
+        },
+        {
+          "name": "Aaron Rodgers",
+          "lineupSlot": "Bench",
+          "points": 15.48,
+          "playerId": "8439",
+          "started": false
+        },
+        {
+          "name": "Bills D/ST",
+          "lineupSlot": "D/ST",
+          "points": 13.5,
+          "playerId": "-16002",
+          "started": true
+        },
+        {
+          "name": "Wil Lutz",
+          "lineupSlot": "K",
+          "points": 9,
+          "playerId": "2985659",
+          "started": true
+        }
+      ]
+    },
+    "9": {
+      "teamId": 9,
+      "teamName": "For the Love of the Kraft",
+      "snapshot": {
+        "type": "week",
+        "week": 11,
+        "providerScoringPeriodId": 11
+      },
+      "weeklyPlayers": [
+        {
+          "name": "Puka Nacua",
+          "lineupSlot": "Bench",
+          "points": 0,
+          "playerId": "4426515",
+          "started": false
+        },
+        {
+          "name": "Nico Collins",
+          "lineupSlot": "WR",
+          "points": 18.8,
+          "playerId": "4258173",
+          "started": true
+        },
+        {
+          "name": "Jeremiyah Love",
+          "lineupSlot": "IR",
+          "points": 0,
+          "playerId": "4870808",
+          "started": false
+        },
+        {
+          "name": "D'Andre Swift",
+          "lineupSlot": "RB",
+          "points": 14.200000000000001,
+          "playerId": "4259545",
+          "started": true
+        },
+        {
+          "name": "Luther Burden III",
+          "lineupSlot": "FLEX",
+          "points": 4.9,
+          "playerId": "4685278",
+          "started": true
+        },
+        {
+          "name": "Joe Burrow",
+          "lineupSlot": "QB",
+          "points": 21.1,
+          "playerId": "3915511",
+          "started": true
+        },
+        {
+          "name": "Tucker Kraft",
+          "lineupSlot": "Bench",
+          "points": 0,
+          "playerId": "4572680",
+          "started": false
+        },
+        {
+          "name": "Blake Corum",
+          "lineupSlot": "Bench",
+          "points": 0,
+          "playerId": "4429096",
+          "started": false
+        },
+        {
+          "name": "Jonah Coleman",
+          "lineupSlot": "RB",
+          "points": 41.3,
+          "playerId": "4702555",
+          "started": true
+        },
+        {
+          "name": "Jordyn Tyson",
+          "lineupSlot": "WR",
+          "points": 1.1,
+          "playerId": "4880281",
+          "started": true
+        },
+        {
+          "name": "Kaelon Black",
+          "lineupSlot": "Bench",
+          "points": 4.1000000000000005,
+          "playerId": "4696044",
+          "started": false
+        },
+        {
+          "name": "Adonai Mitchell",
+          "lineupSlot": "FLEX",
+          "points": 6,
+          "playerId": "4597500",
+          "started": true
+        },
+        {
+          "name": "Germie Bernard",
+          "lineupSlot": "Bench",
+          "points": 9,
+          "playerId": "4685261",
+          "started": false
+        },
+        {
+          "name": "Ka'imi Fairbairn",
+          "lineupSlot": "K",
+          "points": 7,
+          "playerId": "2971573",
+          "started": true
+        },
+        {
+          "name": "Texans D/ST",
+          "lineupSlot": "D/ST",
+          "points": 21,
+          "playerId": "-16034",
+          "started": true
+        },
+        {
+          "name": "Chris Rodriguez Jr.",
+          "lineupSlot": "Bench",
+          "points": 4.5,
+          "playerId": "4362619",
+          "started": false
+        },
+        {
+          "name": "Michael Mayer",
+          "lineupSlot": "TE",
+          "points": 0.4,
+          "playerId": "4429086",
+          "started": true
+        }
+      ]
+    },
+    "10": {
+      "teamId": 10,
+      "teamName": "Royrek Tishmeshulam",
+      "snapshot": {
+        "type": "week",
+        "week": 11,
+        "providerScoringPeriodId": 11
+      },
+      "weeklyPlayers": [
+        {
+          "name": "Justin Jefferson",
+          "lineupSlot": "WR",
+          "points": 12.799999999999999,
+          "playerId": "4262921",
+          "started": true
+        },
+        {
+          "name": "Saquon Barkley",
+          "lineupSlot": "RB",
+          "points": 16.2,
+          "playerId": "3929630",
+          "started": true
+        },
+        {
+          "name": "Davante Adams",
+          "lineupSlot": "Bench",
+          "points": 0,
+          "playerId": "16800",
+          "started": false
+        },
+        {
+          "name": "Rhamondre Stevenson",
+          "lineupSlot": "Bench",
+          "points": 0,
+          "playerId": "4569173",
+          "started": false
+        },
+        {
+          "name": "Dallas Goedert",
+          "lineupSlot": "FLEX",
+          "points": 5.800000000000001,
+          "playerId": "3121023",
+          "started": true
+        },
+        {
+          "name": "DK Metcalf",
+          "lineupSlot": "FLEX",
+          "points": 0.2,
+          "playerId": "4047650",
+          "started": true
+        },
+        {
+          "name": "Matthew Golden",
+          "lineupSlot": "Bench",
+          "points": 0,
+          "playerId": "4701936",
+          "started": false
+        },
+        {
+          "name": "Aaron Jones Sr.",
+          "lineupSlot": "RB",
+          "points": 11.100000000000001,
+          "playerId": "3042519",
+          "started": true
+        },
+        {
+          "name": "Jordan Addison",
+          "lineupSlot": "Bench",
+          "points": 0,
+          "playerId": "4429205",
+          "started": false
+        },
+        {
+          "name": "Mark Andrews",
+          "lineupSlot": "TE",
+          "points": 2.4000000000000004,
+          "playerId": "3116365",
+          "started": true
+        },
+        {
+          "name": "Calvin Ridley",
+          "lineupSlot": "Bench",
+          "points": 16.8,
+          "playerId": "3925357",
+          "started": false
+        },
+        {
+          "name": "Kirk Cousins",
+          "lineupSlot": "QB",
+          "points": 6.5,
+          "playerId": "14880",
+          "started": true
+        },
+        {
+          "name": "Austin Ekeler",
+          "lineupSlot": "Bench",
+          "points": 8.100000000000001,
+          "playerId": "3068267",
+          "started": false
+        },
+        {
+          "name": "Chris Boswell",
+          "lineupSlot": "K",
+          "points": 13,
+          "playerId": "17372",
+          "started": true
+        },
+        {
+          "name": "Chargers D/ST",
+          "lineupSlot": "D/ST",
+          "points": -1,
+          "playerId": "-16024",
+          "started": true
+        },
+        {
+          "name": "Dohnte Meyers",
+          "lineupSlot": "WR",
+          "points": 4.7,
+          "playerId": "4384852",
+          "started": true
+        }
+      ]
+    },
+    "11": {
+      "teamId": 11,
+      "teamName": "New Team Name",
+      "snapshot": {
+        "type": "week",
+        "week": 11,
+        "providerScoringPeriodId": 11
+      },
+      "weeklyPlayers": [
+        {
+          "name": "Chase Brown",
+          "lineupSlot": "RB",
+          "points": 8.2,
+          "playerId": "4362238",
+          "started": true
+        },
+        {
+          "name": "Derrick Henry",
+          "lineupSlot": "RB",
+          "points": 19.400000000000002,
+          "playerId": "3043078",
+          "started": true
+        },
+        {
+          "name": "Zay Flowers",
+          "lineupSlot": "WR",
+          "points": 15.5,
+          "playerId": "4429615",
+          "started": true
+        },
+        {
+          "name": "Emeka Egbuka",
+          "lineupSlot": "FLEX",
+          "points": 2.8,
+          "playerId": "4567750",
+          "started": true
+        },
+        {
+          "name": "Parker Washington",
+          "lineupSlot": "WR",
+          "points": 19.3,
+          "playerId": "4432620",
+          "started": true
+        },
+        {
+          "name": "Dak Prescott",
+          "lineupSlot": "Bench",
+          "points": 39.3,
+          "playerId": "2577417",
+          "started": false
+        },
+        {
+          "name": "Michael Wilson",
+          "lineupSlot": "IR",
+          "points": 0,
+          "playerId": "4360761",
+          "started": false
+        },
+        {
+          "name": "Jordan Mason",
+          "lineupSlot": "Bench",
+          "points": 4.800000000000001,
+          "playerId": "4360569",
+          "started": false
+        },
+        {
+          "name": "Dalton Kincaid",
+          "lineupSlot": "Bench",
+          "points": 0,
+          "playerId": "4385690",
+          "started": false
+        },
+        {
+          "name": "Mike Washington Jr.",
+          "lineupSlot": "Bench",
+          "points": 4.1000000000000005,
+          "playerId": "4686658",
+          "started": false
+        },
+        {
+          "name": "Trevor Lawrence",
+          "lineupSlot": "QB",
+          "points": 14.04,
+          "playerId": "4360310",
+          "started": true
+        },
+        {
+          "name": "Chase McLaughlin",
+          "lineupSlot": "K",
+          "points": 2,
+          "playerId": "3150744",
+          "started": true
+        },
+        {
+          "name": "Jaguars D/ST",
+          "lineupSlot": "D/ST",
+          "points": 2.5,
+          "playerId": "-16030",
+          "started": true
+        },
+        {
+          "name": "Omar Cooper Jr.",
+          "lineupSlot": "Bench",
+          "points": 0,
+          "playerId": "4723820",
+          "started": false
+        },
+        {
+          "name": "Seth McGowan",
+          "lineupSlot": "FLEX",
+          "points": 4.1,
+          "playerId": "4686468",
+          "started": true
+        },
+        {
+          "name": "Sione Vaki",
+          "lineupSlot": "Bench",
+          "points": 2.7,
+          "playerId": "4912274",
+          "started": false
+        },
+        {
+          "name": "Pat Freiermuth",
+          "lineupSlot": "TE",
+          "points": 8.1,
+          "playerId": "4361411",
+          "started": true
+        }
+      ]
+    },
+    "12": {
+      "teamId": 12,
+      "teamName": "CeeDeep Shaheeded Rivalry",
+      "snapshot": {
+        "type": "week",
+        "week": 11,
+        "providerScoringPeriodId": 11
+      },
+      "weeklyPlayers": [
+        {
+          "name": "CeeDee Lamb",
+          "lineupSlot": "WR",
+          "points": 33.2,
+          "playerId": "4241389",
+          "started": true
+        },
+        {
+          "name": "Josh Allen",
+          "lineupSlot": "QB",
+          "points": 15.16,
+          "playerId": "3918298",
+          "started": true
+        },
+        {
+          "name": "Travis Etienne Jr.",
+          "lineupSlot": "RB",
+          "points": 8,
+          "playerId": "4239996",
+          "started": true
+        },
+        {
+          "name": "TreVeyon Henderson",
+          "lineupSlot": "IR",
+          "points": 0,
+          "playerId": "4432710",
+          "started": false
+        },
+        {
+          "name": "George Kittle",
+          "lineupSlot": "TE",
+          "points": 19.4,
+          "playerId": "3040151",
+          "started": true
+        },
+        {
+          "name": "Khalil Shakir",
+          "lineupSlot": "FLEX",
+          "points": 18.5,
+          "playerId": "4373678",
+          "started": true
+        },
+        {
+          "name": "Rashid Shaheed",
+          "lineupSlot": "Bench",
+          "points": 0,
+          "playerId": "4032473",
+          "started": false
+        },
+        {
+          "name": "Broncos D/ST",
+          "lineupSlot": "D/ST",
+          "points": 14,
+          "playerId": "-16007",
+          "started": true
+        },
+        {
+          "name": "Hunter Henry",
+          "lineupSlot": "Bench",
+          "points": 0,
+          "playerId": "3046439",
+          "started": false
+        },
+        {
+          "name": "Rachaad White",
+          "lineupSlot": "Bench",
+          "points": 1.75,
+          "playerId": "4697815",
+          "started": false
+        },
+        {
+          "name": "DeMario Douglas",
+          "lineupSlot": "Bench",
+          "points": 0,
+          "playerId": "4427095",
+          "started": false
+        },
+        {
+          "name": "Tank Dell",
+          "lineupSlot": "FLEX",
+          "points": 7.2,
+          "playerId": "4366031",
+          "started": true
+        },
+        {
+          "name": "Tyler Bass",
+          "lineupSlot": "K",
+          "points": 19.5,
+          "playerId": "3917232",
+          "started": true
+        },
+        {
+          "name": "Treylon Burks",
+          "lineupSlot": "Bench",
+          "points": 6,
+          "playerId": "4567156",
+          "started": false
+        },
+        {
+          "name": "Audric Estime",
+          "lineupSlot": "Bench",
+          "points": 0,
+          "playerId": "4569682",
+          "started": false
+        },
+        {
+          "name": "Chimere Dike",
+          "lineupSlot": "WR",
+          "points": 16.15,
+          "playerId": "4431268",
+          "started": true
+        },
+        {
+          "name": "Justice Hill",
+          "lineupSlot": "RB",
+          "points": 17.2,
+          "playerId": "4038441",
+          "started": true
+        }
+      ]
+    }
+  }
+}
