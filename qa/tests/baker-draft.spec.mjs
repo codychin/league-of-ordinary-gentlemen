@@ -76,7 +76,7 @@ for(const root of ['', '/doge','/sunday-crew'])for(const scheme of ['light','dar
  }
  await expect(hero.locator('[class*="heroCredit"]')).toHaveCount(0);
  await page.locator('.immersiveLead h2').click();
- expect(new URL(page.url()).pathname).toBe(`${root}/articles/marnie-sea-lion`);
+ await expect(page).toHaveURL(new RegExp(`${root}/articles/marnie-sea-lion$`));
  await expect(page.locator('h1')).toHaveText('What the Hell is this Dude Doing?');
  await expect(page.locator('.articleImageCredit')).toContainText('CBS Sports broadcast, via the Buffalo Bills');
  await expect(page.locator('.articleBody > p').last()).toHaveText('The Sea Lion. Hit it with me.');
