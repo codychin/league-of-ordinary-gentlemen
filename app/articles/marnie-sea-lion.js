@@ -9,7 +9,7 @@ export const seaLionArticle = {
     "The repertoire is considerable. A man can pull a Sharpie out of his sock and autograph the ball. He can dig a flip phone out of the goalpost padding or go all the way back to midfield to make sure the people he’s offended know exactly where the offense was meant to occur. Brief as the engagement is, it has accommodated a putt with a goal-line pylon, a flying embrace of the goalpost, and a game of Duck, Duck, Gray Duck.",
     {
       "type": "rich",
-      "html": "Against Miami, DJ Moore had <a href=\"https://static.www.nfl.com/image/upload/v1795381954/gamecenter/ab998769-4feb-11f1-abca-2c54536568a9.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">60,590 paid admissions</a>, a television audience, and his choice of medium."
+      "html": "Against Miami, DJ Moore had 60,590 paid admissions, a television audience, and his choice of medium."
     },
     "*And he did this shit*",
     {
