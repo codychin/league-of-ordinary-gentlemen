@@ -69,3 +69,15 @@ test('intentional shared imagery and authored crop overrides are preserved, not 
  assert.equal(placementImage(section,jsx,'first','/first-canonical.jpg'),'/shared-crop.webp');
  assert.equal(placementImage(section,jsx,'second','/second-canonical.jpg'),'/shared-crop.webp');
 });
+
+test('Sea Lion social video blocks remain links in the existing native reader', async () => {
+ const {blocks}=await import('../native/brief/src/article-blocks.mjs');
+ const {seaLionArticle}=await import('../app/articles/marnie-sea-lion.js');
+ const clips=seaLionArticle.body.filter(block=>block?.type==='social-video');
+ assert.deepEqual(clips.map(clip=>clip.provider),['tiktok','tiktok','instagram']);
+ assert.deepEqual(blocks(clips).map(block=>[block.type,block.nodes[0].kind,block.nodes[0].url]),clips.map(clip=>['rich','a',clip.url]));
+ for(const change of [{id:'100'},{url:'https://www.tiktok.com.example.org/@harveybass/video/6699753069669780742'}]){
+  assert.throws(()=>blocks([{...clips[0],...change}]),/Unsupported social video link/);
+ }
+ assert.equal(blocks(seaLionArticle.body).at(-1).text,'The Sea Lion. Hit it with me.');
+});

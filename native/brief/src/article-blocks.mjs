@@ -59,6 +59,30 @@ export function blocks(body) {
         };
       return { id, type: "rich", nodes: richNodes(item.html) };
     }
+    // Native readers already support rich links; keep web-only players tappable
+    // without adding a new block to the installed app's snapshot contract.
+    if (item.type === "social-video") {
+      const url = safeLink(item.url);
+      const parsed = url && new URL(url);
+      const tikTok = item.provider === "tiktok" &&
+        /^[0-9]+$/.test(item.id) && parsed?.hostname === "www.tiktok.com" &&
+        /^\/@[\w.]+\/video\/[0-9]+\/?$/.test(parsed.pathname) &&
+        parsed.pathname.split("/").filter(Boolean).at(-1) === item.id;
+      const instagram = item.provider === "instagram" &&
+        /^[A-Za-z0-9_-]+$/.test(item.id) && parsed?.hostname === "www.instagram.com" &&
+        parsed.pathname === "/reel/" + item.id + "/";
+      if (parsed?.protocol !== "https:" || !(tikTok || instagram))
+        throw Error("Unsupported social video link");
+      return {
+        id,
+        type: "rich",
+        nodes: [{
+          kind: "a",
+          url,
+          children: [{ text: item.title || (tikTok ? "Watch on TikTok" : "Watch on Instagram") }],
+        }],
+      };
+    }
     if (item.type === "youtube" && /^[\w-]{11}$/.test(item.id))
       return {
         id,
