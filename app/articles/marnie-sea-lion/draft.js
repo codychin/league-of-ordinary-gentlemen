@@ -20,15 +20,11 @@ export const seaLionArticle = {
       "caption": "DJ Moore against Miami"
     },
     "This, ladies and gentlemen, is the Sea Lion. The thing looked too bad to be something he’d made up on his way into the end zone. There’s a point where a man reaches back for the second ankle and you realize he knows exactly what he’s doing. I wanted to know who’d shown him.",
-    {
-      "type": "rich",
-      "html": "The Sea Lion traces its roots to <a href=\"https://www.youtube.com/watch?v=Bc9xCCx8fJU\" target=\"_blank\" rel=\"noopener noreferrer\">a Yuno Miles video</a> that begins in a parking lot. If you’ve come to learn the dance, the men in the video have some business to attend to first. They have a foil pan, an apparent surplus of fried chicken, and the entire parking lot on which to demonstrate it. TRASHBAG RECORDS keeps coming up on screen, in case you’re four barks in and still wondering which corner of the music business Yuno Miles’ label is looking to monopolize. For the last thirty seconds or so of the video, the screen goes black and the song keeps playing. If a quarter of the footage went missing, I respect how little time they appear to have spent deciding whether that was their problem."
-    },
+    "The Sea Lion traces its roots to a Yuno Miles video that begins in a parking lot. If you’ve come to learn the dance, the men in the video have some business to attend to first. They have a foil pan, an apparent surplus of fried chicken, and the entire parking lot on which to demonstrate it. TRASHBAG RECORDS keeps coming up on screen, in case you’re four barks in and still wondering which corner of the music business Yuno Miles’ label is looking to monopolize. For the last thirty seconds or so of the video, the screen goes black and the song keeps playing. If a quarter of the footage went missing, I respect how little time they appear to have spent deciding whether that was their problem.",
     {
       "type": "youtube",
       "id": "Bc9xCCx8fJU",
-      "title": "Sea Lion Rap | Yuno Miles (full music video)",
-      "url": "https://www.youtube.com/watch?v=Bc9xCCx8fJU"
+      "title": "Sea Lion Rap | Yuno Miles (full music video)"
     },
     "Then there’s the chorus. A grainy phone clip of a sea lion helps itself to the middle of the frame. Nobody even turns down the parking lot. It’s still there on either side, like a music video trying to finish a sentence while somebody shoves a phone in its face. The indignity is that the sea lion hits its cue. By the second bark I knew where it went. By the third I was supplying it just ahead of the animal, which is a hell of a thing to catch yourself doing.",
     "Mr. Yuno Miles opens by asking everybody to do the Sea Lion. Before anyone can establish what that entails, we meet his family. His grandmother is a sea lion. His uncle is a sea lion. His cousin, perhaps more intriguingly, *speaks* sea lion.",
