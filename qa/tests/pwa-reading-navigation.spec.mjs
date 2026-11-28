@@ -132,7 +132,7 @@ test('reel viewers restore the standalone content position',async({page},testInf
  await settleInitialLiveDesk(page);
  await page.route('**/reels-hls/**',route=>route.request().method()==='HEAD'?route.fulfill({status:200,body:''}):route.abort());
  await page.goto('/');await waitForInitialLiveDesk(page);const content=page.locator('html');
- const shelves=[page.getByRole('region',{name:/videos$/}).first(),page.getByRole('region',{name:'Also, from The Brief'})];
+ const shelves=[page.getByRole('region',{name:'Also, from The Brief'})];
  for(const shelf of shelves){
   const watch=shelf.getByRole('button',{name:/^Watch /}).first();await expect(watch).toBeVisible();await watch.scrollIntoViewIfNeeded();
   // Playwright may scroll again while waiting for a late-loading card to stabilize.
@@ -178,7 +178,7 @@ test('normal browser keeps document navigation and reel restoration',async({page
  await expect(page.locator('.appScrollContent')).toHaveCount(0);
  await page.evaluate(()=>window.scrollTo(0,400));await expect.poll(()=>page.evaluate(()=>scrollY)).toBeGreaterThan(0);
  const article=page.locator('a[href*="/articles/"]').first();const path=await article.getAttribute('href');await article.click();await expect(page).toHaveURL(new RegExp(path+'$'));await page.goBack();await expect(page).toHaveURL(/\/$/);
- const watch=page.getByRole('region',{name:/videos$/}).first().getByRole('button',{name:/^Watch /}).first();await watch.scrollIntoViewIfNeeded();
+ const watch=page.getByRole('region',{name:'Also, from The Brief'}).getByRole('button',{name:/^Watch /}).first();await watch.scrollIntoViewIfNeeded();
  await watch.evaluate(el=>el.addEventListener('click',()=>{window.__qaBrowserReelOpening=scrollY;},{capture:true,once:true}));await watch.click();
  const before=await page.evaluate(()=>window.__qaBrowserReelOpening);await expect(page.getByRole('dialog')).toBeVisible();await page.getByRole('button',{name:'Close video',exact:true}).click();await expect(page.getByRole('dialog')).toHaveCount(0);await expect.poll(()=>page.evaluate(()=>scrollY)).toBe(before);
  expect(await page.evaluate(()=>document.scrollingElement===document.documentElement)).toBe(true);
@@ -193,7 +193,7 @@ test('reel close preserves its visible anchor when content above grows',async({p
  await settleInitialLiveDesk(page);
  await page.route('**/reels-hls/**',route=>route.request().method()==='HEAD'?route.fulfill({status:200,body:''}):route.abort());
  await page.goto('/');await waitForInitialLiveDesk(page);
- const shelf=page.getByRole('region',{name:/videos$/}).first();
+ const shelf=page.getByRole('region',{name:'Also, from The Brief'});
  const watch=shelf.getByRole('button',{name:/^Watch /}).first();await watch.scrollIntoViewIfNeeded();
  await watch.evaluate(el=>el.addEventListener('click',()=>{window.__qaOpeningTop=el.getBoundingClientRect().top;},{capture:true,once:true}));
  await watch.click();await expect(page.getByRole('dialog')).toBeVisible();
@@ -249,21 +249,17 @@ for(const growth of [0,528,1900]){
 }
 
 for (const root of ['', '/sunday-crew', '/doge']) {
-  test(`Week 10 recaps replace previews while preserving archive history: ${root || 'LOOG'}`, async ({page}) => {
+  test(`Retired Week 10 reels stay off Home and in Watch: ${root || 'LOOG'}`, async ({page}) => {
     const edition=root.slice(1)||'loog';
     const current=data('week10-recap-approved-homepage-media.json').filter(r=>r.edition===edition);
     const recaps=data('week8-recap-approved-homepage-media.json').filter(r=>r.edition===edition);
     const previews=data('week8-approved-homepage-media.json').filter(r=>r.edition===edition);
     expect(recaps).toHaveLength(6);expect(previews).toHaveLength(6);
     expect((await page.goto(root || '/')).status()).toBe(200);
-    const shelf=page.locator('section[aria-label="Week 10, the recaps. videos"]');
-    await expect(shelf).toHaveCount(1);
-    const buttons=shelf.getByRole('button', {name:/^Watch /});
-    await expect(buttons).toHaveCount(6);
-    expect(await buttons.evaluateAll(elements=>elements.map(el=>el.getAttribute('aria-describedby')))).toEqual(current.map(r=>`reel-state-${edition}-week10-recap-v1-${r.id}`));
+    await expect(page.locator('section[aria-label="Week 10, the recaps. videos"]')).toHaveCount(0);
+    await expect(page.locator('section[aria-label="Week 10, the previews. videos"]')).toHaveCount(0);
     await expect(page.locator('section[aria-label="Week 8, the previews. videos"]')).toHaveCount(0);
     await expect(page.locator('section[aria-label="Week 7, the recaps. videos"]')).toHaveCount(0);
-    await expect(page.locator('section[aria-label$=" videos"]')).toHaveCount(1);
     expect((await page.goto(root+'/archive/watch')).status()).toBe(200);
     const archive=page.locator('section[aria-labelledby="games-heading"]');
     await expect(archive.getByRole('status')).toContainText('Week 10 · 12 videos');
@@ -327,34 +323,33 @@ for(const standalone of [false,true])test(`article masthead stays visible throug
  }
 });
 
-for(const root of ['', '/sunday-crew', '/doge'])test(`Week 10 real media plays and all six originals load: ${root||'LOOG'}`,async({page},testInfo)=>{
+for(const root of ['', '/sunday-crew', '/doge'])test(`Week 10 archived media plays and all six originals load: ${root||'LOOG'}`,async({page},testInfo)=>{
  const mobile=page.viewportSize().width<=760;
  if(mobile)await page.addInitScript(()=>Object.defineProperty(navigator,'standalone',{get:()=>true}));
  const edition=root.slice(1)||'loog';
  const rows=data('week10-recap-approved-homepage-media.json').filter(r=>r.edition===edition);
  expect(rows).toHaveLength(6);
- // No media mocks: exercise the current shelf, browser decoder and packaged URLs.
- expect((await page.goto(root||'/')).status()).toBe(200);
+ // No media mocks: exercise actual Watch archives, browser decoder and packaged URLs.
+ expect((await page.goto(root+'/archive/watch')).status()).toBe(200);
  // Preserve the explicit mobile standalone versus ordinary desktop contract.
  await expect.poll(()=>page.evaluate(()=>document.documentElement.classList.contains('standaloneApp'))).toBe(mobile);
- const shelf=page.getByRole('region',{name:'Week 10, the recaps. videos'});
- const opener=shelf.getByRole('button',{name:/^Watch /}).first();
- await opener.scrollIntoViewIfNeeded();const beforeClick=await opener.evaluate(e=>e.getBoundingClientRect().top);
- await opener.evaluate(e=>e.addEventListener('click',()=>{window.__qaReelClickTop=e.getBoundingClientRect().top},{capture:true,once:true}));
- await opener.click();const anchor=await page.evaluate(()=>window.__qaReelClickTop);
- const player=page.getByRole('dialog').locator('video:not([aria-hidden="true"])');
+ await page.getByRole('combobox',{name:/^Week/}).selectOption('10');
+ await page.getByLabel('Coverage',{exact:false}).selectOption('recap');
+ const shelf=page.locator('section[aria-labelledby="games-heading"]');
+ await expect(shelf.getByRole('button',{name:/^Watch /})).toHaveCount(6);
+ const opener=shelf.getByRole('button',{name:/^Watch /}).filter({has:page.locator(`img[src*="${rows[0].id}"]`)});
+ await opener.click();
+ const player=page.getByRole('region',{name:'Selected story'}).locator('video');
  await expect(player).toHaveCount(1);
  try{await expect.poll(()=>player.evaluate(v=>v.currentTime),{timeout:20000}).toBeGreaterThan(.2);}
  catch(error){
-  const state=await page.getByRole('dialog').locator('video').evaluateAll(videos=>videos.map(v=>({hidden:v.getAttribute('aria-hidden'),paused:v.paused,readyState:v.readyState,networkState:v.networkState,currentTime:v.currentTime,currentSrc:v.currentSrc,muted:v.muted,error:v.error?{code:v.error.code,message:v.error.message}:null,buffered:Array.from({length:v.buffered.length},(_,i)=>[v.buffered.start(i),v.buffered.end(i)])})));
+  const state=await player.evaluateAll(videos=>videos.map(v=>({hidden:v.getAttribute('aria-hidden'),paused:v.paused,readyState:v.readyState,networkState:v.networkState,currentTime:v.currentTime,currentSrc:v.currentSrc,muted:v.muted,error:v.error?{code:v.error.code,message:v.error.message}:null,buffered:Array.from({length:v.buffered.length},(_,i)=>[v.buffered.start(i),v.buffered.end(i)])})));
   await testInfo.attach('real-media-failure-state',{body:JSON.stringify(state,null,2),contentType:'application/json'});
   throw error;
  }
  expect(await player.evaluate(v=>v.currentSrc)).toContain(rows[0].id);
  expect(await player.evaluate(v=>!v.muted&&v.volume>0)).toBe(true);
- await page.getByRole('button',{name:'Close video',exact:true}).click();
- const returnedTop=await opener.evaluate(e=>e.getBoundingClientRect().top);
- expect(Math.abs(returnedTop-anchor),JSON.stringify({beforeClick,openingClick:anchor,returnedTop})).toBeLessThan(3);
+ await page.goto(root||'/');
  expect(await page.evaluate(()=>document.documentElement.style.overflow!=='hidden'&&document.body.style.overflow!=='hidden')).toBe(true);
  const nav=page.getByRole('navigation',{name:mobile?'App navigation':'Primary navigation',exact:true});
  await expect(nav).toBeVisible();

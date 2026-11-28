@@ -32,7 +32,7 @@ export default function EditionLeagueSurfaces({edition,headshots={},config}){
   });
 
   return <>
-    {config?.autopsy?<EditionAutopsy autopsy={config.autopsy} name={config.name}/>:config?.slug==='sunday-crew'?<SundayCrewAutopsy/>:null}
+    {config?.slug==='doge'?<EditionAutopsy autopsy={config.autopsy} name={config.name}/>:config?.slug==='sunday-crew'?<SundayCrewAutopsy/>:null}
 
     <EditionScoreboard matchups={matchups} rosters={rosters} headshots={headshots} week={matchupWeek} root={config.root} history={s.history?.data?.data?.weeks||[]}/>
 
@@ -41,3 +41,4 @@ export default function EditionLeagueSurfaces({edition,headshots={},config}){
     <section className="wire section" id="transactions"><div className="sectionhead"><div><small className="deskLabel">THE WIRE</small><h2>Transactions</h2></div><span>LIVE LEAGUE ACTIVITY / VERIFIED AGAINST YAHOO</span></div><SchefterTransactionFeed transactions={mappedTransactions} week={null} maxItems={20}/><div className="parodyNote">PARODY DESK • RECENT TRANSACTIONS PULLED DIRECTLY FROM YAHOO LEAGUE ACTIVITY</div></section>
   </>;
 }
+

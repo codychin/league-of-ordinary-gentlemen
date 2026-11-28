@@ -18,9 +18,10 @@ for(const edition of ['loog','sunday-crew','doge'])test(`${edition} Week 10 comp
  assert.equal(picks[edition].week,10);assert.equal(picks[edition].picks.length,2);assert.equal(picks[edition].status,'FINAL');
  assert.equal(autopsies[edition].week,10);assert.equal(summaries[edition].week,10);assert.ok(!JSON.stringify(summaries[edition]).includes('remain a draft'));
 });
-test('historical sections stay available, current components point only to Week 10',()=>{
+test('historical sections stay available without pinning the live front page to Week 10',()=>{
  for(const f of ['start-sit','autopsies','scores-summaries'])assert.ok(read(`week6-${f}.json`));
- for(const f of ['StartSitOfWeek','LoogAutopsy','SundayCrewAutopsy','CompletedScoresSummary'])assert.match(readFileSync(new URL(`../app/components/${f}.jsx`,import.meta.url),'utf8'),/week10-/);
+ for(const f of ['StartSitOfWeek','LoogAutopsy','SundayCrewAutopsy'])assert.match(readFileSync(new URL(`../app/components/${f}.jsx`,import.meta.url),'utf8'),/currentHomeCloseout/);
+ assert.match(readFileSync(new URL('../app/components/CompletedScoresSummary.jsx',import.meta.url),'utf8'),/Number\(week\)!==summary.week/);
 });
 
 test('defense selection does not request an invalid negative player headshot',()=>{
@@ -28,3 +29,4 @@ test('defense selection does not request an invalid negative player headshot',()
  assert.match(component,/Number\(p.playerId\)>0/);
  assert.equal(picks.loog.picks[0].playerId,'-16033');
 });
+
