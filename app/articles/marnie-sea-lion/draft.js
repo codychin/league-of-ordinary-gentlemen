@@ -27,6 +27,7 @@ export const seaLionArticle = {
       "title": "Sea Lion Rap | Yuno Miles (full music video)"
     },
     "Then there’s the chorus. A grainy phone clip of a sea lion helps itself to the middle of the frame. Nobody even turns down the parking lot. It’s still there on either side, like a music video trying to finish a sentence while somebody shoves a phone in its face. The indignity is that the sea lion hits its cue. By the second bark I knew where it went. By the third I was supplying it just ahead of the animal, which is a hell of a thing to catch yourself doing.",
+    "The storytelling is a critical input to the deconstruction of the Sea Lion’s existential narrative.",
     "Mr. Yuno Miles opens by asking everybody to do the Sea Lion. Before anyone can establish what that entails, we meet his family. His grandmother is a sea lion. His uncle is a sea lion. His cousin, perhaps more intriguingly, *speaks* sea lion.",
     "By the time Mr. Miles gets to counting money like a sea lion, he’s assuming I already know how. I went back ten seconds to see if he’d cleared any of this up the first time. This is how I ended up giving a record with no interest in explaining itself a second listen in the name of due diligence.",
     {
