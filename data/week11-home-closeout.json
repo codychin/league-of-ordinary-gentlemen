@@ -1,0 +1,187 @@
+{
+  "season": 2026,
+  "week": 11,
+  "status": "FINAL",
+  "startsAt": "2026-11-24T09:01:12.196Z",
+  "endsAt": "2026-12-01T13:00:00.000Z",
+  "editions": {
+    "loog": {
+      "picks": [
+        {
+          "type": "start",
+          "team": "Shake 'N Baker",
+          "player": "Jakobi Meyers",
+          "playerId": "3916433",
+          "points": 12,
+          "slot": "FLEX",
+          "gap": 6,
+          "headline": "An ordinary twelve was enough",
+          "body": "Jakobi Meyers scored an even twelve. Shake ’N Baker beat the Chosen Ones by 4.60; start benched receiver Tre Tucker’s six instead and Baker loses by 1.40. Chuba Hubbard and Travis Kelce were both excellent. Meyers was adequate in precisely the amount the job required."
+        },
+        {
+          "type": "sit",
+          "team": "Chat GPT's Chosen Ones",
+          "player": "49ers D/ST",
+          "playerId": "-16025",
+          "points": 16.5,
+          "slot": "bench",
+          "gap": 18,
+          "headline": "The same game had another defense",
+          "body": "The Chosen Ones started Minnesota against San Francisco and got minus 1.5. They had San Francisco on the bench in the same game, where it scored 16.5. That eighteen-point hindsight swap changes a 4.60-point loss to a 13.40-point win. It was possible to pick the wrong side of this game without picking the wrong game."
+        }
+      ],
+      "autopsy": {
+        "edition": "loog",
+        "findings": [
+          {
+            "writer": "gannon",
+            "label": "The cutoff",
+            "title": "Four ways to be 5–6",
+            "receipt": "LOOG • WEEK 11 • FINAL",
+            "body": "After the six decisions, Kraft, Route and Danir occupy seeds four through six at 6–5. Four teams trail them at 5–6. Week 11 did not get those four there by anything like the same route: CeeDeep scored 168.31, Shake ’N Baker 147.86, Pollard 144.73, and New Team Name 95.94. The last of them lost by 0.82; the other three won. The new records put them in the same group, not in the same order: Baker leads it with 1,520.47 points, ahead of Pollard at 1,508.33. CeeDeep’s second-highest score of the week was enough to keep pace on wins. There is still over sixty-eight points between CeeDeep and Baker on the season."
+          }
+        ]
+      }
+    },
+    "sunday-crew": {
+      "picks": [
+        {
+          "type": "start",
+          "team": "CHANE GANG",
+          "player": "Jonah Coleman",
+          "playerId": "42730",
+          "points": 34.9,
+          "slot": "W/R/T",
+          "gap": 20.2,
+          "headline": "There was no replacing the receiver",
+          "body": "CHANE GANG had no Jaxon Smith-Njigba. The useful substitute turned out to be a running back. Coleman got 34.90 in the flex in a 31.36-point win; Jacory Croskey-Merritt had 14.70 on the bench. The gap was 20.20, not an argument that Cody needed all of it."
+        },
+        {
+          "type": "sit",
+          "team": "Scrump",
+          "player": "Brian Thomas Jr.",
+          "playerId": "40883",
+          "points": 8.3,
+          "slot": "bench",
+          "gap": 5.5,
+          "headline": "One catch would have done it",
+          "body": "Thomas caught one ball for 18 yards and a touchdown. His 8.30 instead of Chris Godwin Jr.’s 2.80 would have turned Drew’s 2.86-point loss to A Stroke of Bad Luck into a 2.64-point win. The comparison is hindsight; neither receiver had more than three targets."
+        }
+      ],
+      "autopsy": {
+        "edition": "sunday-crew",
+        "findings": [
+          {
+            "writer": "gannon",
+            "label": "The completed-week account",
+            "title": "The standings kept the halves they needed",
+            "body": [
+              "Runit and Paul moved in tandem for a second week. Both are 8–3. Runit leads by 142.38 in season points; he won by 39.20 this week, while Paul won by 0.78. After Week 10’s very different wins, the standings again compressed two rather different afternoons into the same useful number.",
+              "Wake scored 121.84, fourth in the league this week, and lost. Andrew scored 104.16 and won. Both outcomes were earned in the pairings that produced them. They should not be mistaken for a ranking of the work: Wake would have beaten eight of the ten other teams; Andrew would have beaten three of the ten other teams.",
+              "Ravi is alone at 7–4 after beating Matt; Greg and Poon are 6–5 after losing. Drew, Sandy and Andrew are 5–6. Cody, Joe, Patrick and Matt are 4–7, with Cody and Patrick winning this week. None of those shared records establishes that their lineups got there the same way."
+            ],
+            "receipt": "SUNDAY-CREW • WEEK 11 • FINAL"
+          }
+        ]
+      }
+    },
+    "doge": {
+      "picks": [
+        {
+          "type": "start",
+          "team": "Extremely Tight Ends",
+          "player": "Jonah Coleman",
+          "playerId": "42730",
+          "points": 34.9,
+          "slot": "W/R/T",
+          "gap": 16.2,
+          "headline": "The bench had a good answer, too",
+          "body": "Coleman ran 24 times for 111 yards and three touchdowns. Extremely Tight Ends got 34.90 from the flex in a 30.06-point win. Antonio Williams had 18.70 on the bench, enough that the swap would still have won. Coleman was the better answer to a question that had two good ones."
+        },
+        {
+          "type": "sit",
+          "team": "Nix in 5",
+          "player": "Geno Smith",
+          "playerId": "26662",
+          "points": 19.44,
+          "slot": "bench",
+          "gap": 6.94,
+          "headline": "The name stayed on the door",
+          "body": "Nix in 5 started Bo Nix and left Smith’s 19.44 on the bench. With the other scores unchanged, the 6.94-point switch turns a 1.66-point loss to Ordway and Son into a 5.28-point win. Nix threw for 225 yards; Smith, for 176. It was the three touchdowns that made the difference."
+        }
+      ],
+      "autopsy": {
+        "edition": "doge",
+        "findings": [
+          {
+            "teams": [
+              "11",
+              "12"
+            ],
+            "label": "The half-second of agreement",
+            "title": "Ordway has eight straight. Nix in 5 had the points on the bench.",
+            "writer": "kells",
+            "body": "Ordway’s two Detroit entries edged Amon-Ra St. Brown by 1.50, almost the exact 1.66-point winning margin. But the funnier cross-purpose pairing was in Denver: Ordway’s Ashton Jeanty scored a 68-yard receiving touchdown against the team quarterbacked by Nix in 5’s starter. Geno Smith’s unused 19.44 would have turned it. Ordway is 10–1. Nix in 5 is 6–5.",
+            "receipt": "ORDWAY 10–1 • MARGIN 1.66"
+          },
+          {
+            "teams": [
+              "7",
+              "4"
+            ],
+            "label": "Different kinds of absence",
+            "title": "El Niño has faced 1,447.86 points. No one else has faced as many.",
+            "writer": "march",
+            "body": "El Niño lost a week without Jaxon Smith-Njigba to the team that sat Kyren Williams and Josh Jacobs and still fielded Dak Prescott, Jahmyr Gibbs and Bucky Irving. Those three produced 79.20 against El Niño’s full 81.12. Tranimal won by 56.28. At 3–8, El Niño has 1,330.88 points for, fourth most, and 1,447.86 against, the league high.",
+            "receipt": "EL NIÑO 3–8 • FOURTH IN POINTS FOR"
+          },
+          {
+            "teams": [
+              "2",
+              "8"
+            ],
+            "label": "Thursday’s leftover money",
+            "title": "Gimothy won two slots in Houston and had enough left on Tuesday.",
+            "writer": "pike",
+            "body": "C.J. Stroud and David Montgomery outscored Jonathan Taylor by 33.66. T. Ocellus got 25.90 back from the rest of its lineup and still lost by 7.76. Gimothy is now sixth at 5–6. That narrow step forward required a very lopsided Thursday.",
+            "receipt": "GIMOTHY 5–6 • HOUSTON EDGE 33.66"
+          },
+          {
+            "teams": [
+              "9",
+              "6"
+            ],
+            "label": "One long afternoon, three short trips",
+            "title": "The Cook–McCaffrey comparison was worth three points.",
+            "writer": "gannon",
+            "body": "The two running backs named in the preview finished just three points apart. Jonah Coleman ran 24 times and scored three times for 34.90, and the San Francisco defense added 15 for Extremely Tight Ends. McConkey Kong’s 102.08 included 44.60 from Emmett Johnson and George Pickens. The matchup wasn’t short of production; it was short a second place to get it.",
+            "receipt": "TIGHT ENDS 7–4 • COLEMAN 34.90"
+          },
+          {
+            "teams": [
+              "1",
+              "10"
+            ],
+            "label": "The work went elsewhere",
+            "title": "Moe and Cody share a record, 135.08 season points apart.",
+            "writer": "crane",
+            "body": "De’Coldest Hassan’s defense and quarterback positions remained empty. Lamb, Kelce and Evans supplied exactly 67 for a 119.60–86.94 win. Both teams are 4–7. The two unfilled slots aren’t even the strangest thing about this pairing.",
+            "receipt": "HASSAN 119.60 • CODY 86.94"
+          },
+          {
+            "teams": [
+              "3",
+              "5"
+            ],
+            "label": "The famous man wasn’t the problem",
+            "title": "Jerruh won quarterback and lost wide receiver.",
+            "writer": "sorrell",
+            "body": "Mahomes beat Josh Allen by 10.80, and Jerruh’s kicker and defense added another 18-point positional advantage. It got 2.40 from two designated wide receivers. The Bears had 29.80 from theirs, including Jameson Williams’ 57-yard scoring catch. The Bears move to 5–6 and Jerruh is 4–7.",
+            "receipt": "BEARS 85.16 • MARGIN 3.80"
+          }
+        ]
+      }
+    }
+  }
+}
+

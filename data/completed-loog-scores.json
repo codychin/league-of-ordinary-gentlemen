@@ -1,17 +1,17 @@
 {
   "ok": true,
   "source": "flaim-authenticated-refresh",
-  "week": 10,
+  "week": 11,
   "season": 2026,
   "status": "FINAL",
-  "updatedAt": "2026-11-17T08:59:03.344Z",
-  "displayCompletedUntil": "2026-11-19T05:00:00Z",
+  "updatedAt": "2026-11-24T09:01:12.196Z",
+  "displayCompletedUntil": "2026-11-26T05:00:00Z",
   "displayTimeZone": "America/New_York",
   "sourceEvidence": {
     "source": "authenticated Flaim ESPN",
-    "capturedAt": "2026-11-17T08:59:03.344Z",
+    "capturedAt": "2026-11-24T09:01:12.196Z",
     "season": 2026,
-    "matchupPeriod": 10,
+    "matchupPeriod": 11,
     "providerCurrentWeek": 11,
     "corrections": [
       {
@@ -76,109 +76,129 @@
       }
     ],
     "rosterCumulativeNote": "Individual starts and points while rostered retained through Week 5; newly appearing players unknown, not zero.",
-    "completedWeek": 10,
+    "completedWeek": 11,
     "edition": "loog",
     "leagueUuid": "65c573a0-535d-4edf-8332-2522ee13872f",
     "provider": "espn",
     "providerLeagueId": "310731",
-    "scoresStandingsRetrievedAt": "2026-11-17T08:59:03.344Z",
-    "scoringPeriod": 10,
+    "scoresStandingsRetrievedAt": "2026-11-24T09:01:12.196Z",
+    "scoringPeriod": 11,
     "status": "FINAL",
-    "path": "data/week10-loog-final-evidence.json",
-    "priorSnapshot": "data/week9-loog-snapshot.json",
-    "displayCurrentWeek": 10,
-    "runKey": "tuesday-closeout-20261117-week10"
+    "path": "data/week11-loog-final-evidence.json",
+    "priorSnapshot": "data/week10-loog-final-evidence.json",
+    "displayCurrentWeek": 11,
+    "runKey": "tuesday-closeout-20261124-week11-0900-loog",
+    "verifiedRosterCount": 12,
+    "allStarterSumsVerified": true,
+    "recordsPFPAReconciled": true,
+    "verifiedStatCorrection": {
+      "week": 11,
+      "teamId": 5,
+      "opponentTeamId": 11,
+      "playerId": "4567104",
+      "slot": "K",
+      "oldPoints": 3.5,
+      "newPoints": 4,
+      "oldScore": 96.26,
+      "newScore": 96.76,
+      "opponentScore": 95.94,
+      "source": "Authenticated Flaim ESPN; verified Nov 26 and rechecked Nov 28",
+      "verifiedFinalSnapshotIds": {
+        "scores": 153,
+        "playerDetails": 5
+      }
+    }
   },
   "matchups": [
     {
-      "id": "loog:2026:10:5:8",
-      "home": {
-        "id": 5,
-        "name": "I'm a Skatt man",
-        "score": 160.75
-      },
-      "away": {
-        "id": 8,
-        "name": "Shake 'N Baker",
-        "score": 159.56
-      },
-      "status": "FINAL",
-      "winner": "HOME"
-    },
-    {
-      "id": "loog:2026:10:11:10",
+      "id": "loog:2026:11:11:5",
       "home": {
         "id": 11,
         "name": "New Team Name",
-        "score": 148.88
+        "score": 95.94
       },
       "away": {
-        "id": 10,
-        "name": "Royrek Tishmeshulam",
-        "score": 113.38
+        "id": 5,
+        "name": "I'm a Skatt man",
+        "score": 96.76
       },
       "status": "FINAL",
-      "winner": "HOME"
+      "winner": "AWAY"
     },
     {
-      "id": "loog:2026:10:1:12",
+      "id": "loog:2026:11:8:1",
       "home": {
+        "id": 8,
+        "name": "Shake 'N Baker",
+        "score": 147.86
+      },
+      "away": {
         "id": 1,
         "name": "Chat GPT's Chosen Ones",
-        "score": 191.34
-      },
-      "away": {
-        "id": 12,
-        "name": "CeeDeep Shaheeded Rivalry",
-        "score": 110.84
+        "score": 143.26
       },
       "status": "FINAL",
       "winner": "HOME"
     },
     {
-      "id": "loog:2026:10:6:2",
+      "id": "loog:2026:11:10:6",
       "home": {
+        "id": 10,
+        "name": "Royrek Tishmeshulam",
+        "score": 71.7
+      },
+      "away": {
         "id": 6,
         "name": "Pollard Greens",
-        "score": 112.57
-      },
-      "away": {
-        "id": 2,
-        "name": "DarkHorse Danir",
-        "score": 170.71
+        "score": 144.73
       },
       "status": "FINAL",
       "winner": "AWAY"
     },
     {
-      "id": "loog:2026:10:9:7",
+      "id": "loog:2026:11:12:9",
       "home": {
+        "id": 12,
+        "name": "CeeDeep Shaheeded Rivalry",
+        "score": 168.31
+      },
+      "away": {
         "id": 9,
         "name": "For the Love of the Kraft",
-        "score": 129.31
-      },
-      "away": {
-        "id": 7,
-        "name": "Mr Hopkins Opus",
-        "score": 178.42
+        "score": 135.8
       },
       "status": "FINAL",
-      "winner": "AWAY"
+      "winner": "HOME"
     },
     {
-      "id": "loog:2026:10:3:4",
+      "id": "loog:2026:11:2:3",
       "home": {
+        "id": 2,
+        "name": "DarkHorse Danir",
+        "score": 137.8
+      },
+      "away": {
         "id": 3,
         "name": "The All Ugly Team",
-        "score": 165.07
+        "score": 105.64
+      },
+      "status": "FINAL",
+      "winner": "HOME"
+    },
+    {
+      "id": "loog:2026:11:7:4",
+      "home": {
+        "id": 7,
+        "name": "Mr Hopkins Opus",
+        "score": 124.76
       },
       "away": {
         "id": 4,
         "name": "The Route 22 Clubhouse",
-        "score": 154.41
+        "score": 168.93
       },
       "status": "FINAL",
-      "winner": "HOME"
+      "winner": "AWAY"
     }
   ]
 }
