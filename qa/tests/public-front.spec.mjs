@@ -75,17 +75,18 @@ test('editorial anchors and index URLs remain on the public site',async({page,re
 
 test('Fantasy presents real samples, signup and existing league access',async({page,request})=>{
   await page.goto('/fantasy');
-  await expect(page.getByRole('heading',{name:'Your league deserves a beat reporter.'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Your league deserves beat reporters.'})).toBeVisible();
   await expect(page.getByText(/THE BRIEF FANTASY.*COMING SOON/)).toBeVisible();
   await expect(page.getByRole('heading',{name:'Find your league'})).toBeVisible();
-  await expect(page.getByRole('heading',{name:'The score is only the first sentence.'})).toBeVisible();
-  for(const heading of ['Every game gets a writeup.','Your $2 claim is on the record.','Start / Sit of the Week','The standings don’t tell you why.']){
+  await expect(page.getByRole('heading',{name:'A week in your league'})).toBeVisible();
+  for(const heading of ['The game came down to 1.19.','A $2 claim, on the record.','Three points were enough.']){
     await expect(page.getByRole('heading',{name:heading,exact:true})).toBeVisible();
   }
   await expect(page.getByText('Quentin Johnston',{exact:true})).toBeVisible();
-  await expect(page.getByText('Two-thirds of a point. Two wins.',{exact:true})).toBeVisible();
-  await expect(page.getByRole('link',{name:/Read Marnie’s matchup recap/})).toHaveAttribute('href','/matchups/skatt/shake-baker?week=10');
-  await expect(page.getByRole('link',{name:'Read the written recap'})).toHaveAttribute('href','/matchups/pollard-greens/danir?week=10');
+  await expect(page.getByText('4.5-point swing in a 1.19-point game',{exact:true})).toBeVisible();
+  await expect(page.getByRole('link',{name:'Read the matchup',exact:true})).toHaveAttribute('href','/matchups/skatt/shake-baker?week=10');
+  await expect(page.getByRole('link',{name:'See the Wire'})).toHaveAttribute('href','/loog#transactions');
+  await expect(page.getByRole('link',{name:'See league standings'})).toHaveAttribute('href','/loog#standings');
   for(const name of ['Marnie Kells','Maude Gannon'])await expect(page.getByText(name,{exact:true})).toBeVisible();
   const videos=page.locator('main video[controls][playsinline]');
   await expect(videos).toHaveCount(2);
@@ -107,6 +108,15 @@ test('Fantasy presents real samples, signup and existing league access',async({p
     expect(duration).toBeGreaterThan(15);
   }
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  const play=page.getByRole('button',{name:'Play preview with Marnie Kells'});
+  await expect(play).toBeVisible();
+  await videos.first().evaluate(el=>{el.muted=true;});
+  await play.click();
+  await expect(play).toHaveCount(0);
+  await expect(page.getByRole('link',{name:/Read the written matchup:/})).toBeHidden();
+  await expect.poll(()=>videos.first().evaluate(el=>el.currentTime),{timeout:12000}).toBeGreaterThan(.1);
+  await videos.first().evaluate(el=>el.pause());
+  await expect(page.getByRole('button',{name:'Play recap with Maude Gannon'})).toBeVisible();
   const posts=[];
   await page.route('**/api/fantasy-interest',async route=>{
     const body=route.request().postDataJSON();
