@@ -72,3 +72,42 @@ test('editorial anchors and index URLs remain on the public site',async({page,re
   expect(sitemap).toContain('<loc>https://www.ordinarybrief.com/articles/marnie-sea-lion</loc>');
   for(const league of ['/loog','/fantasy','/matchups','/sunday-crew','/doge'])expect(sitemap).not.toContain('ordinarybrief.com'+league);
 });
+
+test('Fantasy presents real samples, signup and existing league access',async({page,request})=>{
+  await page.goto('/fantasy');
+  await expect(page.getByRole('heading',{name:'Your league deserves a beat reporter.'})).toBeVisible();
+  await expect(page.getByText(/THE BRIEF FANTASY.*COMING SOON/)).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Find your league'})).toBeVisible();
+  const videos=page.locator('main video[controls][playsinline]');
+  await expect(videos).toHaveCount(2);
+  for(const video of await videos.all()){
+    const src=await video.getAttribute('src'), poster=await video.getAttribute('poster');
+    const head=await request.head(src);
+    expect(head.ok()).toBe(true);
+    expect(head.headers()['content-type']).toMatch(/^video\/mp4/);
+    const image=await request.head(poster);
+    expect(image.ok()).toBe(true);
+    expect(image.headers()['content-type']).toMatch(/^image\/jpeg/);
+    const duration=await video.evaluate(el=>new Promise(resolve=>{
+      const finish=()=>resolve(Number.isFinite(el.duration)?el.duration:0);
+      el.addEventListener('loadedmetadata',finish,{once:true});
+      el.addEventListener('error',finish,{once:true});
+      el.preload='metadata';el.load();
+      setTimeout(finish,8000);
+    }));
+    expect(duration).toBeGreaterThan(15);
+  }
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  const posts=[];
+  await page.route('**/api/fantasy-interest',async route=>{
+    const body=route.request().postDataJSON();
+    posts.push(body);
+    await route.fulfill({json:body.action==='signup'?{token:'a'.repeat(43)}:{saved:false}});
+  });
+  await page.getByRole('textbox',{name:'Email address'}).fill('commissioner@example.com');
+  await page.getByRole('button',{name:'Get early access',exact:true}).click();
+  await expect(page.getByText('Do you run a league?',{exact:false})).toBeVisible();
+  await page.getByRole('button',{name:'Yes',exact:true}).click();
+  await expect(page.getByRole('status')).toHaveText('No information was saved.');
+  expect(posts).toEqual([{action:'signup',email:'commissioner@example.com',website:''},{action:'answer',token:'a'.repeat(43),commissioner:true}]);
+});

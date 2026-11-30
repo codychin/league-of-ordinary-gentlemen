@@ -23,7 +23,7 @@ test('mobile has one primary navigation and preserves Fantasy handoff and histor
  test.skip(page.viewportSize().width>760,'Mobile behavior');await page.goto('/articles/marnie-detroit-school');
  await expect(page.locator('.siteNav')).toBeHidden();const nav=page.getByRole('navigation',{name:'App navigation'});await expect(nav).toBeVisible();
  const fantasy=nav.getByRole('link',{name:'Fantasy',exact:true});await expect(fantasy).toHaveAttribute('href','/fantasy');await fantasy.click();
- await expect(page).toHaveURL(/\/fantasy$/);await expect(page.getByRole('heading',{name:'Fantasy editions',exact:true})).toBeVisible();
+ await expect(page).toHaveURL(/\/fantasy$/);await expect(page.getByRole('heading',{name:'Your league deserves a beat reporter.',exact:true})).toBeVisible();
  await page.goBack();await expect(page).toHaveURL(/articles\/marnie-detroit-school$/);await expect(nav).toBeVisible();
  await page.screenshot({path:`/workspace/font-qa/mobile-single-navigation-${page.viewportSize().width}.png`});
  await page.goto('/doge/articles/maude-saturation-bombing-daniel-jones');await nav.getByRole('button',{name:'More',exact:true}).click();
