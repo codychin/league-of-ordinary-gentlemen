@@ -78,9 +78,9 @@ test('Fantasy presents real samples, signup and existing league access',async({p
   await expect(page.getByRole('heading',{name:'Your league deserves beat reporters.'})).toBeVisible();
   await expect(page.getByText(/THE BRIEF FANTASY.*COMING SOON/)).toBeVisible();
   await expect(page.getByRole('heading',{name:'Find your league'})).toBeVisible();
-  await expect(page.getByRole('heading',{name:'A week in your league'})).toBeVisible();
-  const coverage=page.getByRole('region',{name:'A week in your league'});
-  await expect(coverage.getByText('Three stories from a real fantasy league.',{exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Your league has lore. Give it a newsroom.'})).toBeVisible();
+  const coverage=page.getByRole('region',{name:'Your league has lore. Give it a newsroom.'});
+  await expect(coverage.getByText('Previews and recaps for the people who still remember who vetoed the trade.',{exact:true})).toBeVisible();
   await expect(coverage.getByText(/League of Ordinary Gentlemen|\bLOOG\b/i)).toHaveCount(0);
   const intro=coverage.locator('[data-coverage-intro]');
   await expect(intro).toHaveCSS('border-bottom-width','1px');
@@ -120,7 +120,7 @@ test('Fantasy presents real samples, signup and existing league access',async({p
   const [firstPoster,secondPoster,scoreBox]=await Promise.all([videos.first().boundingBox(),videos.last().boundingBox(),score.boundingBox()]);
   expect(scoreBox.y).toBeGreaterThanOrEqual(Math.max(firstPoster.y+firstPoster.height,secondPoster.y+secondPoster.height));
   await expect(videos.first()).toHaveAttribute('poster','/images/fantasy/marnie-week10-preview-opening.jpg');
-  const pieces=await page.getByRole('region',{name:'A week in your league'}).getByRole('article').all();
+  const pieces=await page.getByRole('region',{name:'Your league has lore. Give it a newsroom.'}).getByRole('article').all();
   const rows=await Promise.all(pieces.map(piece=>piece.boundingBox()));
   expect(rows).toHaveLength(3);
   expect(rows[1].y).toBeGreaterThan(rows[0].y+rows[0].height-1);

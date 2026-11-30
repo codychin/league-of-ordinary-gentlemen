@@ -46,8 +46,8 @@ export default function Fantasy(){
    <section className={styles.coverage} aria-labelledby="coverage-title">
     <div className={styles.coverageHeader} data-coverage-intro>
      <p className={styles.eyebrow}>FROM THE NEWSROOM</p>
-     <h2 id="coverage-title">A week in your league</h2>
-     <p className={styles.coverageIntro}>Three stories from a real fantasy league.</p>
+     <h2 id="coverage-title">Your league has lore. Give it a newsroom.</h2>
+     <p className={styles.coverageIntro}>Previews and recaps for the people who still remember who vetoed the trade.</p>
     </div>
     <div className={styles.coverageGrid}>
      {fantasyReporting.map((sample,index)=>{
