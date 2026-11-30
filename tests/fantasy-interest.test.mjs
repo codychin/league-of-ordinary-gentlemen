@@ -11,7 +11,8 @@ const signup={action:'signup',email:' League.Owner@example.com '};
 const req=(body,headers={})=>new Request(origin+'/api/fantasy-interest',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json','X-Vercel-Forwarded-For':'192.0.2.35',...headers},body:JSON.stringify(body)});
 const noWrite=()=>{throw Error('must not write');};
 test('preview accepts example.com only and never uses durable credentials',async()=>{
- const r=await handleFantasyInterest(req(signup),preview,noWrite);
+ const inbound=new Request('http://localhost:3713/api/fantasy-interest',{method:'POST',headers:{host:'127.0.0.1:3713',origin:'http://127.0.0.1:3713','Content-Type':'application/json'},body:JSON.stringify(signup)});
+ const r=await handleFantasyInterest(inbound,preview,noWrite);
  assert.equal(r.status,200);const {token}=await r.json();assert.match(token,/^[a-zA-Z0-9_-]{43}$/);
  assert.deepEqual(await (await handleFantasyInterest(req({action:'answer',token,commissioner:true}),preview,noWrite)).json(),{saved:false});
  assert.equal((await handleFantasyInterest(req({...signup,email:'someone@example.org'}),preview,noWrite)).status,400);
