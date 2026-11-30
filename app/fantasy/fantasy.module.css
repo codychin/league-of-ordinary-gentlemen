@@ -18,9 +18,9 @@
 .reelLabel{display:flex;align-items:center;gap:8px;position:absolute;bottom:15px;left:12px;font:400 14px/1.1 var(--util)}
 .reelLabel small,.reelLabel b{display:block}
 .reelLabel small{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;margin-bottom:3px}
-.playIcon{display:grid;place-items:center;width:35px;height:35px;border:1px solid currentColor;border-radius:50%;font:13px/1 Arial,sans-serif}
-.ticket{position:absolute;z-index:1;left:-18px;bottom:21%;display:block;width:min(258px,66%);max-width:calc(100% - 18px);padding:9px 13px;background:#fffaf0;color:var(--ink);border:1px solid #bfb199;border-left:4px solid var(--fantasy-red);box-shadow:4px 5px #241a1355;text-decoration:none}
-.heroMedia[data-opened=true] .ticket{display:none}
+.playIcon{position:absolute;left:50%;top:53%;transform:translate(-50%,-50%);display:grid;place-items:center;width:46px;height:46px;border:1px solid #fff9edbe;border-radius:50%;background:#201b17bb}
+.playIcon::before{content:"";border-block:7px solid transparent;border-left:11px solid #fff9ed;margin-left:3px}
+.ticket{display:block;width:100%;margin-top:8px;padding:8px 12px;background:#fffaf0;color:var(--ink);border:1px solid #bfb199;border-left:3px solid var(--fantasy-red);text-decoration:none}
 .ticket .eyebrow{display:block;font-size:9px;margin:0 0 3px}
 .ticketRow{display:flex;justify-content:space-between;gap:7px;padding:3px 0;font:400 13px/1.25 var(--util)}
 .ticketRow+ .ticketRow{border-top:1px solid var(--rule)}
@@ -42,8 +42,8 @@
 .leagues h2{font:700 20px/1.15 var(--display);margin:0}
 .leagues ul{display:flex;gap:10px 20px;flex-wrap:wrap;list-style:none;margin:8px 0 0;padding:0}
 @media(max-width:900px) and (min-width:761px){.hero h1{font-size:clamp(44px,5.55vw,60px)}.hero{column-gap:24px}}
-@media(max-width:760px){.page{padding-left:17px;padding-right:17px}.hero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"intro" "media" "pitch";gap:15px;padding-top:23px;padding-bottom:26px}.heroIntro{padding:0}.hero h1{font-size:clamp(36px,9.9vw,56px);max-width:none}.hero h1 span{white-space:normal}.reelGrid{aspect-ratio:1.24}.ticket{left:10px;bottom:19%;width:min(200px,54%);padding:6px 8px}.ticketRow{font-size:11px}.ticket .eyebrow{font-size:8px}.reelLabel{bottom:12px;left:7px;font-size:12px;gap:5px}.reelLabel small{font-size:8px}.playIcon{width:26px;height:26px;font-size:10px}.dek{margin:3px 0 14px}.desktopBreak{display:none}}
-@media(max-width:350px){.ticket{width:57%}.ticketRow{font-size:10px}.reelLabel{font-size:11px}}
+@media(max-width:760px){.page{padding-left:17px;padding-right:17px}.hero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"intro" "media" "pitch";gap:15px;padding-top:23px;padding-bottom:26px}.heroIntro{padding:0}.hero h1{font-size:clamp(36px,9.9vw,56px);max-width:none}.hero h1 span{white-space:normal}.reelGrid{aspect-ratio:1.24}.ticket{padding:6px 8px}.ticketRow{font-size:11px}.ticket .eyebrow{font-size:8px}.reelLabel{bottom:12px;left:7px;font-size:12px;gap:5px}.reelLabel small{font-size:8px}.playIcon{width:40px;height:40px}.dek{margin:3px 0 14px}.desktopBreak{display:none}}
+@media(max-width:350px){.ticketRow{font-size:10px}.reelLabel{font-size:11px}}
 
 .coverage{border-top:2px solid var(--ink);padding:25px 0 36px}
 .coverage h2,.newsroom h2{font:700 clamp(33px,4.35vw,57px)/.98 var(--display);letter-spacing:-.035em;margin:0}

@@ -112,8 +112,13 @@ test('Fantasy presents real samples, signup and existing league access',async({p
     expect(portrait.ok()).toBe(true);
     expect(portrait.headers()['content-type']).toMatch(/^image\/webp/);
   }
-  const videos=page.locator('main video[controls][playsinline]');
+  const videos=page.locator('main video[playsinline]');
+  const score=page.getByRole('link',{name:/Read the written matchup:/});
   await expect(videos).toHaveCount(2);
+  await expect(page.locator('main video[controls]')).toHaveCount(0);
+  await expect(score).toBeVisible();
+  const [firstPoster,secondPoster,scoreBox]=await Promise.all([videos.first().boundingBox(),videos.last().boundingBox(),score.boundingBox()]);
+  expect(scoreBox.y).toBeGreaterThanOrEqual(Math.max(firstPoster.y+firstPoster.height,secondPoster.y+secondPoster.height));
   await expect(videos.first()).toHaveAttribute('poster','/images/fantasy/marnie-week10-preview-opening.jpg');
   const pieces=await page.getByRole('region',{name:'A week in your league'}).getByRole('article').all();
   const rows=await Promise.all(pieces.map(piece=>piece.boundingBox()));
@@ -128,12 +133,21 @@ test('Fantasy presents real samples, signup and existing league access',async({p
     const image=await request.head(poster);
     expect(image.ok()).toBe(true);
     expect(image.headers()['content-type']).toMatch(/^image\/jpeg/);
+    // Probe a separate element so load() does not reset the actual player being tested.
     const duration=await video.evaluate(el=>new Promise(resolve=>{
-      const finish=()=>resolve(Number.isFinite(el.duration)?el.duration:0);
-      el.addEventListener('loadedmetadata',finish,{once:true});
-      el.addEventListener('error',finish,{once:true});
-      el.preload='metadata';el.load();
-      setTimeout(finish,8000);
+      const probe=document.createElement('video');
+      let timer;
+      const finish=()=>{
+        clearTimeout(timer);
+        const duration=Number.isFinite(probe.duration)?probe.duration:0;
+        probe.removeAttribute('src');
+        resolve(duration);
+      };
+      probe.addEventListener('loadedmetadata',finish,{once:true});
+      probe.addEventListener('error',finish,{once:true});
+      timer=setTimeout(finish,8000);
+      probe.preload='metadata';
+      probe.src=el.currentSrc||el.src;
     }));
     expect(duration).toBeGreaterThan(15);
   }
@@ -143,7 +157,8 @@ test('Fantasy presents real samples, signup and existing league access',async({p
   await videos.first().evaluate(el=>{el.muted=true;});
   await play.click();
   await expect(play).toHaveCount(0);
-  await expect(page.getByRole('link',{name:/Read the written matchup:/})).toBeHidden();
+  await expect(score).toBeVisible();
+  await expect(page.locator('main video[controls]')).toHaveCount(1);
   await expect.poll(()=>videos.first().evaluate(el=>el.currentTime),{timeout:12000}).toBeGreaterThan(.1);
   await videos.first().evaluate(el=>el.pause());
   await expect(page.getByRole('button',{name:'Play recap with Maude Gannon'})).toBeVisible();
