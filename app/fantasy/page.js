@@ -3,11 +3,13 @@ import SiteNav from '../components/SiteNav';
 import InterestForm from './InterestForm';
 import FantasyReels from './FantasyReels';
 import {fantasySamples} from '../../lib/fantasy-samples.mjs';
+import {fantasyReporting, fantasyNewsroom} from '../../lib/fantasy-reporting.mjs';
+import {writers} from '../articles/writers';
 import styles from './fantasy.module.css';
 
 export const metadata={
  title:'The Brief Fantasy | Early access',
- description:'Matchup writeups, video coverage, waivers, scores and weekly analysis for your fantasy league. Get early access to The Brief Fantasy.',
+ description:'Written matchup recaps, weekly league Autopsies, and video reports from The Brief’s newsroom. Get early access for your fantasy league.',
  robots:{index:false,follow:true},
 };
 
@@ -33,48 +35,55 @@ export default function Fantasy(){
      {scores.map(([team,pts])=><span className={styles.ticketRow} key={team}><span>{team}</span><strong>{pts}</strong></span>)}
     </Link>}/>
     <div className={styles.heroPitch}>
-     <p className={styles.dek}>Matchups, waivers, and lineup decisions.<br className={styles.desktopBreak}/> Covered like somebody sent a reporter.</p>
+     <p className={styles.dek}>Written recaps, video reports, and a weekly Autopsy about your league, by people who know the standings and the group chat.</p>
      <InterestForm preview={process.env.VERCEL_ENV!=='production'}/>
     </div>
    </section>
    <section className={styles.coverage} aria-labelledby="coverage-title">
-    <h2 id="coverage-title" className={styles.eyebrow}>A week in your league</h2>
+    <p className={styles.eyebrow}>FROM THE NEWSROOM / REAL LEAGUE COVERAGE</p>
+    <h2 id="coverage-title">A week in your league</h2>
+    <p className={styles.coverageIntro}>Here’s what we filed for the League of Ordinary Gentlemen.</p>
     <div className={styles.coverageGrid}>
-     <article className={styles.coverageCard}>
-      <p className={styles.eyebrow}>THE MATCHUP DESK</p>
-      <div className={styles.board}>
-       <p className={styles.artKick}>LOOG / WEEK 10 FINAL</p>
-       <dl className={styles.boardScores}>{scores.map(([team,pts])=><div key={team}><dt>{team}</dt><dd>{pts}</dd></div>)}</dl>
-       <p className={styles.boardMargin}>MARGIN: 1.19</p>
-      </div>
-      <h3>The game came down to 1.19.</h3>
-      <Link href={matchup} prefetch={false}>Read the matchup <span aria-hidden="true">→</span></Link>
-     </article>
-     <article className={styles.coverageCard}>
-      <p className={styles.eyebrow}>THE WAIVER WIRE</p>
-      <div className={styles.receiptWrap}><div className={styles.receipt}>
-       <p className={styles.artKick}>WAIVER RECEIPT / OCT. 14</p>
-       <strong>The Route 22 Clubhouse</strong>
-       <dl><div><dt>ADD</dt><dd><b>Quentin Johnston</b></dd></div><div><dt>DROP</dt><dd>Isaac TeSlaa</dd></div></dl>
-       <p className={styles.receiptTotal}><span>CLEARED</span><b>$2 FAAB</b></p>
-      </div></div>
-      <h3>A $2 claim, on the record.</h3>
-      <Link href="/loog#transactions" prefetch={false}>See the Wire <span aria-hidden="true">→</span></Link>
-     </article>
-     <article className={styles.coverageCard}>
-      <p className={styles.eyebrow}>START / SIT + THE AUTOPSY</p>
-      <figure className={styles.lineup}>
-       <p className={styles.artKick}>THE LINEUP CALL / WEEK 10</p>
-       <dl className={styles.comparison}>
-        <div><dt>Ravens D/ST</dt><dd className={styles.positive}><i aria-hidden="true"/><b>3.0</b></dd></div>
-        <div><dt>Patriots D/ST</dt><dd className={styles.negative}><i aria-hidden="true"/><b>−1.5</b></dd></div>
-       </dl>
-       <figcaption>4.5-point swing in a 1.19-point game</figcaption>
-      </figure>
-      <h3>Three points were enough.</h3>
-      <Link href="/loog#standings" prefetch={false}>See league standings <span aria-hidden="true">→</span></Link>
-     </article>
+     {fantasyReporting.map((sample,index)=>{
+      const writer=writers[sample.writer];
+      return <article className={styles.coverageCard} key={sample.kind}>
+       <div className={styles.beatCopy}>
+        <p className={styles.eyebrow}><span aria-hidden="true">0{index+1} / </span>{sample.kind}</p>
+        <h3>{sample.context}</h3>
+        <p>{sample.description}</p>
+        {sample.href&&<Link href={sample.href} prefetch={false}>{sample.link} <span aria-hidden="true">→</span></Link>}
+       </div>
+       <div className={styles.clippingFrame} data-beat={sample.writer}>
+        <div className={styles.clipping}>
+         <div className={styles.clippingMast}><span>The Brief</span><span>{sample.edition}</span></div>
+         <p className={styles.clippingHeadline}>{sample.title}</p>
+         <Link href={'/staff#'+writer.slug} prefetch={false} className={styles.clippingByline}>
+          <img src={writer.image} width="33" height="33" loading="lazy" decoding="async" alt=""/>
+          <span>By {writer.name}</span>
+         </Link>
+         {sample.receipt&&<ul className={styles.clippingReceipt} aria-label="Numbers from the story">{sample.receipt.map(item=><li key={item}>{item}</li>)}</ul>}
+         <blockquote><p>{sample.excerpt}</p></blockquote>
+         {sample.fullExcerpt&&<details className={styles.clippingDetails}>
+          <summary>{sample.link}</summary><blockquote><p>{sample.fullExcerpt}</p></blockquote>
+         </details>}
+        </div>
+       </div>
+      </article>
+     })}
     </div>
+   </section>
+   <section className={styles.newsroom} aria-labelledby="fantasy-newsroom">
+    <div className={styles.newsroomIntro}>
+     <div><p className={styles.eyebrow}>THE MASTHEAD</p><h2 id="fantasy-newsroom">Meet the beat reporters</h2></div>
+     <Link href="/staff" prefetch={false}>Meet the full newsroom <span aria-hidden="true">→</span></Link>
+    </div>
+    <ul>{fantasyNewsroom.map(([writerKey,beat])=>{
+     const writer=writers[writerKey];
+     return <li key={writer.slug}><Link href={'/staff#'+writer.slug} prefetch={false}>
+      <img src={writer.image} width="180" height="160" loading="lazy" decoding="async" alt=""/>
+      <span><strong>{writer.name}</strong><small>{beat}</small></span>
+     </Link></li>
+    })}</ul>
    </section>
    <section className={styles.leagues} aria-labelledby="fantasy-editions">
     <h2 id="fantasy-editions">Find your league</h2>

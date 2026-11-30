@@ -79,15 +79,33 @@ test('Fantasy presents real samples, signup and existing league access',async({p
   await expect(page.getByText(/THE BRIEF FANTASY.*COMING SOON/)).toBeVisible();
   await expect(page.getByRole('heading',{name:'Find your league'})).toBeVisible();
   await expect(page.getByRole('heading',{name:'A week in your league'})).toBeVisible();
-  for(const heading of ['The game came down to 1.19.','A $2 claim, on the record.','Three points were enough.']){
-    await expect(page.getByRole('heading',{name:heading,exact:true})).toBeVisible();
+  const coverage=page.getByRole('region',{name:'A week in your league'});
+  for(const title of ['Please appreciate the ordinary seven','Two-thirds of a point. Two wins.','Route 22 Has Now Reached the Trade-Proposal Stage of a Hostage Negotiation']){
+    await expect(coverage.getByText(title,{exact:true})).toBeVisible();
   }
-  await expect(page.getByText('Quentin Johnston',{exact:true})).toBeVisible();
-  await expect(page.getByText('4.5-point swing in a 1.19-point game',{exact:true})).toBeVisible();
-  await expect(page.getByRole('link',{name:'Read the matchup',exact:true})).toHaveAttribute('href','/matchups/skatt/shake-baker?week=10');
-  await expect(page.getByRole('link',{name:'See the Wire'})).toHaveAttribute('href','/loog#transactions');
-  await expect(page.getByRole('link',{name:'See league standings'})).toHaveAttribute('href','/loog#standings');
-  for(const name of ['Marnie Kells','Maude Gannon'])await expect(page.getByText(name,{exact:true})).toBeVisible();
+  for(const excerpt of [/excellent taste in running backs/,/The season's scoring difference is 0.67/,/The phones are the organization/]){
+    const quote=coverage.locator('blockquote').filter({hasText:excerpt});
+    await expect(quote).toBeVisible();
+    expect(await quote.evaluate(el=>parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(16);
+  }
+  await expect(coverage.getByText(/waiver wire|waiver receipt/i)).toHaveCount(0);
+  const more=coverage.getByText('Read the full Autopsy excerpt',{exact:true});
+  const conclusion=coverage.getByText(/It is simply not ranking the same thing/);
+  await expect(conclusion).toBeHidden();
+  await more.click();
+  await expect(conclusion).toBeVisible();
+  await more.click();
+  await expect(coverage.getByRole('link',{name:'Read the matchup recap',exact:true})).toHaveAttribute('href','/matchups/skatt/shake-baker?week=10');
+  await expect(coverage.getByRole('link',{name:'Read the Route 22 story',exact:true})).toHaveAttribute('href','/articles/route-22-phones');
+  const newsroom=page.getByRole('region',{name:'Meet the beat reporters'});
+  for(const [name,slug] of [['Marnie Kells','marnie-kells'],['Maude Gannon','maude-gannon'],['Dashiell Pike','dashiell-pike'],['Hollis Crane','hollis-crane'],['Conrad Sorrell','conrad-sorrell'],['Sabine March','sabine-march']]){
+    const byline=newsroom.getByRole('link',{name:new RegExp(name)});
+    await expect(byline).toBeVisible();
+    await expect(byline).toHaveAttribute('href','/staff#'+slug);
+    const portrait=await request.head(await byline.locator('img').getAttribute('src'));
+    expect(portrait.ok()).toBe(true);
+    expect(portrait.headers()['content-type']).toMatch(/^image\/webp/);
+  }
   const videos=page.locator('main video[controls][playsinline]');
   await expect(videos).toHaveCount(2);
   await expect(videos.first()).toHaveAttribute('poster','/images/fantasy/marnie-week10-preview-opening.jpg');
