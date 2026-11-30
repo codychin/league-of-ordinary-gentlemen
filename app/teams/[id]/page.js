@@ -12,7 +12,7 @@ export default async function Team({params}) {
   const maxPositionPoints=Math.max(...Object.values(ops.season.positionTotals),1)
 
   return <>
-    <header className="articleHeader"><Link href="/" className="miniMast">The Brief of Ordinary Gentleman</Link><SiteNav/></header>
+    <header className="articleHeader"><Link href="/" className="miniMast">The Brief of Ordinary Gentleman</Link><SiteNav variant="loog"/></header>
     <main className="teamPage">
       <div className="eyebrow">FRANCHISE FILE • 2026</div>
       <h1>{t.team}</h1>

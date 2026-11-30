@@ -66,7 +66,7 @@ test('Culture styling is independently checked for every edition and browser pro
   const specs=report.suites.flatMap(s=>s.specs||[]).filter(s=>s.title.startsWith('Culture pagination and floating masthead'));
   const projects=['webkit-mobile-390','webkit-input-390','desktop','mobile-390','mobile-360'];
   assert.equal(specs.length,15,'Each of three editions must get its own fixture in all five projects');
-  for(const project of projects)for(const root of ['/','/doge','/sunday-crew']){
+  for(const project of projects)for(const root of ['/loog','/doge','/sunday-crew']){
     assert.equal(specs.filter(s=>s.title.endsWith(`sections: ${root}`)&&s.tests.some(t=>t.projectName===project)).length,1);
   }
 });

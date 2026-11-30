@@ -43,7 +43,7 @@ async function expectLanding(page,id,mobile){
 
 // Each edition/mode owns its browser context. Preserve the complete navigation
 // sequence within each case instead of accumulating six hard-loaded documents.
-for(const root of ['/','/doge','/sunday-crew'])for(const standalone of [false,true])test(`section taps, hashes and history align with the actual header: ${root} ${standalone?'standalone':'browser'}`,async({page},testInfo)=>{
+for(const root of ['/loog','/doge','/sunday-crew'])for(const standalone of [false,true])test(`section taps, hashes and history align with the actual header: ${root} ${standalone?'standalone':'browser'}`,async({page},testInfo)=>{
  const mobile=page.viewportSize().width<=760;
  test.skip(standalone&&!mobile,'Standalone mode is a mobile contract.');
  await page.route('https://a.espncdn.com/**',r=>r.abort());
@@ -85,7 +85,7 @@ for(const root of ['/','/doge','/sunday-crew'])for(const standalone of [false,tr
   }
   await page.goBack();await expectLanding(page,'scores',mobile);
   await page.goForward();await expectLanding(page,second,mobile);
-  await page.screenshot({path:testInfo.outputPath(`anchor-after-${root==='/'?'loog':root.slice(1)}-${standalone}-${page.viewportSize().width}.png`)});
+  await page.screenshot({path:testInfo.outputPath(`anchor-after-${root==='/loog'?'loog':root.slice(1)}-${standalone}-${page.viewportSize().width}.png`)});
   if(mobile){
    await nav.getByRole('button',{name:'More',exact:true}).click();
    await page.getByRole('complementary',{name:'More and settings'}).getByRole('link',{name:'The League',exact:true}).click();
@@ -100,7 +100,7 @@ test('late image layout changes retain the selected mobile section until user in
  test.skip(page.viewportSize().width>760,'Mobile late-layout contract');
  await page.route('https://a.espncdn.com/**',r=>r.abort());
  await page.route('**/qa-anchor-delayed.svg',async r=>{await new Promise(resolve=>setTimeout(resolve,700));await r.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><rect width="300" height="300" fill="gray"/></svg>'});});
- for(const root of ['/','/doge','/sunday-crew']){
+ for(const root of ['/loog','/doge','/sunday-crew']){
   await navigate(page,root,{waitUntil:'domcontentloaded'});await expect(page.locator('html')).toHaveAttribute('data-app-tab','home');await page.evaluate(()=>document.fonts.ready);
   await page.evaluate(()=>{const wrapper=document.createElement('div');wrapper.id='qa-delayed-layout';const img=document.createElement('img');img.style.cssText='display:block;width:300px';img.src='/qa-anchor-delayed.svg';wrapper.append(img);document.querySelector('main').prepend(wrapper);});
   await page.evaluate(()=>{location.hash='culture'});
@@ -116,7 +116,7 @@ test('late image layout changes retain the selected mobile section until user in
 
 // Each styling case owns a fresh document so changing editions cannot abort
 // late Next prefetches. Keep genuine navigation/history coverage above intact.
-for(const root of ['/','/doge','/sunday-crew'])test(`the first lower story has one separator above Use Your Words: ${root}`,async({page},testInfo)=>{
+for(const root of ['/loog','/doge','/sunday-crew'])test(`the first lower story has one separator above Use Your Words: ${root}`,async({page},testInfo)=>{
  await page.route('https://a.espncdn.com/**',r=>r.abort());
   await navigate(page,root,{waitUntil:'domcontentloaded'});
   const first=page.locator('.mobileStoryRows > section').first();
@@ -124,13 +124,13 @@ for(const root of ['/','/doge','/sunday-crew'])test(`the first lower story has o
   await first.evaluate(e=>scrollTo({top:scrollY+e.getBoundingClientRect().top-150,behavior:'instant'}));
   const rule=await first.evaluate(e=>{const s=getComputedStyle(e,'::before');return{content:s.content,height:parseFloat(s.height),top:parseFloat(s.top),color:s.backgroundColor}});
   expect(rule.content).toBe('""');expect(rule.height).toBeGreaterThan(0);expect(rule.height).toBeLessThanOrEqual(1);expect(rule.top).toBe(-16);expect(rule.color).toBe(page.viewportSize().width<=760?'rgba(38, 36, 31, 0.35)':'rgba(38, 36, 31, 0.2)');
-  await page.screenshot({path:testInfo.outputPath(`first-row-${root==='/'?'loog':root.slice(1)}-${page.viewportSize().width}.png`)});
+  await page.screenshot({path:testInfo.outputPath(`first-row-${root==='/loog'?'loog':root.slice(1)}-${page.viewportSize().width}.png`)});
 });
 
 // Each edition gets a fresh page: this styling/scroll contract does not test
 // hard document transitions. Reusing a page can abort late Next prefetches even
 // after its historical networkidle event fired. Navigation tests remain separate.
-for(const root of ['/','/doge','/sunday-crew'])test(`Culture pagination and floating masthead remain readable while the feed changes sections: ${root}`,async({page},testInfo)=>{
+for(const root of ['/loog','/doge','/sunday-crew'])test(`Culture pagination and floating masthead remain readable while the feed changes sections: ${root}`,async({page},testInfo)=>{
  const mobile=page.viewportSize().width<=760;
  await page.route('https://a.espncdn.com/**',r=>r.abort());
   await navigate(page,root,{waitUntil:'domcontentloaded'});await expect(page.locator('html')).toHaveAttribute('data-app-tab','home');
@@ -147,7 +147,7 @@ for(const root of ['/','/doge','/sunday-crew'])test(`Culture pagination and floa
    await expect(page.locator('.appSectionHeader')).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
    await expect(page.locator('.mobileBriefLogo')).toHaveCSS('color','rgb(245, 241, 232)');
    await expect(page.locator('.mobileBriefLogo img')).toHaveAttribute('src','/icons/ordinary-brief-masthead-light.svg');
-   await page.screenshot({path:testInfo.outputPath(`culture-after-${root==='/'?'loog':root.slice(1)}-${page.viewportSize().width}.png`)});
+   await page.screenshot({path:testInfo.outputPath(`culture-after-${root==='/loog'?'loog':root.slice(1)}-${page.viewportSize().width}.png`)});
    await page.locator('#scores').evaluate(e=>scrollTo({top:scrollY+e.getBoundingClientRect().top,behavior:'instant'}));
    await expect(page.locator('.appTabBar')).toHaveAttribute('data-active-tab','scores');
    await expect(page.locator('.appSectionHeader')).toHaveAttribute('data-surface','paper');

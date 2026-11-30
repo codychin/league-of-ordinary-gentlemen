@@ -43,7 +43,7 @@ export default async function MatchupPreview({params,searchParams}){
   const liveWeek=leagueSnapshot.week;
   const leftProfile=profileFor(a),rightProfile=profileFor(b);
   if(!left||!right||!leftProfile||!rightProfile){
-    return <main className="matchupPage"><h1>Matchup not found.</h1><Link href="/#scores">Return to scores</Link></main>
+    return <main className="matchupPage"><h1>Matchup not found.</h1><Link href="/loog#scores">Return to scores</Link></main>
   }
 
 
@@ -70,7 +70,7 @@ export default async function MatchupPreview({params,searchParams}){
   if(latest){
     const idA=Number(left.teamId),idB=Number(right.teamId);
     const game=latest.matchups.find(g=>[Number(g.home?.id),Number(g.away?.id)].includes(idA)&&[Number(g.home?.id),Number(g.away?.id)].includes(idB));
-    if(!game)return <main className="matchupPage"><h1>Not a Week {latest.week} pairing.</h1><Link href="/#scores">Return to current scores</Link></main>;
+    if(!game)return <main className="matchupPage"><h1>Not a Week {latest.week} pairing.</h1><Link href="/loog#scores">Return to current scores</Link></main>;
     const ls=Number(game.home?.id)===idA?game.home:game.away;
     const rs=Number(game.home?.id)===idB?game.home:game.away;
     if(Number(latest.week)===week9Rosters.week){left={...left,teamName:week9Rosters.teams.find(t=>t.teamId===idA)?.teamName||left.teamName};right={...right,teamName:week9Rosters.teams.find(t=>t.teamId===idB)?.teamName||right.teamName};}
@@ -90,7 +90,7 @@ export default async function MatchupPreview({params,searchParams}){
     const column=selectMatchupColumn({previews:matchupColumns,recaps:matchupRecaps,edition:'loog',week:latest.week,a:idA,b:idB,isFinal:final});
     const columnist=writers[column?.writer||'gannon'];
     return <>
-      <header className="articleHeader"><Link href="/" className="miniMast">The Brief of Ordinary Gentleman</Link><SiteNav/></header>
+      <header className="articleHeader"><Link href="/" className="miniMast">The Brief of Ordinary Gentleman</Link><SiteNav variant="loog"/></header>
       <main className="matchupPage">
         <section className="matchupLead">
           <div className="matchupHeroKicker">WEEK {latest.week} • {phase}</div>
@@ -110,7 +110,7 @@ export default async function MatchupPreview({params,searchParams}){
           <p className="matchupUpdated">{final?'FINAL SCORE':'LATEST SCORE'}: {fmt(ls.score)}–{fmt(rs.score)}{!final&&!column?.sourceAsOf&&' • Preview analysis was written before kickoff.'}</p>
         </section>
         <section className="lineupPreview">{Number(latest.week)===week10Rosters.week&&<p className="matchupUpdated">LINEUP SNAPSHOT • {currentLineups.length===2?currentDetails.updatedAt:week10Rosters.updatedAt||week10Rosters.retrievedDateUTC} • PROVIDER-VERIFIED FINAL</p>}{!final&&Number(latest.week)===week10Lineups.week&&currentLineups.length!==2&&<p className="matchupUpdated">SELECTED LINEUP SNAPSHOT • {week10Lineups.updatedAt} • SUBJECT TO CHANGE; ACTUAL POINTS AS OF SNAPSHOT</p>}<div className="matchupSectionHead"><small>STARTING LINEUPS • WEEK {latest.week}</small><h2>Position by position</h2></div>{Number(latest.week)===week9Rosters.week&&<p className="matchupUpdated">LINEUP SNAPSHOT • {currentLineups.length===2?currentDetails.updatedAt:week9Rosters.updatedAt||week9Rosters.retrievedDateUTC}{currentLineups.length!==2&&(week9Rosters.status==='FINAL'?' • PROVIDER-VERIFIED FINAL':' • MAY HAVE CHANGED SINCE RETRIEVAL')}</p>}{(!verifiedLeft.length||!verifiedRight.length)&&<p className="matchupUpdated">MOST RECENT STORED LINEUPS • NOT VERIFIED FOR WEEK {latest.week}</p>}{leftPlayers.length&&rightPlayers.length?<><div className="lineupTeams"><span>{left.teamName}</span><span>{right.teamName}</span></div>{Array.from({length:Math.max(leftPlayers.length,rightPlayers.length)},(_,i)=>[leftPlayers[i],rightPlayers[i]]).map(([l,r],i)=><div className="lineupRow" key={i}><div className="lineupPlayer left">{l&&<><small>{l.lineupSlot}</small><b>{l.name}</b><span>{l.points==null?'—':fmt(l.points)}</span></>}</div><div className="lineupVs">VS</div><div className="lineupPlayer right">{r&&<><small>{r.lineupSlot}</small><b>{r.name}</b><span>{r.points==null?'—':fmt(r.points)}</span></>}</div></div>)}</>:<p>Awaiting current-week roster verification.</p>}</section>
-        <Link className="matchupBack" href="/#scores">← ALL WEEK {latest.week} MATCHUPS</Link>
+        <Link className="matchupBack" href="/loog#scores">← ALL WEEK {latest.week} MATCHUPS</Link>
       </main>
     </>;
   }
@@ -126,7 +126,7 @@ export default async function MatchupPreview({params,searchParams}){
   const writer=writers[preview.writer]
 
   return <>
-    <header className="articleHeader"><Link href="/" className="miniMast">The Brief of Ordinary Gentleman</Link><SiteNav/></header>
+    <header className="articleHeader"><Link href="/" className="miniMast">The Brief of Ordinary Gentleman</Link><SiteNav variant="loog"/></header>
     <main className="matchupPage">
       <section className="matchupLead">
         <div className="matchupHeroKicker">WEEK {liveWeek} • FINAL RESULT</div>
@@ -196,7 +196,7 @@ export default async function MatchupPreview({params,searchParams}){
         <div><small>INSTITUTIONAL POSTURE</small><b>{leftProfile.posture}</b></div>
         <div><small>INSTITUTIONAL POSTURE</small><b>{rightProfile.posture}</b></div>
       </section>
-      <Link className="matchupBack" href="/#scores">← ALL WEEK {liveWeek} MATCHUPS</Link>
+      <Link className="matchupBack" href="/loog#scores">← ALL WEEK {liveWeek} MATCHUPS</Link>
     </main>
   </>
 }

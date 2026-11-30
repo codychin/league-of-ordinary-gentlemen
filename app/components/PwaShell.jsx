@@ -6,6 +6,7 @@ import {LIVE_DESK_ENABLED} from '../../lib/live-desk-state'
 import Link from 'next/link'
 import {scrollToSection} from '../../lib/scroll-to-section.mjs'
 import {editionForPath} from '../../lib/editions'
+import {isLoogSurface, LOOG_HOME} from '../../lib/public-front-routing.mjs'
 import {useEffect, useRef, useState} from 'react'
 import {usePathname, useRouter} from 'next/navigation'
 
@@ -178,13 +179,15 @@ function MobileAppNav(){
   const router=useRouter()
   const edition=editionForPath(pathname)
   const editionRoot=edition?.root||''
-  const homePath=editionRoot||'/'
+  const loog=isLoogSurface(pathname)
+  const leagueNav=Boolean(editionRoot||loog)
+  const homePath=editionRoot||(loog?LOOG_HOME:'/')
   const teamsPath=editionRoot?editionRoot+'/teams':'/teams'
   const archivePath=editionRoot+'/archive'
   const isCrates=pathname===archivePath||pathname.startsWith(archivePath+'/')
   const isEditionHome=pathname===homePath
-  const isEditionTeams=pathname.startsWith(teamsPath)
-  const [activeTab,setActiveTab]=useState(isCrates?'crates':isEditionTeams?'teams':pathname.includes('/matchups/')?'scores':['/staff','/archive','/corrections'].some(path=>pathname.startsWith(path))?'more':isEditionHome?'home':'detail')
+  const isEditionTeams=leagueNav&&(pathname===teamsPath||pathname.startsWith(teamsPath+'/'))
+  const [activeTab,setActiveTab]=useState(pathname==='/fantasy'?'fantasy':isCrates?'crates':isEditionTeams?'teams':pathname.includes('/matchups/')?'scores':['/staff','/archive','/corrections'].some(path=>pathname.startsWith(path))?'more':isEditionHome?'home':'detail')
   const [moreOpen,setMoreOpen]=useState(false)
   const [headerOnCulture,setHeaderOnCulture]=useState(false)
   const [compactNav,expandNav]=useCompactMobileNav(pathname,moreOpen)
@@ -225,6 +228,7 @@ function MobileAppNav(){
     return()=>{cancelAnimationFrame(frame);resize.disconnect();window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule)}
   },[pathname,isEditionHome])
   const tabFor=hash=>{
+    if(pathname==='/fantasy') return 'fantasy'
     if(isCrates) return 'crates'
     if(isEditionTeams) return 'teams'
     if(pathname.includes('/matchups/')) return 'scores'
@@ -256,7 +260,7 @@ function MobileAppNav(){
   useEffect(()=>{
     try{const parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());const get=t=>parts.find(p=>p.type===t)?.value;setSundayLive(get('weekday')==='Sun'&&(Number(get('hour'))>12||(Number(get('hour'))===12&&Number(get('minute'))>=30)))}catch{}
     router.prefetch(homePath)
-    router.prefetch(teamsPath)
+    if(leagueNav)router.prefetch(teamsPath)
     router.prefetch(archivePath)
     setMoreOpen(false)
     const preview=new URLSearchParams(window.location.search).get('app-preview')==='1'
@@ -305,10 +309,13 @@ function MobileAppNav(){
   },[pathname,expandNav])
 
   const items=[
-    {href:editionRoot?homePath:(sundayLive?'/#live-desk':'/'),label:editionRoot?'Home':(sundayLive?'Live':'Home'),icon:'Home',tab:'home',hash:editionRoot?undefined:(sundayLive?'#live-desk':undefined),active:activeTab==='home'||activeTab==='detail'},
-    {href:homePath+'#scores',label:'Scores',tab:'scores',hash:'#scores',active:activeTab==='scores'},
-    {href:teamsPath,label:'Teams',tab:'teams',active:activeTab==='teams'},
+    {href:loog&&sundayLive?LOOG_HOME+'#live-desk':homePath,label:loog&&sundayLive?'Live':'Home',icon:'Home',tab:'home',hash:loog&&sundayLive?'#live-desk':undefined,active:activeTab==='home'||activeTab==='detail'},
+    ...(leagueNav?[
+      {href:homePath+'#scores',label:'Scores',tab:'scores',hash:'#scores',active:activeTab==='scores'},
+      {href:teamsPath,label:'Teams',tab:'teams',active:activeTab==='teams'},
+    ]:[]),
     {href:archivePath,label:'Crates',tab:'crates',active:activeTab==='crates'},
+    ...(!leagueNav?[{href:'/fantasy',label:'Fantasy',icon:'Scores',tab:'fantasy',active:activeTab==='fantasy'}]:[]),
   ]
   const navigate=(event,item)=>{
     if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return
@@ -317,6 +324,11 @@ function MobileAppNav(){
     setMoreOpen(false)
     pendingScroll.current?.()
     setActiveTab(item.tab)
+    if(item.tab==='fantasy'){
+      if(pathname==='/fantasy')resetAppScroll()
+      else router.push('/fantasy')
+      return
+    }
     if(item.tab==='crates'){
       if(pathname===archivePath)resetAppScroll()
       else router.push(archivePath)
@@ -340,16 +352,17 @@ function MobileAppNav(){
     {moreOpen&&<aside className="appMoreSheet" aria-label="More and settings">
       <div className="appMoreHead"><small>THE BRIEF</small><b>More</b><button type="button" onClick={()=>setMoreOpen(false)} aria-label="Close more menu">×</button></div>
       <div className="appSettings"><small>SETTINGS</small><ArticleAlertSettings edition={edition}/></div>
-      <div className="appMoreLinks"><Link href={homePath+"#league"} data-section-link><MoreMenuIcon name="Staff"/><span>The League</span></Link>{editionRoot&&<><Link href={homePath+"#standings"} data-section-link><MoreMenuIcon name="Archive"/><span>Standings</span></Link><Link href={homePath+"#transactions"} data-section-link><MoreMenuIcon name="Archive"/><span>The Wire</span></Link>{LIVE_DESK_ENABLED&&<Link href={homePath+"#live-desk"} data-section-link><MoreMenuIcon name="Archive"/><span>Live Desk</span></Link>}</>}{editionRoot?<><Link href={editionRoot+"/newsroom"} onClick={()=>setMoreOpen(false)}><MoreMenuIcon name="Staff"/><span>{edition.name} newsroom</span></Link></>:<>
+      <div className="appMoreLinks">{leagueNav&&<><Link href={homePath+"#league"} data-section-link><MoreMenuIcon name="Staff"/><span>The League</span></Link><Link href="/" prefetch={false}><MoreMenuIcon name="Staff"/><span>The Brief front page</span></Link><Link href="/fantasy" prefetch={false}><MoreMenuIcon name="Archive"/><span>Fantasy editions</span></Link></>}{editionRoot&&<><Link href={homePath+"#standings"} data-section-link><MoreMenuIcon name="Archive"/><span>Standings</span></Link><Link href={homePath+"#transactions"} data-section-link><MoreMenuIcon name="Archive"/><span>The Wire</span></Link>{LIVE_DESK_ENABLED&&<Link href={homePath+"#live-desk"} data-section-link><MoreMenuIcon name="Archive"/><span>Live Desk</span></Link>}</>}{editionRoot?<><Link href={editionRoot+"/newsroom"} onClick={()=>setMoreOpen(false)}><MoreMenuIcon name="Staff"/><span>{edition.name} newsroom</span></Link></>:<>
         <Link href="/staff"><MoreMenuIcon name="Staff"/><span>Staff</span></Link>
         <Link href="/corrections"><MoreMenuIcon name="Corrections"/><span>Corrections</span></Link></>}
       </div>
     </aside>}
-    <nav className="appTabBar" data-compact={compactNav} data-active-tab={moreOpen?'more':['detail','culture'].includes(activeTab)?'home':activeTab} aria-label="App navigation">
+    <nav className="appTabBar" data-compact={compactNav} data-active-tab={moreOpen?'more':['detail','culture'].includes(activeTab)?'home':activeTab} data-public-nav={!leagueNav} aria-label="App navigation">
       <span className="appTabGlider" aria-hidden="true"/>
       {items.map(item=><Link
       key={item.label}
       href={item.href}
+      prefetch={item.tab==='fantasy'?false:undefined}
       className={item.active?'active':''}
       aria-current={item.active?'page':undefined}
       aria-label={item.label}

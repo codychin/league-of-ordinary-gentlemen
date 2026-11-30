@@ -19,12 +19,11 @@ test('desktop primary navigation sticks without a layout jump and keeps keyboard
  await page.setViewportSize({width:761,height:900});await expect(nav).toBeVisible();await expect(nav).toHaveCSS('position','sticky');
  await page.setViewportSize({width:760,height:900});await expect(nav).toBeHidden();await expect(page.getByRole('navigation',{name:'App navigation'})).toBeVisible();
 });
-test('mobile has one primary navigation and preserves League through More and history',async({page})=>{
+test('mobile has one primary navigation and preserves Fantasy handoff and history',async({page})=>{
  test.skip(page.viewportSize().width>760,'Mobile behavior');await page.goto('/articles/marnie-detroit-school');
  await expect(page.locator('.siteNav')).toBeHidden();const nav=page.getByRole('navigation',{name:'App navigation'});await expect(nav).toBeVisible();
- await nav.getByRole('button',{name:'More',exact:true}).click();
- const league=page.getByRole('link',{name:'The League',exact:true});await expect(league).toHaveAttribute('href','/#league');await league.click();
- await expect(page).toHaveURL(/\/#league$/);await expect.poll(()=>page.locator('#league').evaluate(e=>Math.abs(e.getBoundingClientRect().top-parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)-(parseFloat(getComputedStyle(e).scrollMarginTop)||0)))).toBeLessThan(2);
+ const fantasy=nav.getByRole('link',{name:'Fantasy',exact:true});await expect(fantasy).toHaveAttribute('href','/fantasy');await fantasy.click();
+ await expect(page).toHaveURL(/\/fantasy$/);await expect(page.getByRole('heading',{name:'Fantasy editions',exact:true})).toBeVisible();
  await page.goBack();await expect(page).toHaveURL(/articles\/marnie-detroit-school$/);await expect(nav).toBeVisible();
  await page.screenshot({path:`/workspace/font-qa/mobile-single-navigation-${page.viewportSize().width}.png`});
  await page.goto('/doge/articles/maude-saturation-bombing-daniel-jones');await nav.getByRole('button',{name:'More',exact:true}).click();

@@ -3,6 +3,10 @@ import SiteNav from '../components/SiteNav'
 import {writers} from '../articles/writers'
 import {staffBios} from '../articles/staff-bios'
 
+import {SITE_ORIGIN} from '../../lib/public-sitemap.mjs'
+
+export const metadata={title:'The Newsroom | The Brief',description:'Meet the correspondents of The Brief, an independent sports publication.',alternates:{canonical:SITE_ORIGIN+'/staff'}}
+
 export default function Staff(){
   return <>
     <header className="articleHeader">

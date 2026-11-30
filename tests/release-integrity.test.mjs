@@ -4,7 +4,7 @@ import fs from 'node:fs';
 
 const read=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const exists=p=>fs.existsSync(new URL('../'+p,import.meta.url));
-const page=read('app/page.js');
+const page=read('app/loog/page.js');
 const reels=read('app/components/ReelsShelf.jsx');
 const scores=read('app/components/LiveWeek3Surfaces.jsx');
 const editions=read('lib/edition-content.js');

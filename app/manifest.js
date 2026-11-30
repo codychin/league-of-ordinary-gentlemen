@@ -3,7 +3,7 @@ export default function manifest() {
     id: '/',
     name: 'The Brief of Ordinary Gentleman',
     short_name: 'The Brief',
-    description: 'Fantasy football, personal grievances and other matters of irrelevance.',
+    description: 'Sports, culture, investigations and other matters of irrelevance.',
     lang: 'en-US',
     dir: 'ltr',
     start_url: '/',

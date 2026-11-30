@@ -33,7 +33,7 @@ test('Yahoo Week8 archive preserves all six matchups and twelve rosters independ
 });
 test('stable identity routing survives provider team renames and historical links carry week',()=>{
  const source=readFileSync('app/components/LiveWeek3Surfaces.jsx','utf8');assert.match(source,/idSlugs\[g.home\?\.id\]/);assert.match(source,/11:'lloyd-rings'/);
- for(const path of ['app/page.js','app/components/EditionScoreboard.jsx'])assert.match(readFileSync(path,'utf8'),/\?week=/);
+ for(const path of ['app/loog/page.js','app/components/EditionScoreboard.jsx'])assert.match(readFileSync(path,'utf8'),/\?week=/);
  for(const path of ['app/matchups/[a]/[b]/page.js','app/components/editions/Matchup.js'])assert.match(readFileSync(path,'utf8'),/await searchParams/);
 });
 

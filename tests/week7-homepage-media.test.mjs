@@ -44,7 +44,7 @@ test('Week 7 has exactly six authorized packaged recaps per edition',()=>{
  }
 });
 test('Week 7 release binds only homepages; matchup text and historic assets remain separate',()=>{
- const page=read('app/page.js'),config=read('lib/edition-content.js');
+ const page=read('app/loog/page.js'),config=read('lib/edition-content.js');
  assert.match(page,/week7Reels\('loog'\)/);assert.match(page,/loog-week7-recap-v2/);
  for(const e of ['sunday-crew','doge']){assert.ok(config.includes(`week7Reels('${e}')`));assert.ok(config.includes(`${e}-week7-recap-v2`));}
  for(const p of ['app/matchups/[a]/[b]/page.js','app/components/editions/Matchup.js'])assert.ok(!read(p).includes('<video'));

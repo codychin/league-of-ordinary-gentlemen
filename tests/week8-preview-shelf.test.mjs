@@ -57,10 +57,10 @@ test('actual complete reviews remain distinguishable from waived personal playba
   assert.equal(selectWeek8PreviewCohort(rows,'sunday-crew',authority).length,6);
 });
 test('all homepages replace the recap shelf only when a complete preview cohort is available',()=>{
-  for(const file of ['app/page.js','app/components/editions/Home.js']) {
+  for(const file of ['app/loog/page.js','app/components/editions/Home.js']) {
     const source=fs.readFileSync(file,'utf8');
     const preview=source.indexOf('<ReelsShelf reels={previewReels}');
-    const recap=source.indexOf(file==='app/page.js'?'<ReelsShelf reels={publishedReels}':'<ReelsShelf reels={reels}');
+    const recap=source.indexOf(file==='app/loog/page.js'?'<ReelsShelf reels={publishedReels}':'<ReelsShelf reels={reels}');
     assert.ok(preview>0&&recap>preview);
     assert.match(source,/previewReels.length!==6&&(?:reels.length>0&&)?<ReelsShelf reels=\{(?:publishedReels|reels)\}/);
     assert.match(source,/previewReels.length===6/);
