@@ -234,7 +234,7 @@ function MobileAppNav(){
     if(pathname.includes('/matchups/')) return 'scores'
     if(['/staff','/archive','/corrections',...(editionRoot?[editionRoot+'/newsroom',editionRoot+'/archive']:[])].some(path=>pathname.startsWith(path))) return 'more'
     if(!isEditionHome) return document.querySelector('[data-app-section="culture"]')?'culture':'detail'
-    if(hash==='#scores'||hash==='#week4'||hash==='#current-scores'||hash==='#scores-week3') return 'scores'
+    if(hash==='#scores'||hash==='#week4'||hash==='#current-scores') return 'scores'
     return hash==='#culture'?'culture':'home'
   }
   const resetAppScroll=()=>window.scrollTo({top:0,left:0,behavior:'instant'})

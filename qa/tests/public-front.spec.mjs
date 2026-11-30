@@ -35,9 +35,14 @@ test('old links keep LOOG anchors and the installed reader keeps its identity',a
   await page.goto('/?app-preview=1&campaign=retained#scores');
   await expect(page).toHaveURL(/\/loog\?app-preview=1&campaign=retained#scores$/);
   await expect(page.locator('#scores')).toBeVisible();
-  await page.goto('/#transactions');
-  await expect(page).toHaveURL(/\/loog#transactions$/);
-  await expect(page.locator('#transactions')).toBeAttached();
+  for(const [old,anchor] of [['/?tab=scores','scores'],['/#week4','scores'],['/#current-scores','scores'],['/#league','league'],['/#transactions','transactions'],['/?app-preview=1#scores-week3','scores-week3']]){
+    await page.goto(old);
+    await expect.poll(()=>{const url=new URL(page.url());return url.pathname+url.hash;}).toBe('/loog#'+anchor);
+    await expect(page.locator('#'+anchor)).toBeVisible();
+  }
+  await page.goto('/?app-preview=1&tab=culture#culture');
+  await expect.poll(()=>{const url=new URL(page.url());return url.pathname+url.hash;}).toBe('/#culture');
+  await expect(page.locator('#culture')).toBeVisible();
   const manifest=await (await request.get('/manifest.webmanifest')).json();
   expect([manifest.id,manifest.start_url,manifest.scope]).toEqual(['/','/','/']);
   const sitemap=await (await request.get('/sitemap.xml')).text();
