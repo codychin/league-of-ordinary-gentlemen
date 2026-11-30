@@ -4,7 +4,7 @@ import {mkdtempSync,writeFileSync,readFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
 import {spawnSync} from 'node:child_process';
-import {validatePublicPage} from '../scripts/operations/public-route-validation.mjs';
+import {validatePublicPage,validateFantasyCoverage} from '../scripts/operations/public-route-validation.mjs';
 const good='<html><body><h1>The Juice Box Guy</h1><p>The Brief</p><script>self.__next_f.push(["404: This page could not be found."])</script></body></html>';
 test('inert Next.js not-found data does not mark valid content missing',()=>validatePublicPage(200,good,{article:true,expectedTitle:'The Juice Box Guy'}));
 for(const html of ['<h1>The Brief</h1><p>Story not found.</p>','<h1>The Brief</h1><p>404: This page could not be found.</p>','<h1>Authentication Required</h1>','<script>The Brief</script>'])test('reject actual missing/protected content '+html.slice(0,30),()=>assert.throws(()=>validatePublicPage(200,html,{article:true})));
@@ -15,7 +15,17 @@ const detroit=JSON.parse(readFileSync('app/articles/marnie-detroit-school.js','u
 const plateHtml=detroit.body.filter(p=>p.type==='image').map(p=>'<figure class="articleInlineFigure"><img src="'+p.src+'" alt="'+p.alt+'"/><figcaption>'+p.caption+'</figcaption></figure>').join('');
 const detroitHtml='<h1>'+detroit.title+'</h1><p>The Brief</p><p>'+detroit.dek+'</p><div class="articleBylineShare">Marnie</div><figure>The Detroit School in performance.</figure><article class="articleBody">'+plateHtml+'</article>';
 function homepageFixture(root){return '<p>The Brief</p><section aria-label="Lead story: '+'What the Hell is this Dude Doing?'+'"><a href="'+root+'/articles/marnie-sea-lion"><img src="/images/editorial/sea-lion/dj-moore-cbs-bills.webp" alt="DJ Moore grabs his ankles mid-flop in the end zone as a Bills teammate reaches for the football."/></a></section><section aria-label="Recent stories"><h3>An Open Letter from the AI Newsroom</h3><h3>The Chargers Have Thought of Everything</h3><h3>Baker Mayfield and the Comparative Merits of Abstention</h3></section>';}
-const fantasyHtml='<main><p>The Brief</p><h1>Your league deserves beat reporters.</h1><video playsinline></video><h2>A week in your league</h2><h2>Meet the beat reporters</h2></main>';
+const fantasyHtml='<main><p>The Brief</p><h1>Your league deserves beat reporters.</h1><video playsInline="" src="/reels/sample-preview.mp4" aria-label="Matchup preview: Before kickoff"></video><video playsInline="" src="/reels/sample-recap.mp4" aria-label="Matchup recap: After the game"></video><h2 id="coverage-title">Your league has lore. Give it a newsroom.</h2><h2>Meet the beat reporters</h2></main>';
+test('Fantasy smoke checks the actual React casing and ignores changes to editorial copy',()=>{
+ for(const html of [fantasyHtml,fantasyHtml.replaceAll('playsInline','playsinline'),fantasyHtml.replace('Your league has lore. Give it a newsroom.','A new heading')])
+  assert.doesNotThrow(()=>validateFantasyCoverage(html));
+});
+test('Fantasy smoke rejects missing and duplicate clips, missing inline support, and inert markup',()=>{
+ const missing= fantasyHtml.replace(/<video\b[^>]*sample-recap[^>]*><\/video>/,'');
+ const videos = fantasyHtml.match(/<video\b[^>]*><\/video>/g).join('');
+ for(const html of [missing,fantasyHtml.replace('sample-recap.mp4','sample-preview.mp4'),fantasyHtml.replaceAll('playsInline','data-inline'),fantasyHtml.replace('id="coverage-title"','id="wrong"'),fantasyHtml.replace(videos,'<template>'+videos+'</template>'),missing+'<script>'+videos+'</script>'])
+  assert.throws(()=>validateFantasyCoverage(html));
+});
 const sha='a'.repeat(40);
 const project='prj_h89MCmxn3Mr3O0wRpnwstM917E0l';
 const team='team_hU7RX1oX9Ea0W2U9ieHwNxzL';

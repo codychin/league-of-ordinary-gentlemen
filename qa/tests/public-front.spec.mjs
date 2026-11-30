@@ -8,6 +8,9 @@ test('editorial home stays readable without a fantasy provider or league traffic
   await page.route('**/api/live-scores*',r=>r.abort());
   const response=await page.goto('/');
   expect(response.status()).toBe(200);
+  await expect(page.locator('.mast h1')).toHaveText('The Brief');
+  await expect(page.locator('.mast .dek')).toHaveText('Sport, with particular attention to the ostensibly incidental.');
+  await expect(page.locator('footer b')).toHaveText('The Brief of Ordinary Gentleman');
   await expect(page.locator('main[aria-label="The Brief front page"] .immersiveLead')).toBeVisible();
   await expect(page.locator('[aria-label="Recent stories"] > article')).toHaveCount(3);
   for(const selector of ['#league','#scores','#standings','#transactions','#live-desk','.editionScoreSection','[data-matchup-layout]']){

@@ -2,7 +2,7 @@
 // Production smoke test. Every expected public article must return HTTP 200 and render actual content.
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {validatePublicPage} from './public-route-validation.mjs';
+import {validatePublicPage,validateFantasyCoverage} from './public-route-validation.mjs';
 const origin=(process.env.BASE_URL||'https://www.ordinarybrief.com').replace(/\/$/,'');
 const slug=process.env.ARTICLE_SLUG||'newsroom-ai-apology';
 const expectedTitle=process.env.EXPECTED_TITLE||'An Open Letter from the AI Newsroom';
@@ -24,10 +24,10 @@ for(const path of paths){
    assert.ok(!body.includes('reel-state-loog-'),'League video shelf has returned to the public front');
   }
   if(path==='/fantasy'){
-   for(const copy of ['beat reporters.','A week in your league','Meet the beat reporters']){
+   for(const copy of ['beat reporters.','Meet the beat reporters']){
     assert.ok(body.includes(copy),'Fantasy launch copy missing: '+copy);
    }
-   assert.ok(body.includes('playsinline'),'Fantasy preview clips missing');
+   validateFantasyCoverage(body);
   }
   const ok=true;
   console.log(ok?'PASS':'FAIL',res.status,path,'title:',article?body.includes(expectedTitle):'n/a');
