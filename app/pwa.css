@@ -136,7 +136,7 @@
   html.standaloneApp[data-app-tab='detail'] .articleMain,
   html.standaloneApp[data-app-tab='culture'] .articleMain{padding-top:calc(env(safe-area-inset-top) + 24px)}
   html.standaloneApp[data-app-tab='home'] main>.affairs,
-  html.standaloneApp[data-app-tab='home'] main>.scoreSection:not(:target),
+  html.standaloneApp[data-app-tab='home'] main>.scoreSection:not([data-app-score-bookmark]),
   html.standaloneApp[data-app-tab='home'] main>.upcoming{display:none}
   html.standaloneApp[data-app-tab='scores'] header,
   html.standaloneApp[data-app-tab='culture'] header,
@@ -157,7 +157,7 @@
     html[data-app-tab='detail'] .articleMain,
     html[data-app-tab='culture'] .articleMain{padding-top:calc(env(safe-area-inset-top) + 24px)}
     html[data-app-tab='home'] main>.affairs,
-    html[data-app-tab='home'] main>.scoreSection:not(:target),
+    html[data-app-tab='home'] main>.scoreSection:not([data-app-score-bookmark]),
     html[data-app-tab='home'] main>.upcoming{display:none}
     html[data-app-tab='scores'] header,
     html[data-app-tab='culture'] header{display:none}

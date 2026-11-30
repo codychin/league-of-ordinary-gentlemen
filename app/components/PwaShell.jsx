@@ -247,6 +247,13 @@ function MobileAppNav(){
     const nextTab=tabFor(hash)
     setActiveTab(nextTab)
     document.documentElement.dataset.appTab=nextTab
+    // pushState and replaceState need not update CSS :target. Give only the
+    // requested LOOG archive section an exception to the standalone Home mask.
+    const historical=pathname===LOOG_HOME&&hash.startsWith('#scores-week')
+      ?document.getElementById(hash.slice(1)):null
+    const marked=document.querySelector('[data-app-score-bookmark]')
+    if(marked&&marked!==historical)marked.removeAttribute('data-app-score-bookmark')
+    if(historical?.classList.contains('scoreSection'))historical.setAttribute('data-app-score-bookmark','')
     document.querySelectorAll('.siteNav a').forEach(link=>{
       const url=new URL(link.href,window.location.origin)
       const current=url.pathname===archivePath?isCrates:url.pathname===pathname&&url.hash===hash
