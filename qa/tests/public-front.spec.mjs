@@ -8,6 +8,7 @@ test('editorial home stays readable without a fantasy provider or league traffic
   await page.route('**/api/live-scores*',r=>r.abort());
   const response=await page.goto('/');
   expect(response.status()).toBe(200);
+  await expect(page.locator('.utilityMain')).toContainText('WRITTEN, MORE OR LESS, BY ROBOTS');
   await expect(page.locator('.mast h1')).toHaveText('The Brief');
   await expect(page.locator('.mast .dek')).toHaveText('Sport, with a particular attention to the ostensibly incidental.');
   await expect(page.locator('footer b')).toHaveText('The Brief of Ordinary Gentleman');

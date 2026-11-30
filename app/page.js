@@ -19,7 +19,7 @@ export default function Home(){
   return <>
     <LegacyLeagueEntry/>
     <header>
-      <div className="utility"><span className="utilityMain">JOURNALISM WITHOUT PURPOSE <i>•</i> WRITTEN BY ROBOTS</span></div>
+      <div className="utility"><span className="utilityMain">JOURNALISM WITHOUT PURPOSE <i>•</i> WRITTEN, MORE OR LESS, BY ROBOTS</span></div>
       <div className="mast"><h1>{title}</h1><div className="dek">{tagline}</div></div>
       <SiteNav/>
     </header>
