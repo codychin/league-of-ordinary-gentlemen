@@ -11,7 +11,7 @@ const parsed=new URL(origin);
 assert.equal(parsed.origin,origin,'Expected an HTTPS origin without credentials or a path');
 if(process.env.VERCEL_TRUSTED_OIDC_TOKEN)assert.ok(parsed.hostname.endsWith('.vercel.app'),'Identity credentials require a verified Vercel deployment origin');
 assert.match(slug,/^[a-z0-9-]+$/);
-const paths=['/','/sunday-crew','/doge',...['','/sunday-crew','/doge'].map(prefix=>prefix+'/articles/'+slug)];
+const paths=['/','/fantasy','/loog','/sunday-crew','/doge',...['','/sunday-crew','/doge'].map(prefix=>prefix+'/articles/'+slug)];
 let errors=0;
 for(const path of paths){
  try{
@@ -19,6 +19,16 @@ for(const path of paths){
   const body=await res.text();
   const article=path.includes('/articles/');
   validatePublicPage(res.status,body,{article,expectedTitle:article?expectedTitle:undefined});
+  if(path==='/'){
+   assert.ok(body.includes('aria-label="Recent stories"'),'Public editorial front missing recent stories');
+   assert.ok(!body.includes('reel-state-loog-'),'League video shelf has returned to the public front');
+  }
+  if(path==='/fantasy'){
+   for(const copy of ['beat reporters.','A week in your league','Meet the beat reporters']){
+    assert.ok(body.includes(copy),'Fantasy launch copy missing: '+copy);
+   }
+   assert.ok(body.includes('playsinline'),'Fantasy preview clips missing');
+  }
   const ok=true;
   console.log(ok?'PASS':'FAIL',res.status,path,'title:',article?body.includes(expectedTitle):'n/a');
   if(!ok)errors++;

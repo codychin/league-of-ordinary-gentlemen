@@ -3,6 +3,7 @@ import SiteNav from '../components/SiteNav';
 import InterestForm from './InterestForm';
 import FantasyReels from './FantasyReels';
 import {fantasySamples} from '../../lib/fantasy-samples.mjs';
+import {fantasyInterestMode} from '../../lib/fantasy-interest.mjs';
 import {fantasyReporting, fantasyNewsroom} from '../../lib/fantasy-reporting.mjs';
 import {writers} from '../articles/writers';
 import styles from './fantasy.module.css';
@@ -22,6 +23,7 @@ const matchup='/matchups/skatt/shake-baker?week=10';
 const scores=[['I’m a Skatt man','160.75'],['Shake ’N Baker','159.56']];
 
 export default function Fantasy(){
+ const interestMode=fantasyInterestMode(process.env);
  return <>
   <header className="articleHeader"><Link href="/" className="miniMast">The Brief of Ordinary Gentleman</Link><SiteNav/></header>
   <main className={styles.page}>
@@ -36,7 +38,9 @@ export default function Fantasy(){
     </Link>}/>
     <div className={styles.heroPitch}>
      <p className={styles.dek}>Written recaps, video reports, and a weekly Autopsy about your league, by people who know the standings and the group chat.</p>
-     <InterestForm preview={process.env.VERCEL_ENV!=='production'}/>
+     {process.env.VERCEL_ENV==='production'&&interestMode!=='live'
+      ?<div className={styles.signup}><h2>Early access is coming soon</h2></div>
+      :<InterestForm preview={interestMode!=='live'}/>}
     </div>
    </section>
    <section className={styles.coverage} aria-labelledby="coverage-title">
