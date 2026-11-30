@@ -31,15 +31,37 @@ test('editorial home stays readable without a fantasy provider or league traffic
   await expect(page.locator('#scores')).toBeAttached();
 });
 
-test('old links keep LOOG anchors and the installed reader keeps its identity',async({page,request})=>{
-  await page.goto('/?app-preview=1&campaign=retained#scores');
-  await expect(page).toHaveURL(/\/loog\?app-preview=1&campaign=retained#scores$/);
-  await expect(page.locator('#scores')).toBeVisible();
-  for(const [old,anchor] of [['/?tab=scores','scores'],['/#week4','scores'],['/#current-scores','scores'],['/#league','league'],['/#transactions','transactions'],['/?app-preview=1#scores-week3','scores-week3']]){
-    await page.goto(old);
+// Each legacy bookmark is a separate cold entry, rather than rapidly unloading a
+// document while its RSC and media requests are still in flight on WebKit.
+for(const [old,anchor] of [
+  ['/?app-preview=1&campaign=retained#scores','scores'],
+  ['/?tab=scores','scores'],
+  ['/#week4','scores'],
+  ['/#current-scores','scores'],
+  ['/#league','league'],
+  ['/#transactions','transactions'],
+  ['/?app-preview=1#scores-week3','scores-week3'],
+]){
+  test(`legacy bookmark ${old} still opens its LOOG section`,async({page})=>{
+    await page.goto(old,{waitUntil:'domcontentloaded'});
     await expect.poll(()=>{const url=new URL(page.url());return url.pathname+url.hash;}).toBe('/loog#'+anchor);
+    if(old.includes('campaign=')){
+      expect(new URL(page.url()).searchParams.get('campaign')).toBe('retained');
+      expect(new URL(page.url()).searchParams.get('app-preview')).toBe('1');
+    }
     await expect(page.locator('#'+anchor)).toBeVisible();
-  }
+    if(anchor==='scores-week3'){
+      await expect(page.locator('#scores-week3 h2')).toHaveText('Week 3 Final');
+      const mobile=page.viewportSize().width<=760;
+      if(mobile){
+        await expect(page.locator('html')).toHaveAttribute('data-app-tab','home');
+        await expect(page.locator('#scores')).toBeHidden();
+      }
+    }
+  });
+}
+
+test('editorial anchors and index URLs remain on the public site',async({page,request})=>{
   await page.goto('/?app-preview=1&tab=culture#culture');
   await expect.poll(()=>{const url=new URL(page.url());return url.pathname+url.hash;}).toBe('/#culture');
   await expect(page.locator('#culture')).toBeVisible();
