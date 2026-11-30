@@ -78,7 +78,15 @@ test('Fantasy presents real samples, signup and existing league access',async({p
   await expect(page.getByRole('heading',{name:'Your league deserves a beat reporter.'})).toBeVisible();
   await expect(page.getByText(/THE BRIEF FANTASY.*COMING SOON/)).toBeVisible();
   await expect(page.getByRole('heading',{name:'Find your league'})).toBeVisible();
-  await expect(page.getByRole('link',{name:'Read the written recap'})).toHaveAttribute('href','/matchups/skatt/shake-baker?week=10');
+  await expect(page.getByRole('heading',{name:'The score is only the first sentence.'})).toBeVisible();
+  for(const heading of ['Every game gets a writeup.','Your $2 claim is on the record.','Start / Sit of the Week','The standings don’t tell you why.']){
+    await expect(page.getByRole('heading',{name:heading,exact:true})).toBeVisible();
+  }
+  await expect(page.getByText('Quentin Johnston',{exact:true})).toBeVisible();
+  await expect(page.getByText('Two-thirds of a point. Two wins.',{exact:true})).toBeVisible();
+  await expect(page.getByRole('link',{name:/Read Marnie’s matchup recap/})).toHaveAttribute('href','/matchups/skatt/shake-baker?week=10');
+  await expect(page.getByRole('link',{name:'Read the written recap'})).toHaveAttribute('href','/matchups/pollard-greens/danir?week=10');
+  for(const name of ['Marnie Kells','Maude Gannon'])await expect(page.getByText(name,{exact:true})).toBeVisible();
   const videos=page.locator('main video[controls][playsinline]');
   await expect(videos).toHaveCount(2);
   for(const video of await videos.all()){

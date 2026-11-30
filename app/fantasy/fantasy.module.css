@@ -27,3 +27,22 @@
 .leagues h2{font-size:24px}.leagues ul{display:flex;gap:12px 22px;flex-wrap:wrap;list-style:none;padding:0;margin:12px 0 0}
 .leagues a{display:inline-block;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:3px;color:var(--fantasy-dark);padding:8px 0}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:28px;gap:20px}.sampleGrid{grid-template-columns:1fr;gap:12px}.sample{grid-template-columns:minmax(122px,38%) 1fr}.signup{padding:16px}}
+
+.coverage{border-top:1px solid #b8b0a1;padding:24px 0 38px}
+.coverageGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.coverageCard{display:flex;flex-direction:column;min-width:0;border:1px solid #d6ccbe;border-top:3px solid var(--fantasy-red);padding:18px}
+.coverageCard h3{font:700 clamp(23px,2.55vw,32px)/1.04 'Brief Nine F Native Preview',Georgia,serif;margin:0 0 8px}
+.coverageCard>p:not(.eyebrow){font-size:17px;line-height:1.45;margin:0 0 16px}
+.coverageExample{margin-top:auto;padding:12px;background:#f8f5ef;border-left:2px solid #b8b0a1}
+.exampleMeta{font:700 11px/1.4 'Brief Editorial Sans',Arial,sans-serif;letter-spacing:.07em;color:var(--fantasy-red);margin-bottom:8px}
+.coverageExample p,.coverageExample blockquote{font-size:16px;line-height:1.4;margin:8px 0}
+.coverageExample blockquote{font-style:italic}
+.coverageExample a,.sampleCopy a,.bottomPitch a{font:700 13px/1.45 'Brief Editorial Sans',Arial,sans-serif;color:var(--fantasy-red);text-decoration:underline;text-underline-offset:3px}
+.scoreSample,.wireSample{margin:8px 0;max-width:28ch}
+.scoreSample div,.wireSample div{display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px solid #d6ccbe}
+.scoreSample dd,.wireSample dd{font-weight:700;margin:0;text-align:right}
+.scoreSample dd{font-variant-numeric:tabular-nums}
+.bottomPitch{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #b8b0a1;padding:16px 0 20px}
+.bottomPitch p{margin:0;line-height:1.45}
+.hero[id]{scroll-margin-top:76px}
+@media(max-width:760px){.coverageGrid{grid-template-columns:1fr;gap:13px}.coverageCard{padding:15px}.coverage{padding-bottom:28px}}
