@@ -6,7 +6,7 @@ import {SITE_ORIGIN} from '../lib/public-sitemap.mjs';
 
 const title='The Brief';
 const publicationName='The Brief of Ordinary Gentleman';
-const tagline='Sport, with particular attention to the ostensibly incidental.';
+const tagline='Sport, with a particular attention to the ostensibly incidental.';
 const description='Sports, culture and investigations from The Brief. '+tagline;
 const previewImage=SITE_ORIGIN+'/icons/ordinary-brief-v3-512.png';
 export const metadata={

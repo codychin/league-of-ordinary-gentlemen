@@ -9,7 +9,7 @@ test('editorial home stays readable without a fantasy provider or league traffic
   const response=await page.goto('/');
   expect(response.status()).toBe(200);
   await expect(page.locator('.mast h1')).toHaveText('The Brief');
-  await expect(page.locator('.mast .dek')).toHaveText('Sport, with particular attention to the ostensibly incidental.');
+  await expect(page.locator('.mast .dek')).toHaveText('Sport, with a particular attention to the ostensibly incidental.');
   await expect(page.locator('footer b')).toHaveText('The Brief of Ordinary Gentleman');
   await expect(page.locator('main[aria-label="The Brief front page"] .immersiveLead')).toBeVisible();
   await expect(page.locator('[aria-label="Recent stories"] > article')).toHaveCount(3);
