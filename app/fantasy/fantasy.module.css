@@ -78,3 +78,18 @@
 @media(max-width:900px) and (min-width:761px){.hero h1{font-size:clamp(44px,5.55vw,60px)}.coverageGrid{gap:13px}.hero{column-gap:24px}}
 @media(max-width:760px){.page{padding-left:17px;padding-right:17px}.hero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"intro" "media" "pitch";gap:15px;padding-top:23px;padding-bottom:26px}.heroIntro{padding:0}.hero h1{font-size:clamp(36px,9.9vw,56px);max-width:none}.hero h1 span{white-space:normal}.reelGrid{aspect-ratio:1.24}.ticket{left:10px;bottom:19%;width:min(200px,54%);padding:6px 8px}.ticketRow{font-size:11px}.ticket .eyebrow{font-size:8px}.reelLabel{bottom:12px;left:7px;font-size:12px;gap:5px}.reelLabel small{font-size:8px}.playIcon{width:26px;height:26px;font-size:10px}.dek{margin:3px 0 14px}.desktopBreak{display:none}.coverageGrid{grid-template-columns:1fr;gap:25px}.boardScores dd{font-size:35px}}
 @media(max-width:350px){.ticket{width:57%}.ticketRow{font-size:10px}.reelLabel{font-size:11px}}
+
+/* Three editorial beats, not three columns. Alternate the artwork at wide sizes
+   while keeping DOM and narrow reading order unchanged. */
+@media(min-width:761px){
+ .coverageGrid{display:flex;flex-direction:column;gap:15px;max-width:1080px;margin:12px auto 0}
+ .coverageCard{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);grid-template-rows:1fr auto 1fr;grid-template-areas:"label art" "headline art" "link art";column-gap:clamp(24px,5.6vw,78px);min-height:205px;padding:14px 0 20px;border-bottom:1px solid var(--rule)}
+ .coverageCard:nth-child(2){grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);grid-template-areas:"art label" "art headline" "art link"}
+ .coverageCard:last-child{border-bottom:0;padding-bottom:9px}
+ .coverageCard>.eyebrow{grid-area:label;align-self:end;margin:0}
+ .coverageCard>h3{grid-area:headline;margin:7px 0 10px;font-size:clamp(29px,3.35vw,49px);max-width:14ch}
+ .coverageCard>a{grid-area:link;justify-self:start;align-self:start}
+ .coverageCard>:is(.board,.receiptWrap,.lineup){grid-area:art;align-self:center;box-shadow:5px 6px #b5a38642}
+ .board,.receiptWrap,.lineup{min-height:171px}
+ .receipt{min-height:151px;padding:11px 14px}
+}

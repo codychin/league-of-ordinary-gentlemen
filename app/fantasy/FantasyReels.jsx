@@ -19,7 +19,7 @@ export default function FantasyReels({clips,score}){
    const kind=i===0?'Preview':'Recap';
    return <div key={clip.id} className={styles.reel} data-opened={Boolean(opened[i])}>
     <video ref={el=>{videos.current[i]=el;}} controls playsInline preload="none" width="180" height="320"
-      poster={'/reels-hls/'+clip.id+'/poster.jpg'} src={'/reels/'+clip.id+'.mp4'}
+      poster={clip.poster||'/reels-hls/'+clip.id+'/poster.jpg'} src={'/reels/'+clip.id+'.mp4'}
       aria-label={clip.kind+': '+clip.title}
       onPlay={()=>{videos.current.forEach((v,index)=>{if(index!==i)v?.pause();});}}/>
     {!opened[i]&&<button className={styles.reelPlay} type="button" onClick={()=>start(i)} aria-label={'Play '+kind.toLowerCase()+' with '+clip.reporter}>

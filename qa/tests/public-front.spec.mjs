@@ -90,6 +90,12 @@ test('Fantasy presents real samples, signup and existing league access',async({p
   for(const name of ['Marnie Kells','Maude Gannon'])await expect(page.getByText(name,{exact:true})).toBeVisible();
   const videos=page.locator('main video[controls][playsinline]');
   await expect(videos).toHaveCount(2);
+  await expect(videos.first()).toHaveAttribute('poster','/images/fantasy/marnie-week10-preview-opening.jpg');
+  const pieces=await page.getByRole('region',{name:'A week in your league'}).getByRole('article').all();
+  const rows=await Promise.all(pieces.map(piece=>piece.boundingBox()));
+  expect(rows).toHaveLength(3);
+  expect(rows[1].y).toBeGreaterThan(rows[0].y+rows[0].height-1);
+  expect(rows[2].y).toBeGreaterThan(rows[1].y+rows[1].height-1);
   for(const video of await videos.all()){
     const src=await video.getAttribute('src'), poster=await video.getAttribute('poster');
     const head=await request.head(src);
