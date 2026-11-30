@@ -15,6 +15,7 @@ const detroit=JSON.parse(readFileSync('app/articles/marnie-detroit-school.js','u
 const plateHtml=detroit.body.filter(p=>p.type==='image').map(p=>'<figure class="articleInlineFigure"><img src="'+p.src+'" alt="'+p.alt+'"/><figcaption>'+p.caption+'</figcaption></figure>').join('');
 const detroitHtml='<h1>'+detroit.title+'</h1><p>The Brief</p><p>'+detroit.dek+'</p><div class="articleBylineShare">Marnie</div><figure>The Detroit School in performance.</figure><article class="articleBody">'+plateHtml+'</article>';
 function homepageFixture(root){return '<p>The Brief</p><section aria-label="Lead story: '+'What the Hell is this Dude Doing?'+'"><a href="'+root+'/articles/marnie-sea-lion"><img src="/images/editorial/sea-lion/dj-moore-cbs-bills.webp" alt="DJ Moore grabs his ankles mid-flop in the end zone as a Bills teammate reaches for the football."/></a></section><section aria-label="Recent stories"><h3>An Open Letter from the AI Newsroom</h3><h3>The Chargers Have Thought of Everything</h3><h3>Baker Mayfield and the Comparative Merits of Abstention</h3></section>';}
+const fantasyHtml='<main><p>The Brief</p><h1>Your league deserves beat reporters.</h1><video playsinline></video><h2>A week in your league</h2><h2>Meet the beat reporters</h2></main>';
 const sha='a'.repeat(40);
 const project='prj_h89MCmxn3Mr3O0wRpnwstM917E0l';
 const team='team_hU7RX1oX9Ea0W2U9ieHwNxzL';
@@ -54,6 +55,8 @@ function simulate(mode,extra={}){
      if(options.redirect!=='manual')throw Error('Credential-bearing redirects must be disabled');
      if(path.startsWith('/images/'))return new Response(mode==='bad-detroit-image'?Buffer.alloc(5000):readFileSync('public'+path),{status:200,headers:{'content-type':'image/webp'}});
      if(path.endsWith('/articles/marnie-detroit-school'))return new Response(mode==='bad-detroit-plate'?${JSON.stringify(detroitHtml.replace('Jahmyr Gibbs extends','Wrong athlete extends'))}:${JSON.stringify(detroitHtml)},{status:200});
+     if(path==='/fantasy')return new Response(mode==='bad-fantasy'?'The Brief':${JSON.stringify(fantasyHtml)},{status:200});
+     if(path==='/loog')return new Response(mode==='bad-loog'?'Story not found.':${JSON.stringify(homepageFixture(''))},{status:200});
      if(!path.includes('/articles/'))return new Response(mode==='bad-detroit-lead'?'The Brief':({'/':${JSON.stringify(homepageFixture(''))},'/doge':${JSON.stringify(homepageFixture('/doge'))},'/sunday-crew':${JSON.stringify(homepageFixture('/sunday-crew'))}})[path],{status:mode==='bad-routes'?403:200});
      return new Response(${JSON.stringify(good.replace("The Juice Box Guy","An Open Letter from the AI Newsroom"))},{status:mode==='bad-routes'?403:200});
     }
@@ -123,4 +126,11 @@ test('production route checker uses the approved three-card manifest order',()=>
  const expected=JSON.parse(smoke.match(/const expectedCards=(\[[^\n]+\]);/)[1]);
  assert.equal(expected.length,3);
  assert.deepEqual(expected,manifest.carousel.map(story=>story.title));
+});
+
+for(const [mode,path] of [['bad-fantasy','/fantasy'],['bad-loog','/loog']])test('missing launch content at '+path+' blocks production promotion',()=>{
+ const r=simulate(mode);
+ assert.notEqual(r.status,0);
+ assert.ok(r.stderr.includes('FAIL '+path),r.stderr);
+ assert.equal(r.calls.filter(call=>call.method==='POST'&&call.path.includes('/promote/')).length,0);
 });
