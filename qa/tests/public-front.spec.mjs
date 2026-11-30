@@ -80,6 +80,12 @@ test('Fantasy presents real samples, signup and existing league access',async({p
   await expect(page.getByRole('heading',{name:'Find your league'})).toBeVisible();
   await expect(page.getByRole('heading',{name:'A week in your league'})).toBeVisible();
   const coverage=page.getByRole('region',{name:'A week in your league'});
+  await expect(coverage.getByText('Three stories from a real fantasy league.',{exact:true})).toBeVisible();
+  await expect(coverage.getByText(/League of Ordinary Gentlemen|\bLOOG\b/i)).toHaveCount(0);
+  const intro=coverage.locator('[data-coverage-intro]');
+  await expect(intro).toHaveCSS('border-bottom-width','1px');
+  const [introBox,firstStory]=await Promise.all([intro.boundingBox(),coverage.getByRole('article').first().boundingBox()]);
+  expect(firstStory.y-(introBox.y+introBox.height)).toBeLessThanOrEqual(8);
   for(const title of ['Please appreciate the ordinary seven','Two-thirds of a point. Two wins.','Route 22 Has Now Reached the Trade-Proposal Stage of a Hostage Negotiation']){
     await expect(coverage.getByText(title,{exact:true})).toBeVisible();
   }

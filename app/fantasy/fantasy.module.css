@@ -47,9 +47,11 @@
 
 .coverage{border-top:2px solid var(--ink);padding:25px 0 36px}
 .coverage h2,.newsroom h2{font:700 clamp(33px,4.35vw,57px)/.98 var(--display);letter-spacing:-.035em;margin:0}
+.coverageHeader{border-bottom:1px solid var(--rule);padding-bottom:15px}
 .coverageIntro{font:400 17px/1.45 Georgia,serif;margin:12px 0 0;color:var(--mute)}
-.coverageGrid{display:flex;flex-direction:column;max-width:1110px;margin:12px auto 0}
+.coverageGrid{display:flex;flex-direction:column;max-width:1110px;margin:0 auto}
 .coverageCard{display:grid;grid-template-columns:minmax(0,.79fr) minmax(0,1.21fr);grid-template-areas:"story clipping";align-items:center;gap:clamp(22px,5vw,78px);border-bottom:1px solid var(--rule);padding:24px 0;min-width:0}
+@media(min-width:761px){.coverageCard:first-child{padding-top:18px}.coverageCard:first-child .beatCopy{align-self:start;padding-top:clamp(17px,3vw,38px)}}
 .coverageCard:nth-child(2){grid-template-columns:minmax(0,1.21fr) minmax(0,.79fr);grid-template-areas:"clipping story"}
 .coverageCard:last-child{border-bottom:0;padding-bottom:6px}
 .beatCopy{grid-area:story;min-width:0}
@@ -88,7 +90,7 @@
 .newsroom li small{font:700 10px/1.25 var(--util);letter-spacing:.08em;text-transform:uppercase;color:var(--fantasy-red)}
 @media(max-width:760px){
  .coverage{padding-top:19px;padding-bottom:24px}
- .coverageGrid{margin-top:6px}
+ .coverageHeader{padding-bottom:13px}
  .coverageCard,.coverageCard:nth-child(2){grid-template-columns:minmax(0,1fr);grid-template-areas:"story" "clipping";gap:13px;padding:19px 0}
  .coverageCard:last-child{padding-bottom:1px}
  .beatCopy .eyebrow{margin-bottom:5px}

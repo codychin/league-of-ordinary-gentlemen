@@ -14,7 +14,7 @@ export const metadata={
 };
 
 const editions=[
- ['/loog','League of Ordinary Gentlemen'],
+ ['/loog','Original league'],
  ['/sunday-crew','Sunday Crew'],
  ['/doge','DOGE4'],
 ];
@@ -31,7 +31,7 @@ export default function Fantasy(){
      <h1 id="fantasy-title">Your league deserves <span>beat reporters.</span></h1>
     </div>
     <FantasyReels clips={fantasySamples} score={<Link className={styles.ticket} href={matchup} prefetch={false} aria-label="Read the written matchup: I’m a Skatt man 160.75, Shake ’N Baker 159.56">
-     <span className={styles.eyebrow}>FINAL / LOOG WEEK 10</span>
+     <span className={styles.eyebrow}>WEEK 10 / FINAL</span>
      {scores.map(([team,pts])=><span className={styles.ticketRow} key={team}><span>{team}</span><strong>{pts}</strong></span>)}
     </Link>}/>
     <div className={styles.heroPitch}>
@@ -40,9 +40,11 @@ export default function Fantasy(){
     </div>
    </section>
    <section className={styles.coverage} aria-labelledby="coverage-title">
-    <p className={styles.eyebrow}>FROM THE NEWSROOM / REAL LEAGUE COVERAGE</p>
-    <h2 id="coverage-title">A week in your league</h2>
-    <p className={styles.coverageIntro}>Here’s what we filed for the League of Ordinary Gentlemen.</p>
+    <div className={styles.coverageHeader} data-coverage-intro>
+     <p className={styles.eyebrow}>FROM THE NEWSROOM</p>
+     <h2 id="coverage-title">A week in your league</h2>
+     <p className={styles.coverageIntro}>Three stories from a real fantasy league.</p>
+    </div>
     <div className={styles.coverageGrid}>
      {fantasyReporting.map((sample,index)=>{
       const writer=writers[sample.writer];
