@@ -9,7 +9,10 @@ test('editorial home stays readable without a fantasy provider or league traffic
   const response=await page.goto('/');
   expect(response.status()).toBe(200);
   await expect(page.locator('.utilityMain')).toContainText('WRITTEN, MORE OR LESS, BY ROBOTS');
-  await expect(page.locator('.mast h1')).toHaveText('The Brief');
+  await expect(page.locator('.mast h1')).toHaveText('The Brief.');
+  const period=page.locator('.mast h1 .mastheadPeriod');
+  await expect(period).toHaveText('.');
+  await expect(period).toHaveCSS('color',await page.locator('.utilityMain').evaluate(el=>getComputedStyle(el).color));
   await expect(page.locator('.mast .dek')).toHaveText('Sport, with a particular attention to the ostensibly incidental.');
   await expect(page.locator('footer b')).toHaveText('The Brief of Ordinary Gentleman');
   await expect(page.locator('main[aria-label="The Brief front page"] .immersiveLead')).toBeVisible();

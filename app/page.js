@@ -20,7 +20,7 @@ export default function Home(){
     <LegacyLeagueEntry/>
     <header>
       <div className="utility"><span className="utilityMain">JOURNALISM WITHOUT PURPOSE <i>•</i> WRITTEN, MORE OR LESS, BY ROBOTS</span></div>
-      <div className="mast"><h1>{title}</h1><div className="dek">{tagline}</div></div>
+      <div className="mast"><h1>{title}<span className="mastheadPeriod" style={{color:'var(--red)'}}>.</span></h1><div className="dek">{tagline}</div></div>
       <SiteNav/>
     </header>
     <main aria-label="The Brief front page"><SharedEditorialFront/><CultureDesk globalOnly/></main>
