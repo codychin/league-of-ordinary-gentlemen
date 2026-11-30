@@ -7,7 +7,7 @@ for(const edition of ['loog','doge','sunday-crew']){
   // Readiness and playback requests are explicit fixtures; controls and publication data are real.
   await page.route('https://a.espncdn.com/**',r=>r.abort());
   await page.route('**/reels-hls/**',r=>r.request().method()==='HEAD'?r.fulfill({status:200,body:''}):r.abort());
-  await page.goto(edition==='loog'?'/':`/${edition}`);
+  await page.goto(edition==='loog'?'/loog':`/${edition}`);
   const shelf=page.getByRole('region',{name:'Week 8, the previews. videos',exact:true});
   const cards=shelf.getByRole('button',{name:/^Watch /});await expect(cards).toHaveCount(6);await page.evaluate(()=>document.fonts.ready);
   const rows=media.filter(r=>r.edition===edition);const desktop=page.viewportSize().width>760;

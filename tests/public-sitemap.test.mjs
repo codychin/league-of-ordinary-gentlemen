@@ -10,13 +10,13 @@ const {sitemap,robots,articles,isGlobalArticle} = module.exports;
 
 test('public sitemap excludes local, staging and redirected alias entries',()=>{
   const result = publicSitemap({live:{},draft:{stagingOnly:true},local:{},'sabine-chest-speculation-statement':{}},slug=>slug!=='local');
-  assert.deepEqual(result.map(x=>x.url),[`${SITE_ORIGIN}/`,`${SITE_ORIGIN}/archive`,`${SITE_ORIGIN}/articles/live`]);
+  assert.deepEqual(result.map(x=>x.url),[`${SITE_ORIGIN}/`,`${SITE_ORIGIN}/archive`,`${SITE_ORIGIN}/staff`,`${SITE_ORIGIN}/articles/live`]);
   assert.ok(result.every(x=>!('lastModified' in x)));
 });
 test('route covers exactly the current published global article inventory',()=>{
   const urls=sitemap().map(x=>x.url);
   const expected=Object.entries(articles).filter(([slug,a])=>isGlobalArticle(slug)&&!a.stagingOnly&&slug!=='sabine-chest-speculation-statement');
-  assert.equal(urls.length,expected.length+2);
+  assert.equal(urls.length,expected.length+3);
   assert.equal(new Set(urls).size,urls.length);
   for(const [slug] of expected) assert.ok(urls.includes(`${SITE_ORIGIN}/articles/${slug}`));
   assert.ok(urls.includes(`${SITE_ORIGIN}/articles/newsroom-ai-apology`));

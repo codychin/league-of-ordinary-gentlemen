@@ -34,7 +34,7 @@ test('lossless restored originals and HLS package files match final authority an
  for(const f of source.hlsBundle.files){const bytes=fs.readFileSync(f.path);assert.equal(bytes.length,f.bytes);assert.equal(hash(bytes),f.sha256);}
 });
 test('recap takes home priority while previews and Week 7 remain in the watch archive',()=>{
- for(const file of ['app/page.js','app/components/editions/Home.js']){const s=fs.readFileSync(file,'utf8');assert.ok(s.indexOf('<ReelsShelf reels={currentRecapReels}')<s.indexOf('<ReelsShelf reels={previewReels}'));assert.match(s,/currentRecapReels.length!==6&&previewReels.length===6/);assert.match(s,/week8-recap-viewed-v1/);}
+ for(const file of ['app/loog/page.js','app/components/editions/Home.js']){const s=fs.readFileSync(file,'utf8');assert.ok(s.indexOf('<ReelsShelf reels={currentRecapReels}')<s.indexOf('<ReelsShelf reels={previewReels}'));assert.match(s,/currentRecapReels.length!==6&&previewReels.length===6/);assert.match(s,/week8-recap-viewed-v1/);}
  const archive=fs.readFileSync('lib/watch-library.js','utf8');for(const name of ['week8RecapRows(edition)','week8PreviewRows(edition)','...recaps.filter','...previews.filter'])assert.ok(archive.includes(name));
  assert.deepEqual(latestWatchWeek([{season:2025,week:17},{season:2026,week:7},{season:2026,week:8}]),{season:'2026',week:'8'});
 });

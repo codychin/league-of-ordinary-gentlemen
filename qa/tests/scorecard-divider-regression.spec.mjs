@@ -27,7 +27,7 @@ async function baselinePixels(page){
 for(const root of ['','/sunday-crew','/doge']){
  test(`real edition portraits remain uncropped at divider: ${root||'LOOG'}`,async({page},testInfo)=>{
   if(!root)testInfo.annotations.push({type:'fixture',description:'The existing QA-only server preload pins LOOG scores to the committed completed week; player image responses are real.'});
-  expect((await page.goto((root||'/')+'?app-preview=1&tab=scores')).status()).toBe(200);
+  expect((await page.goto((root||'/loog')+'?app-preview=1&tab=scores')).status()).toBe(200);
   const card=page.locator('.briefMatchupCard').filter({has:page.locator('.briefMatchupPortraits img')}).first();
   await expect(card).toBeVisible();await card.scrollIntoViewIfNeeded();
   const photos=card.locator('.briefMatchupPortraits img');

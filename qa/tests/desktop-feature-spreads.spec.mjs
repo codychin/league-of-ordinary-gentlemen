@@ -90,7 +90,7 @@ for(const root of ['', '/doge', '/sunday-crew']){
 for(const root of ['', '/doge', '/sunday-crew']){
  test(`${root||'Brief'} desktop league continuation uses current typography without changing table semantics`,async({page})=>{
   test.skip(page.viewportSize().width<980,'Desktop-only league styling');
-  await page.goto(root||'/');await page.evaluate(()=>document.fonts.ready);
+  await page.goto(root||'/loog');await page.evaluate(()=>document.fonts.ready);
   const autopsy=page.locator('.autopsySection'),table=page.locator('.standingsTable');
   await expect(autopsy.locator('h2')).toHaveCSS('font-family',/Brief Nine F/);await expect(autopsy.locator('h2')).toHaveCSS('font-size','32px');
   const autopsyParagraphs=autopsy.locator('.autopsyLead > p');

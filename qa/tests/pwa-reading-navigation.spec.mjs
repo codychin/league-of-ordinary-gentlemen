@@ -75,7 +75,7 @@ for(const root of ['','/sunday-crew','/doge']){
    await expect.poll(()=>content.evaluate(e=>e.scrollTop)).toBeGreaterThan(0);await check('input');
   };
   try{
-   const home=root||'/';
+   const home=root||'/loog';
    expect((await page.goto(home)).status()).toBe(200);await expect(page.locator('.appTabBar')).toBeVisible();await expect(page.locator('html')).toHaveAttribute('data-app-tab','home');await check('home');await inputScroll();
    // Use an actual client-side article link and preserve the existing back-to-top contract.
    const link=page.locator('a[href*="/articles/"]').first();
@@ -92,7 +92,7 @@ for(const root of ['','/sunday-crew','/doge']){
    else testInfo.annotations.push({type:'limitation',description:'WebKit tab switch tested; OS process suspension and installed-app resume unavailable.'});
    expect(await content.evaluate(e=>e.scrollTop)).toBe(before);await check('resume');
    await page.getByRole('button',{name:'More',exact:true}).click();await expect(page.getByRole('complementary',{name:'More and settings'})).toBeVisible();await page.getByRole('button',{name:'Close more menu'}).click();
-   await page.goBack();await expect(page).toHaveURL(new RegExp(root?root+'/?$':'/$'));await expect.poll(()=>content.evaluate(e=>e.scrollTop)).toBe(0);await check('back');
+   await page.goBack();await expect(page).toHaveURL(new RegExp(home+'/?$'));await expect.poll(()=>content.evaluate(e=>e.scrollTop)).toBe(0);await check('back');
    await page.getByRole('navigation',{name:'App navigation'}).getByRole('link',{name:'Scores',exact:true}).click();await expect(page).toHaveURL(/#scores$/);await expect.poll(()=>content.evaluate(e=>e.scrollTop)).toBe(0);await check('scores');
    await page.getByRole('navigation',{name:'App navigation'}).getByRole('link',{name:'Crates',exact:true}).click();await expect(page).toHaveURL(/\/archive$/);await check('crates');
    await page.goBack();await expect(page).toHaveURL(/#scores$/);await check('hash-back');
@@ -131,7 +131,7 @@ test('reel viewers restore the standalone content position',async({page},testInf
  // Media readiness and initial feed data are fixtures; real components and controls are tested.
  await settleInitialLiveDesk(page);
  await page.route('**/reels-hls/**',route=>route.request().method()==='HEAD'?route.fulfill({status:200,body:''}):route.abort());
- await page.goto('/');await waitForInitialLiveDesk(page);const content=page.locator('html');
+ await page.goto('/loog');await waitForInitialLiveDesk(page);const content=page.locator('html');
  const shelves=[page.getByRole('region',{name:/videos$/}).first(),page.getByRole('region',{name:'Also, from The Brief'})];
  for(const shelf of shelves){
   const watch=shelf.getByRole('button',{name:/^Watch /}).first();await expect(watch).toBeVisible();await watch.scrollIntoViewIfNeeded();
@@ -169,7 +169,7 @@ test('reading-position assertion accepts anchored reflow and rejects a real scro
 test('normal browser keeps document navigation and reel restoration',async({page},testInfo)=>{
  await settleInitialLiveDesk(page);
  await page.route('**/reels-hls/**',route=>route.request().method()==='HEAD'?route.fulfill({status:200,body:''}):route.abort());
- expect((await page.goto('/')).status()).toBe(200);await waitForInitialLiveDesk(page);
+ expect((await page.goto('/loog')).status()).toBe(200);await waitForInitialLiveDesk(page);
  // The server document can load before the shell's initial location reset.
  // Exercise navigation after hydration, rather than racing that reset in WebKit.
  await expect(page.locator('html')).toHaveAttribute('data-app-tab','home');
@@ -177,7 +177,7 @@ test('normal browser keeps document navigation and reel restoration',async({page
  expect(await page.evaluate(()=>document.scrollingElement===document.documentElement)).toBe(true);
  await expect(page.locator('.appScrollContent')).toHaveCount(0);
  await page.evaluate(()=>window.scrollTo(0,400));await expect.poll(()=>page.evaluate(()=>scrollY)).toBeGreaterThan(0);
- const article=page.locator('a[href*="/articles/"]').first();const path=await article.getAttribute('href');await article.click();await expect(page).toHaveURL(new RegExp(path+'$'));await page.goBack();await expect(page).toHaveURL(/\/$/);
+ const article=page.locator('a[href*="/articles/"]').first();const path=await article.getAttribute('href');await article.click();await expect(page).toHaveURL(new RegExp(path+'$'));await page.goBack();await expect(page).toHaveURL(/\/loog$/);
  const watch=page.getByRole('region',{name:/videos$/}).first().getByRole('button',{name:/^Watch /}).first();await watch.scrollIntoViewIfNeeded();
  await watch.evaluate(el=>el.addEventListener('click',()=>{window.__qaBrowserReelOpening=scrollY;},{capture:true,once:true}));await watch.click();
  const before=await page.evaluate(()=>window.__qaBrowserReelOpening);await expect(page.getByRole('dialog')).toBeVisible();await page.getByRole('button',{name:'Close video',exact:true}).click();await expect(page.getByRole('dialog')).toHaveCount(0);await expect.poll(()=>page.evaluate(()=>scrollY)).toBe(before);
@@ -192,7 +192,7 @@ test('reel close preserves its visible anchor when content above grows',async({p
  await page.addInitScript(()=>Object.defineProperty(navigator,'standalone',{get:()=>true}));
  await settleInitialLiveDesk(page);
  await page.route('**/reels-hls/**',route=>route.request().method()==='HEAD'?route.fulfill({status:200,body:''}):route.abort());
- await page.goto('/');await waitForInitialLiveDesk(page);
+ await page.goto('/loog');await waitForInitialLiveDesk(page);
  const shelf=page.getByRole('region',{name:/videos$/}).first();
  const watch=shelf.getByRole('button',{name:/^Watch /}).first();await watch.scrollIntoViewIfNeeded();
  await watch.evaluate(el=>el.addEventListener('click',()=>{window.__qaOpeningTop=el.getBoundingClientRect().top;},{capture:true,once:true}));
@@ -212,7 +212,7 @@ for(const growth of [0,528,1900]){
   await page.addInitScript(()=>Object.defineProperty(navigator,'standalone',{get:()=>true}));
   await settleInitialLiveDesk(page);
   await page.route('**/reels-hls/**',route=>route.request().method()==='HEAD'?route.fulfill({status:200,body:''}):route.abort());
-  await page.goto('/');await waitForInitialLiveDesk(page);
+  await page.goto('/loog');await waitForInitialLiveDesk(page);
   const shelf=page.getByRole('region',{name:'Also, from The Brief'});
   const watch=shelf.getByRole('button',{name:/^Watch /}).first();
   await expect(watch).toBeVisible();await watch.scrollIntoViewIfNeeded();
@@ -255,7 +255,7 @@ for (const root of ['', '/sunday-crew', '/doge']) {
     const recaps=data('week8-recap-approved-homepage-media.json').filter(r=>r.edition===edition);
     const previews=data('week8-approved-homepage-media.json').filter(r=>r.edition===edition);
     expect(recaps).toHaveLength(6);expect(previews).toHaveLength(6);
-    expect((await page.goto(root || '/')).status()).toBe(200);
+    expect((await page.goto(root || '/loog')).status()).toBe(200);
     const shelf=page.locator('section[aria-label="Week 10, the recaps. videos"]');
     await expect(shelf).toHaveCount(1);
     const buttons=shelf.getByRole('button', {name:/^Watch /});
@@ -334,7 +334,7 @@ for(const root of ['', '/sunday-crew', '/doge'])test(`Week 10 real media plays a
  const rows=data('week10-recap-approved-homepage-media.json').filter(r=>r.edition===edition);
  expect(rows).toHaveLength(6);
  // No media mocks: exercise the current shelf, browser decoder and packaged URLs.
- expect((await page.goto(root||'/')).status()).toBe(200);
+ expect((await page.goto(root||'/loog')).status()).toBe(200);
  // Preserve the explicit mobile standalone versus ordinary desktop contract.
  await expect.poll(()=>page.evaluate(()=>document.documentElement.classList.contains('standaloneApp'))).toBe(mobile);
  const shelf=page.getByRole('region',{name:'Week 10, the recaps. videos'});

@@ -6,7 +6,7 @@ for(const root of ['', '/doge', '/sunday-crew'])for(const standalone of [false,t
   await page.clock.install();
   let posts=[];
   await page.route('**/functions/v1/brief-live-desk?**',r=>r.fulfill({json:{posts}}));
-  await page.goto(root||'/');
+  await page.goto(root||'/loog');
   await expect(page.locator('.appTabBar')).toHaveAttribute('data-compact','false');
   // Change the client clock only after hydration, avoiding an artificial
   // server/client scoreboard-phase mismatch in this badge fixture.

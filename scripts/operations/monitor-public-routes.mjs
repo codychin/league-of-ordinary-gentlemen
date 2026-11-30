@@ -9,7 +9,7 @@ const front=readFileSync('app/components/SharedEditorialFront.js','utf8');
 const slugs=[...new Set([...front.matchAll(/root\+"\/articles\/([a-z0-9-]+)"/g)].map(m=>m[1]))];
 if(slugs.length<8)throw Error('Refusing an empty or truncated editorial manifest');
 const prefixes=['','/sunday-crew','/doge'];
-const targets=[...prefixes.map(x=>x||'/'),...prefixes.flatMap(x=>slugs.map(slug=>x+'/articles/'+slug))];
+const targets=[...prefixes.map(x=>x||'/'),'/loog','/fantasy',...prefixes.flatMap(x=>slugs.map(slug=>x+'/articles/'+slug))];
 const failures=[],passed=[];
 async function check(path){
  let last;

@@ -99,9 +99,9 @@ test('mobile compaction respects editing, keyboard access and reduced motion',as
   await page.evaluate(()=>{const input=document.getElementById('qa-editing');input.blur();input.remove()});
   await nav.getByRole('link',{name:'Home',exact:true}).focus();
   await page.keyboard.press('Tab');
-  await expect(nav.getByRole('link',{name:'Scores',exact:true})).toBeFocused();
+  await expect(nav.getByRole('link',{name:'Crates',exact:true})).toBeFocused();
   await page.keyboard.press('Enter');
-  await expect(page).toHaveURL(/#scores$/);
+  await expect(page).toHaveURL(/\/archive$/);
   await expect(nav).toHaveAttribute('data-compact','false');
 });
 

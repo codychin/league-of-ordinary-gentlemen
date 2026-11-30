@@ -143,7 +143,7 @@ test('prepared recaps preserve the exact approved bodies and route by finality a
     assert.equal(selectMatchupColumn({...args,isFinal:false}),null);
     assert.equal(selectMatchupColumn({...args,season:2027}),null);
   }
-  for (const path of ['app/page.js','lib/week7-reels.js','lib/edition-content.js'])
+  for (const path of ['app/loog/page.js','lib/week7-reels.js','lib/edition-content.js'])
     assert.ok(!readFileSync(path,'utf8').includes('week7-recap-draft'));
 });
 

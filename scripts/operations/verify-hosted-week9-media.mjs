@@ -62,7 +62,9 @@ export async function verifyHostedWeek9Media(env=process.env){
     for(const edition of ['loog','sunday-crew','doge']){
      diagnostic.edition=edition;stage('homepage');
      const prefix=edition==='loog'?'':'/'+edition;const cohort=rows.filter(r=>r.edition===edition);
-     const response=await page.goto(origin+(prefix||'/'));need(response?.status()===200,'HOME_HTTP_FAILED');
+     // The public front is editorial. The original league shelf lives at /loog; its archives keep their original paths.
+     const leagueHome=edition==='loog'?'/loog':prefix;
+     const response=await page.goto(origin+leagueHome);need(response?.status()===200,'HOME_HTTP_FAILED');
      const shelf=page.getByRole('region',{name:`Week ${week}, the ${kind}s. videos`});
      stage('shelf-visible');await shelf.waitFor({state:'visible'});
      const buttons=shelf.getByRole('button',{name:/^Watch /});

@@ -1,7 +1,7 @@
 import {test,expect} from '../helpers/browser.mjs';
 
 test('preview widths, row boundary and dispatch ownership survive standalone rendering',async({page},testInfo)=>{
- for(const root of ['/','/doge','/sunday-crew']){
+ for(const root of ['/loog','/doge','/sunday-crew']){
   await page.goto(`${root}?app-preview=1`);
   await expect(page.locator('html')).toHaveClass(/standaloneApp/);
   const cards=page.locator('[data-matchup-layout="compact"] button[aria-label^="Watch"]');
@@ -22,7 +22,7 @@ test('preview widths, row boundary and dispatch ownership survive standalone ren
   await expect(cta).toBeVisible();
   expect(await cta.innerText()).not.toContain('→');
   await first.scrollIntoViewIfNeeded();
-  await page.screenshot({path:testInfo.outputPath(`${root==='/'?'brief':root.slice(1)}-rows.png`)});
+  await page.screenshot({path:testInfo.outputPath(`${root==='/loog'?'brief':root.slice(1)}-rows.png`)});
  }
 });
 
