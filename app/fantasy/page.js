@@ -28,10 +28,10 @@ export default function Fantasy(){
     <InterestForm preview={process.env.VERCEL_ENV!=='production'} />
    </section>
    <section className={styles.samples} aria-labelledby="sample-title">
-    <div className={styles.sectionHead}><p className={styles.eyebrow}>FROM THE LEAGUE DESK</p><h2 id="sample-title">See it in action.</h2><p>Real coverage from one of our leagues. Before kickoff and after the damage.</p></div>
+    <div className={styles.sectionHead}><p className={styles.eyebrow}>FROM THE LEAGUE DESK</p><h2 id="sample-title">See it in action.</h2><p>One LOOG matchup, covered by Marnie Kells before kickoff and after the damage.</p></div>
     <div className={styles.sampleGrid}>{fantasySamples.map(sample=><article className={styles.sample} key={sample.id}>
      <video controls playsInline preload="none" width="180" height="320" poster={'/reels-hls/'+sample.id+'/poster.jpg'} src={'/reels/'+sample.id+'.mp4'} aria-label={sample.kind+': '+sample.title}/>
-     <div className={styles.sampleCopy}><p className={styles.eyebrow}>{sample.kind} · WEEK 10</p><h3>{sample.title}</h3><p>{sample.matchup}</p><p className={styles.byline}>{sample.reporter}</p></div>
+     <div className={styles.sampleCopy}><p className={styles.eyebrow}>{sample.kind} · WEEK 10</p><h3>{sample.title}</h3><p>{sample.matchup}</p><p className={styles.byline}>{sample.reporter}</p>{sample.story&&<p><Link href={sample.story} prefetch={false}>Read the written recap</Link></p>}</div>
     </article>)}</div>
    </section>
    <section className={styles.leagues} aria-labelledby="fantasy-editions">

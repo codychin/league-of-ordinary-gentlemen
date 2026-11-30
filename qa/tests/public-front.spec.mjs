@@ -78,6 +78,7 @@ test('Fantasy presents real samples, signup and existing league access',async({p
   await expect(page.getByRole('heading',{name:'Your league deserves a beat reporter.'})).toBeVisible();
   await expect(page.getByText(/THE BRIEF FANTASY.*COMING SOON/)).toBeVisible();
   await expect(page.getByRole('heading',{name:'Find your league'})).toBeVisible();
+  await expect(page.getByRole('link',{name:'Read the written recap'})).toHaveAttribute('href','/matchups/skatt/shake-baker?week=10');
   const videos=page.locator('main video[controls][playsinline]');
   await expect(videos).toHaveCount(2);
   for(const video of await videos.all()){
