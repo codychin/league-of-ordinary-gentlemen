@@ -4,8 +4,10 @@ import CultureDesk from './components/CultureDesk';
 import LegacyLeagueEntry from './components/LegacyLeagueEntry';
 import {SITE_ORIGIN} from '../lib/public-sitemap.mjs';
 
-const title='The Brief of Ordinary Gentleman';
-const description='Sports, culture and investigations from an absurdly serious newsroom.';
+const title='The Brief';
+const publicationName='The Brief of Ordinary Gentleman';
+const tagline='Sport, with a particular attention to the ostensibly incidental.';
+const description='Sports, culture and investigations from The Brief. '+tagline;
 const previewImage=SITE_ORIGIN+'/icons/ordinary-brief-v3-512.png';
 export const metadata={
   title,description,alternates:{canonical:SITE_ORIGIN+'/'},
@@ -17,11 +19,11 @@ export default function Home(){
   return <>
     <LegacyLeagueEntry/>
     <header>
-      <div className="utility"><span className="utilityMain">JOURNALISM WITHOUT PURPOSE <i>•</i> WRITTEN BY ROBOTS</span></div>
-      <div className="mast"><h1>{title}</h1><div className="dek">An absurdly serious publication about sports.</div></div>
+      <div className="utility"><span className="utilityMain">JOURNALISM WITHOUT PURPOSE <i>•</i> WRITTEN, MORE OR LESS, BY ROBOTS</span></div>
+      <div className="mast"><h1>{title}<span className="mastheadPeriod" style={{color:'var(--red)'}}>.</span></h1><div className="dek">{tagline}</div></div>
       <SiteNav/>
     </header>
     <main aria-label="The Brief front page"><SharedEditorialFront/><CultureDesk globalOnly/></main>
-    <footer><b>{title}</b><span>Sports, culture and other matters of irrelevance.</span></footer>
+    <footer><b>{publicationName}</b><span>Sports, culture and other matters of irrelevance.</span></footer>
   </>;
 }

@@ -9,6 +9,12 @@ for(const root of ['', '/doge', '/sunday-crew']){
   const first=page.getByRole('region',{name:labels[0],exact:true});
   const second=page.getByRole('region',{name:labels[1],exact:true});
   await expect(first).toBeVisible();await expect(second).toBeVisible();
+  const divider=await second.evaluate(el=>{
+   const s=getComputedStyle(el,'::before');
+   return {content:s.content,width:s.borderTopWidth,style:s.borderTopStyle,position:s.position};
+  });
+  if(page.viewportSize().width>=980)expect(divider).toEqual({content:'""',width:'1px',style:'solid',position:'absolute'});
+  else expect(divider.width).toBe('0px');
   const sequence=await page.locator('main > section[data-editorial-system="a"]').evaluateAll(es=>es.map(e=>e.getAttribute('aria-label')));
   expect(sequence.indexOf(labels[1])).toBe(sequence.indexOf(labels[0])+1);
   expect(sequence.indexOf('Recent stories')).toBeLessThan(sequence.indexOf(labels[0]));
