@@ -26,6 +26,8 @@ test('restore rejects corrupted/unsafe chunks rather than publishing substituted
 
 test('hidden reel preload never starts a competing playback session',()=>{
  const source=fs.readFileSync('app/components/ReelsShelf.jsx','utf8');
+ assert.match(source,/const nextReel=reel&&preloadAfterId===reel\.id&&reels\.length>1/);
+ assert.match(source,/v===videoRef\.current&&v\.currentTime>=1\)setPreloadAfterId\(reel\.id\)/);
  const hidden=source.match(/\{nextReel&&<video[^\n]+/)[0];
  assert.match(hidden,/preload="auto"/);assert.match(hidden,/aria-hidden="true"/);
  assert.doesNotMatch(hidden,/onLoadedData|\.play\(|\.pause\(|autoPlay/);
