@@ -11,7 +11,7 @@ const num=n=>Number(n??0).toFixed(2);
 const playerSlot=p=>p.selectedPosition==='BN'?'Bench':p.selectedPosition;
 
 export default async function Team({params,config}){
-  const {root,name:editionName,slug:editionSlug,publicationName}=config;
+  const {root,name:editionName,slug:editionSlug}=config;
   const {id}=await params;
   const edition=await getEditionData(editionSlug);
   const rosters=edition?.snapshots?.rosters?.data?.data||[];
@@ -38,7 +38,7 @@ export default async function Team({params,config}){
   });
 
   return <>
-    <header className="articleHeader"><Link href={root+""} className="miniMast">{publicationName}</Link><EditionSiteNav root={root+""}/></header>
+    <header className="articleHeader"><Link href={root+""} className="miniMast">The Brief</Link><EditionSiteNav root={root+""}/></header>
     <main className="teamPage">
       <div className="eyebrow">FRANCHISE FILE • {edition.league.season}</div>
       <h1>{roster.teamName}</h1>
