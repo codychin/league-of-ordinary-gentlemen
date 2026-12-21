@@ -253,7 +253,14 @@ jobs:
             sleep 2
           done
           test "$ready" = true
-          QA_BASE_URL=http://127.0.0.1:3000 npx playwright test qa/tests/article-image-framing.spec.mjs qa/tests/scorecard-divider-regression.spec.mjs qa/tests/pwa-reading-navigation.spec.mjs qa/tests/section-anchor-alignment.spec.mjs qa/tests/crates-mobile-intro.spec.mjs qa/tests/crates-primary-navigation.spec.mjs qa/tests/nav-circle-alignment.spec.mjs qa/tests/live-desk-badge.spec.mjs qa/tests/desktop-feature-spreads.spec.mjs qa/tests/web-paper.spec.mjs qa/tests/public-front.spec.mjs qa/tests/baker-draft.spec.mjs qa/tests/article-byline.spec.mjs
+          # Run WebKit's real decoders without another browser worker contending
+          # for the runner's media pipeline. Both projects and every applicable
+          # test still have to pass, with no retries and the same assertions.
+          full_suite=(qa/tests/article-image-framing.spec.mjs qa/tests/scorecard-divider-regression.spec.mjs qa/tests/pwa-reading-navigation.spec.mjs qa/tests/section-anchor-alignment.spec.mjs qa/tests/crates-mobile-intro.spec.mjs qa/tests/crates-primary-navigation.spec.mjs qa/tests/nav-circle-alignment.spec.mjs qa/tests/live-desk-badge.spec.mjs qa/tests/desktop-feature-spreads.spec.mjs qa/tests/web-paper.spec.mjs qa/tests/public-front.spec.mjs qa/tests/baker-draft.spec.mjs qa/tests/article-byline.spec.mjs)
+          QA_BASE_URL=http://127.0.0.1:3000 npx playwright test "${full_suite[@]}" --project=webkit-mobile-390 --project=webkit-input-390 --workers=1
+          mkdir -p qa/webkit-release-evidence
+          mv qa/reports qa/test-results qa/webkit-release-evidence/
+          QA_BASE_URL=http://127.0.0.1:3000 npx playwright test "${full_suite[@]}" --project=desktop --project=mobile-390 --project=mobile-360
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -262,6 +269,7 @@ jobs:
             qa/reports/browser-html
             qa/reports/browser-results.json
             qa/test-results
+            qa/webkit-release-evidence
             /tmp/brief-server.log
       - name: Focused owner-authorized Week 9 verification, not a full suite
         if: ${{ needs.select-checks.outputs.scope != 'discovery' && (github.event_name == 'pull_request' && ((github.event.pull_request.number == 141 && github.head_ref == 'fix/week9-approved-video-release') || github.head_ref == 'release/week9-rollback-shell')) }}
