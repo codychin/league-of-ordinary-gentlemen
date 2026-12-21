@@ -69,3 +69,13 @@ test('historical archive selects the labeled Week combobox like proven UI verifi
  const result=activeRelease(input);assert.equal(result.kind,'recap');assert.equal(result.rows.length,18);assert.equal(result.priorPreviewRows.length,18);assert.equal(result.historicalRows.length,18);
  for(const change of [{week10RecapManifest:[]},{week10RecapAuthority:{}},{week10RecapManifest:undefined},{week10RecapAuthority:undefined},{week10Manifest:[]}])assert.throws(()=>activeRelease({...input,...change}));
  });
+
+test('hosted gate requires six unique Week 15 quarterfinal reels across all leagues',async()=>{
+ const {validatedQuarterfinals}=await import('../scripts/operations/verify-hosted-week9-media.mjs');
+ const reels=JSON.parse(fs.readFileSync('data/week15-quarterfinal-reels.json','utf8'));
+ assert.deepEqual(validatedQuarterfinals(undefined),[]);
+ assert.deepEqual(validatedQuarterfinals(reels),reels);
+ assert.throws(()=>validatedQuarterfinals(reels.slice(1)),/WEEK15_COHORT_INVALID/);
+ assert.throws(()=>validatedQuarterfinals([reels[1],...reels.slice(1)]),/WEEK15_COHORT_INVALID/);
+ assert.throws(()=>validatedQuarterfinals([{...reels[0],week:10},...reels.slice(1)]),/WEEK15_COHORT_INVALID/);
+});

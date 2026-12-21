@@ -93,6 +93,7 @@ jobs:
             /scripts/operations/focused-week9-authority.mjs
             /qa/focused-week9-release.json
             /lib/week10-recap-cohort.mjs
+            /data/week15-quarterfinal-reels.json
             /data/week10-recap-approved-homepage-media.json
             /qa/week10-recap-owner-playback-waiver.json
             /lib/week10-preview-cohort.mjs
