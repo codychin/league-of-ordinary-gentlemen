@@ -249,21 +249,34 @@ for(const growth of [0,528,1900]){
 }
 
 for (const root of ['', '/sunday-crew', '/doge']) {
-  test(`Week 10 recaps replace previews while preserving archive history: ${root || 'LOOG'}`, async ({page}) => {
+  test(`Week 15 quarterfinals lead without losing Week 10 archive history: ${root || 'LOOG'}`, async ({page}) => {
     const edition=root.slice(1)||'loog';
     const current=data('week10-recap-approved-homepage-media.json').filter(r=>r.edition===edition);
     const recaps=data('week8-recap-approved-homepage-media.json').filter(r=>r.edition===edition);
     const previews=data('week8-approved-homepage-media.json').filter(r=>r.edition===edition);
     expect(recaps).toHaveLength(6);expect(previews).toHaveLength(6);
     expect((await page.goto(root || '/loog')).status()).toBe(200);
-    const shelf=page.locator('section[aria-label="Week 10, the recaps. videos"]');
+    const quarterfinals=page.locator('[data-quarterfinals="week-15"]');
+    const published=data('week15-quarterfinal-reels.json').filter(r=>r.edition===edition);
+    expect(published).toHaveLength(2);
+    await expect(quarterfinals).toContainText('QUARTERFINALS');
+    await expect(quarterfinals).toContainText('BEFORE MONDAY KICKOFF');
+    const openingCards=quarterfinals.getByRole('button',{name:/^Watch /});
+    await expect(openingCards).toHaveCount(2);
+    expect(await openingCards.evaluateAll(elements=>elements.map(el=>el.getAttribute('aria-describedby')))).toEqual(published.map(r=>`reel-state-${edition}-week15-quarterfinal-v2-${r.id}`));
+    const archiveDisclosure=page.locator('#regular-season-reel-archive');
+    await expect(archiveDisclosure).toHaveJSProperty('open',false);
+    await expect(archiveDisclosure.getByRole('button',{name:/^Watch /})).toHaveCount(0);
+    await archiveDisclosure.locator('summary').click();
+    await expect(archiveDisclosure).toHaveJSProperty('open',true);
+    const shelf=archiveDisclosure.locator('section[aria-label="Week 10, the recaps. videos"]');
     await expect(shelf).toHaveCount(1);
     const buttons=shelf.getByRole('button', {name:/^Watch /});
     await expect(buttons).toHaveCount(6);
     expect(await buttons.evaluateAll(elements=>elements.map(el=>el.getAttribute('aria-describedby')))).toEqual(current.map(r=>`reel-state-${edition}-week10-recap-v1-${r.id}`));
     await expect(page.locator('section[aria-label="Week 8, the previews. videos"]')).toHaveCount(0);
     await expect(page.locator('section[aria-label="Week 7, the recaps. videos"]')).toHaveCount(0);
-    await expect(page.locator('section[aria-label$=" videos"]')).toHaveCount(1);
+    await expect(page.locator('section[aria-label$=" videos"]')).toHaveCount(2);
     expect((await page.goto(root+'/archive/watch')).status()).toBe(200);
     const archive=page.locator('section[aria-labelledby="games-heading"]');
     await expect(archive.getByRole('status')).toContainText('Week 10 · 12 videos');
@@ -327,17 +340,19 @@ for(const standalone of [false,true])test(`article masthead stays visible throug
  }
 });
 
-for(const root of ['', '/sunday-crew', '/doge'])test(`Week 10 real media plays and all six originals load: ${root||'LOOG'}`,async({page},testInfo)=>{
+for(const root of ['', '/sunday-crew', '/doge'])test(`Current reel plays and all Week 15 and Week 10 originals load: ${root||'LOOG'}`,async({page},testInfo)=>{
  const mobile=page.viewportSize().width<=760;
  if(mobile)await page.addInitScript(()=>Object.defineProperty(navigator,'standalone',{get:()=>true}));
  const edition=root.slice(1)||'loog';
  const rows=data('week10-recap-approved-homepage-media.json').filter(r=>r.edition===edition);
  expect(rows).toHaveLength(6);
+ const current=data('week15-quarterfinal-reels.json').filter(r=>r.edition===edition);
+ expect(current).toHaveLength(2);
  // No media mocks: exercise the current shelf, browser decoder and packaged URLs.
  expect((await page.goto(root||'/loog')).status()).toBe(200);
  // Preserve the explicit mobile standalone versus ordinary desktop contract.
  await expect.poll(()=>page.evaluate(()=>document.documentElement.classList.contains('standaloneApp'))).toBe(mobile);
- const shelf=page.getByRole('region',{name:'Week 10, the recaps. videos'});
+ const shelf=page.locator('[data-quarterfinals="week-15"]').getByRole('region',{name:'A semifinal on the line. videos'});
  const opener=shelf.getByRole('button',{name:/^Watch /}).first();
  await opener.scrollIntoViewIfNeeded();const beforeClick=await opener.evaluate(e=>e.getBoundingClientRect().top);
  await opener.evaluate(e=>e.addEventListener('click',()=>{window.__qaReelClickTop=e.getBoundingClientRect().top},{capture:true,once:true}));
@@ -350,7 +365,7 @@ for(const root of ['', '/sunday-crew', '/doge'])test(`Week 10 real media plays a
   await testInfo.attach('real-media-failure-state',{body:JSON.stringify(state,null,2),contentType:'application/json'});
   throw error;
  }
- expect(await player.evaluate(v=>v.currentSrc)).toContain(rows[0].id);
+ expect(await player.evaluate(v=>v.currentSrc)).toContain(current[0].id);
  expect(await player.evaluate(v=>!v.muted&&v.volume>0)).toBe(true);
  await page.getByRole('button',{name:'Close video',exact:true}).click();
  const returnedTop=await opener.evaluate(e=>e.getBoundingClientRect().top);
@@ -379,7 +394,7 @@ for(const root of ['', '/sunday-crew', '/doge'])test(`Week 10 real media plays a
  await crates.click();await expect(page).toHaveURL(new RegExp(root+'/archive$'));
  await expect(page.getByRole('heading',{name:'The Crates.',exact:true})).toBeVisible();
  await expect(nav).toBeVisible();
- for(const row of rows){
+ for(const row of [...current,...rows]){
   const observed=await page.evaluate(({id})=>new Promise((resolve,reject)=>{
    const v=document.createElement('video');v.preload='metadata';v.muted=true;v.playsInline=true;
    const cleanup=()=>{clearTimeout(timer);v.removeAttribute('src');v.load();v.remove();};
@@ -388,7 +403,8 @@ for(const root of ['', '/sunday-crew', '/doge'])test(`Week 10 real media plays a
    v.onerror=()=>{const code=v.error?.code;cleanup();reject(Error('Real MP4 decode error '+code+': '+id));};
    document.body.append(v);v.src='/reels/'+id+'.mp4';
   }),{id:row.id});
-  expect(Math.abs(observed.duration-row.durationSeconds)).toBeLessThan(.2);
+  if(row.durationSeconds)expect(Math.abs(observed.duration-row.durationSeconds)).toBeLessThan(.2);
+  else expect(observed.duration).toBeGreaterThan(10);
   expect(observed.width).toBeGreaterThan(0);expect(observed.height).toBeGreaterThan(observed.width);
  }
 });
