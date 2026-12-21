@@ -132,6 +132,24 @@ test('Fantasy presents real samples, signup and existing league access',async({p
   expect(rows).toHaveLength(3);
   expect(rows[1].y).toBeGreaterThan(rows[0].y+rows[0].height-1);
   expect(rows[2].y).toBeGreaterThan(rows[1].y+rows[1].height-1);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  const play=page.getByRole('button',{name:'Play preview with Marnie Kells'});
+  await expect(play).toBeVisible();
+  await videos.first().evaluate(el=>{el.muted=true;});
+  await play.click();
+  await expect(play).toHaveCount(0);
+  await expect(score).toBeVisible();
+  await expect(page.locator('main video[controls]')).toHaveCount(1);
+  try{
+    await expect.poll(()=>videos.first().evaluate(el=>el.currentTime),{timeout:12000}).toBeGreaterThan(.1);
+  }catch(error){
+    const state=await videos.first().evaluate(v=>({time:v.currentTime,paused:v.paused,ready:v.readyState,network:v.networkState,code:v.error?.code,visibility:document.visibilityState,buffered:Array.from({length:v.buffered.length},(_,i)=>[v.buffered.start(i),v.buffered.end(i)])}));
+    throw new Error('Visible sample failed to advance: '+JSON.stringify(state),{cause:error});
+  }
+  await videos.first().evaluate(el=>el.pause());
+  await expect(page.getByRole('button',{name:'Play recap with Maude Gannon'})).toBeVisible();
+  // Verify visible playback before starting or tearing down separate decoders
+  // for the identical URLs. Readers do not open hidden metadata probe players.
   for(const video of await videos.all()){
     const src=await video.getAttribute('src'), poster=await video.getAttribute('poster');
     const head=await request.head(src);
@@ -158,17 +176,7 @@ test('Fantasy presents real samples, signup and existing league access',async({p
     }));
     expect(duration).toBeGreaterThan(15);
   }
-  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
-  const play=page.getByRole('button',{name:'Play preview with Marnie Kells'});
-  await expect(play).toBeVisible();
-  await videos.first().evaluate(el=>{el.muted=true;});
-  await play.click();
-  await expect(play).toHaveCount(0);
-  await expect(score).toBeVisible();
-  await expect(page.locator('main video[controls]')).toHaveCount(1);
-  await expect.poll(()=>videos.first().evaluate(el=>el.currentTime),{timeout:12000}).toBeGreaterThan(.1);
-  await videos.first().evaluate(el=>el.pause());
-  await expect(page.getByRole('button',{name:'Play recap with Maude Gannon'})).toBeVisible();
+
   const posts=[];
   await page.route('**/api/fantasy-interest',async route=>{
     const body=route.request().postDataJSON();
