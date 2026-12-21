@@ -1,10 +1,10 @@
 
 .page{--fantasy-red:#9b2a22;--ink:#282118;--ivory:#f9f6ef;--rule:#cabfae;--mute:#665c4e;--display:'Brief Nine F Native Preview',Georgia,serif;--util:'Brief Editorial Sans',Arial,sans-serif;max-width:1310px;margin:0 auto;padding:0 24px 105px;color:var(--ink);background:var(--ivory)}
 .hero{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);grid-template-areas:"intro media" "pitch media";grid-template-rows:auto 1fr;column-gap:clamp(24px,6vw,84px);align-items:start;padding:clamp(30px,4.8vw,66px) 0 34px;scroll-margin-top:66px}
-.heroIntro{grid-area:intro;padding-top:clamp(4px,1.6vw,24px)}
+.heroIntro{grid-area:intro;min-width:0;container-type:inline-size;padding-top:clamp(4px,1.6vw,24px)}
 .heroPitch{grid-area:pitch}
-.hero h1{font:700 clamp(49px,6.1vw,92px)/.93 var(--display);letter-spacing:-.052em;margin:0;max-width:12ch}
-.hero h1 span{display:block;white-space:nowrap}
+.hero h1{font:700 clamp(39px,13.2cqi,90px)/.93 var(--display);letter-spacing:-.052em;margin:0;overflow-wrap:anywhere}
+.hero h1 span{display:block;white-space:normal}
 .eyebrow{font:700 11px/1.45 var(--util);letter-spacing:.12em;text-transform:uppercase;color:var(--fantasy-red);margin:0 0 13px}
 .heroIntro .eyebrow span{color:var(--mute);margin:0 4px}
 .dek{font:400 clamp(18px,1.8vw,22px)/1.42 Georgia,serif;margin:clamp(16px,2.2vw,25px) 0 19px}
@@ -41,7 +41,7 @@
 .leagues{border-top:1px solid var(--rule);padding-top:15px}
 .leagues h2{font:700 20px/1.15 var(--display);margin:0}
 .leagues ul{display:flex;gap:10px 20px;flex-wrap:wrap;list-style:none;margin:8px 0 0;padding:0}
-@media(max-width:900px) and (min-width:761px){.hero h1{font-size:clamp(44px,5.55vw,60px)}.hero{column-gap:24px}}
+@media(max-width:900px) and (min-width:761px){.hero{column-gap:24px}}
 @media(max-width:760px){.page{padding-left:17px;padding-right:17px}.hero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"intro" "media" "pitch";gap:15px;padding-top:23px;padding-bottom:26px}.heroIntro{padding:0}.hero h1{font-size:clamp(36px,9.9vw,56px);max-width:none}.hero h1 span{white-space:normal}.reelGrid{aspect-ratio:1.24}.ticket{padding:6px 8px}.ticketRow{font-size:11px}.ticket .eyebrow{font-size:8px}.reelLabel{bottom:12px;left:7px;font-size:12px;gap:5px}.reelLabel small{font-size:8px}.playIcon{width:40px;height:40px}.dek{margin:3px 0 14px}.desktopBreak{display:none}}
 @media(max-width:350px){.ticketRow{font-size:10px}.reelLabel{font-size:11px}}
 
