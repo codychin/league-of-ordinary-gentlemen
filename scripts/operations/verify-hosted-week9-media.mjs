@@ -7,7 +7,7 @@ import {selectWeek9PreviewCohort} from '../../lib/week9-preview-cohort.mjs';
 import {verifiedOrigin,scopedHeaders,assertNoRedirect} from './hosted-media-scope.mjs';
 export {AUTH_HEADER,verifiedOrigin,scopedHeaders,assertNoRedirect} from './hosted-media-scope.mjs';
 const need=(ok,code)=>{if(!ok)throw Error(code);};
-const diagnosticCodes=new Set(['CLOSE_SCROLL_POSITION_CHANGED', 'DOCUMENT_SCROLL_STILL_LOCKED', 'HEADER_CHANGED_AFTER_CLOSE', 'HISTORICAL_WATCH_COUNT_MISMATCH', 'HISTORICAL_WATCH_ID_MISMATCH', 'HLS_INIT_INVALID', 'HLS_NOT_COMPLETE', 'HLS_SEGMENT_PATH_INVALID', 'HOME_COHORT_MISMATCH', 'HOME_HTTP_FAILED', 'HOSTED_VERIFY_TIMEOUT', 'INCOMPLETE_HOSTED_RECEIPT', 'INVALID_RELEASE_SHA', 'MEDIA_HTTP_FAILED', 'MEDIA_ORIGIN_MISMATCH', 'METADATA_MISMATCH', 'PLAYER_ID_MISMATCH', 'SCOPED_REQUEST_FAILED', 'UNMUTED_PLAYBACK_REQUIRED', 'WATCH_COUNT_MISMATCH', 'WATCH_HTTP_FAILED', 'WATCH_ID_MISMATCH', 'WEEK10_COHORT_INVALID', 'WEEK9_COHORT_INVALID']);
+const diagnosticCodes=new Set(['CLOSE_SCROLL_POSITION_CHANGED', 'DOCUMENT_SCROLL_STILL_LOCKED', 'HEADER_CHANGED_AFTER_CLOSE', 'HISTORICAL_WATCH_COUNT_MISMATCH', 'HISTORICAL_WATCH_ID_MISMATCH', 'HLS_INIT_INVALID', 'HLS_NOT_COMPLETE', 'HLS_SEGMENT_PATH_INVALID', 'HOME_COHORT_MISMATCH', 'HOME_HTTP_FAILED', 'HOSTED_VERIFY_TIMEOUT', 'INCOMPLETE_HOSTED_RECEIPT', 'INVALID_RELEASE_SHA', 'MEDIA_HTTP_FAILED', 'MEDIA_ORIGIN_MISMATCH', 'METADATA_MISMATCH', 'PLAYER_ID_MISMATCH', 'SCOPED_REQUEST_FAILED', 'UNMUTED_PLAYBACK_REQUIRED', 'WATCH_COUNT_MISMATCH', 'WATCH_HTTP_FAILED', 'WATCH_ID_MISMATCH', 'WEEK10_COHORT_INVALID', 'WEEK15_COHORT_INVALID', 'WEEK9_COHORT_INVALID']);
 export const safeDiagnosticCode=error=>diagnosticCodes.has(error?.message)?error.message:(error?.name==='TimeoutError'?'BROWSER_TIMEOUT':'VERIFICATION_ERROR');
 let diagnostic={stage:'initializing',browser:null,edition:null};
 const stage=value=>{diagnostic.stage=value;};
@@ -29,6 +29,15 @@ export function activeRelease({week9Manifest,week9Authority,week10Manifest,week1
  need(week10RecapManifest===undefined&&week10RecapAuthority===undefined,'WEEK10_COHORT_INVALID');
  return {week:9,kind:'preview',rows:historicalRows,historicalRows,priorPreviewRows:[]};
 }
+export function validatedQuarterfinals(rows){
+ if(rows===undefined)return [];
+ const editions=['loog','sunday-crew','doge'];
+ need(Array.isArray(rows)&&rows.length===6&&new Set(rows.map(r=>r?.id)).size===6&&
+  editions.every(e=>rows.filter(r=>r?.edition===e).length===2)&&
+  rows.every(r=>r?.season===2026&&r?.week===15&&r?.kind==='recap'&&/^[a-f0-9]{32}$/.test(r.id)),
+  'WEEK15_COHORT_INVALID');
+ return rows;
+}
 export async function verifyHostedWeek9Media(env=process.env){
  // A failed rerun must never leave a prior success receipt behind.
  fs.rmSync('hosted-media-receipt.json',{force:true});
@@ -38,8 +47,9 @@ export async function verifyHostedWeek9Media(env=process.env){
  const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
  const optional=p=>fs.existsSync(p)?read(p):undefined;
  const {week,kind,rows,historicalRows,priorPreviewRows}=activeRelease({week9Manifest:read('data/week9-approved-homepage-media.json'),week9Authority:read('qa/week9-owner-playback-waiver.json'),week10Manifest:optional('data/week10-approved-homepage-media.json'),week10Authority:optional('qa/week10-publication-authority.json'),week10RecapManifest:optional('data/week10-recap-approved-homepage-media.json'),week10RecapAuthority:optional('qa/week10-recap-owner-playback-waiver.json')});
+ const quarterfinals=validatedQuarterfinals(optional('data/week15-quarterfinal-reels.json'));
  const {chromium,webkit}=await import('playwright');
- const receipt={version:2,week,historicalWeek:9,releaseSha:env.RELEASE_SHA,origin,checkedAt:new Date().toISOString(),browsers:[],media:[]};
+ const receipt={version:2,week:quarterfinals.length?15:week,historicalWeek:9,releaseSha:env.RELEASE_SHA,origin,checkedAt:new Date().toISOString(),browsers:[],media:[]};
  for(const [name,engine] of Object.entries({chromium,webkit})){
   diagnostic.browser=name;stage('browser-launch');
   const browser=await engine.launch({headless:true});
@@ -65,6 +75,25 @@ export async function verifyHostedWeek9Media(env=process.env){
      // The public front is editorial. The original league shelf lives at /loog; its archives keep their original paths.
      const leagueHome=edition==='loog'?'/loog':prefix;
      const response=await page.goto(origin+leagueHome);need(response?.status()===200,'HOME_HTTP_FAILED');
+     const current=quarterfinals.filter(r=>r.edition===edition);
+     if(current.length){
+      stage('quarterfinals');
+      const lead=page.locator('[data-quarterfinals="week-15"]');
+      await lead.getByText(/QUARTERFINALS.*BEFORE MONDAY KICKOFF/).first().waitFor();
+      const picks=lead.getByRole('button',{name:/^Watch /});
+      need(JSON.stringify(await picks.evaluateAll(es=>es.map(e=>e.getAttribute('aria-describedby'))))===
+       JSON.stringify(current.map(r=>`reel-state-${edition}-week15-quarterfinal-v2-${r.id}`)),'HOME_COHORT_MISMATCH');
+      const disclosure=page.locator('#regular-season-reel-archive');
+      need(await disclosure.evaluate(el=>!el.open),'HOME_COHORT_MISMATCH');
+      for(const [idx,row] of current.entries()){
+       await picks.nth(idx).click();
+       const player=page.getByRole('dialog').locator('video:not([aria-hidden="true"])');
+       await player.waitFor({state:'visible'});
+       await page.waitForFunction(id=>Array.from(document.querySelectorAll('[role="dialog"] video:not([aria-hidden="true"])')).some(v=>v.currentSrc.includes(id)&&v.currentTime>.2&&!v.muted&&v.volume>0),row.id,{timeout:20000});
+       await page.getByRole('button',{name:'Close video',exact:true}).click();
+      }
+      await disclosure.locator('summary').click();
+     }
      const shelf=page.getByRole('region',{name:`Week ${week}, the ${kind}s. videos`});
      stage('shelf-visible');await shelf.waitFor({state:'visible'});
      const buttons=shelf.getByRole('button',{name:/^Watch /});
@@ -87,7 +116,7 @@ export async function verifyHostedWeek9Media(env=process.env){
      need(Math.abs((await buttons.first().evaluate(e=>e.getBoundingClientRect().top))-anchorBefore)<3,'CLOSE_SCROLL_POSITION_CHANGED');
      need(await page.evaluate(()=>document.documentElement.style.overflow!=='hidden'&&document.body.style.overflow!=='hidden'),'DOCUMENT_SCROLL_STILL_LOCKED');
      need(await page.locator('header').first().innerText()===headerBefore,'HEADER_CHANGED_AFTER_CLOSE');
-     stage('original-metadata');for(const row of cohort){
+     stage('original-metadata');for(const row of [...current,...cohort]){
       const observed=await page.evaluate(({id})=>new Promise((resolve,reject)=>{
        const v=document.createElement('video');v.preload='metadata';v.muted=true;v.playsInline=true;
        const done=()=>{clearTimeout(timer);v.onloadedmetadata=null;v.onerror=null;v.removeAttribute('src');v.load();v.remove();};
@@ -96,7 +125,7 @@ export async function verifyHostedWeek9Media(env=process.env){
        v.onerror=()=>{done();reject(Error('METADATA_DECODE_ERROR'));};
        document.body.append(v);v.src='/reels/'+id+'.mp4';
       }),{id:row.id});
-      need(Math.abs(observed.duration-row.durationSeconds)<.2&&observed.width>0&&observed.height>observed.width,'METADATA_MISMATCH');
+      need((row.durationSeconds?Math.abs(observed.duration-row.durationSeconds)<.2:observed.duration>10)&&observed.width>0&&observed.height>observed.width,'METADATA_MISMATCH');
      }
      stage('current-watch-archive');const archive=await page.goto(origin+prefix+'/archive/watch');need(archive?.status()===200,'WATCH_HTTP_FAILED');
      const games=page.locator('section[aria-labelledby="games-heading"]');
@@ -117,7 +146,7 @@ export async function verifyHostedWeek9Media(env=process.env){
       for(const row of historicalRows.filter(r=>r.edition===edition))need(await games.locator(`img[src*="${row.id}"]`).count()===1,'HISTORICAL_WATCH_ID_MISMATCH');
      }
     }
-    stage('hls-assets');if(name==='chromium')for(const row of rows){
+    stage('hls-assets');if(name==='chromium')for(const row of [...quarterfinals,...rows]){
      const base=origin+'/reels-hls/'+row.id+'/';
      const get=async(url,method='GET')=>{need(new URL(url).origin===origin,'MEDIA_ORIGIN_MISMATCH');const r=await context.request.fetch(url,{method,headers:scopedHeaders(url,origin,{},token),maxRedirects:0,timeout:20000});assertNoRedirect(r.status());need(r.status()===200,'MEDIA_HTTP_FAILED');return r;};
      const playlist=await(await get(base+'index.m3u8')).text();need(playlist.includes('#EXT-X-ENDLIST'),'HLS_NOT_COMPLETE');
@@ -127,14 +156,14 @@ export async function verifyHostedWeek9Media(env=process.env){
      for(const p of ['poster.jpg','init.mp4',...parts])await get(base+p,'HEAD');
      receipt.media.push({videoId:row.id,manifest:true,poster:true,init:true,segments:parts.length});
     }
-    need(!routeFailure,'SCOPED_REQUEST_FAILED');receipt.browsers.push({name,editions:3,shelfVideos:18,decodedOriginals:18,foregroundPlayback:3});await context.close();
+    need(!routeFailure,'SCOPED_REQUEST_FAILED');receipt.browsers.push({name,editions:3,shelfVideos:quarterfinals.length||18,decodedOriginals:18+quarterfinals.length,foregroundPlayback:3+quarterfinals.length});await context.close();
    })(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('HOSTED_VERIFY_TIMEOUT')),110000);})]);
   }finally{clearTimeout(timer);await browser.close();}
  }
- need(receipt.browsers.length===2&&receipt.media.length===18,'INCOMPLETE_HOSTED_RECEIPT');
+ need(receipt.browsers.length===2&&receipt.media.length===18+quarterfinals.length,'INCOMPLETE_HOSTED_RECEIPT');
  const output='hosted-media-receipt.json';fs.mkdirSync(path.dirname(output),{recursive:true});fs.writeFileSync(output,JSON.stringify(receipt,null,2)+'\n');return receipt;
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href){
- try{await verifyHostedWeek9Media();console.log('Hosted current-week verification passed: both browsers, three editions, eighteen originals.');}
+ try{await verifyHostedWeek9Media();console.log('Hosted lead and archive verification passed in both browsers across all three editions.');}
  catch(error){const code=safeDiagnosticCode(error);console.error('HOSTED_MEDIA_FAILURE '+JSON.stringify({...diagnostic,code}));process.exitCode=1;}
 }
