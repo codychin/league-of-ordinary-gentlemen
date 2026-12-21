@@ -1,0 +1,98 @@
+[
+  {
+    "edition": "loog",
+    "writer": "kells",
+    "teamIds": [
+      2,
+      5
+    ],
+    "left": "I’m a Skatt man",
+    "right": "DarkHorse Danir",
+    "short": "The Bench Has an Opinion",
+    "matchup": "I’m a Skatt man vs. DarkHorse Danir",
+    "id": "34a991f586c95083df4c48383e102798",
+    "kind": "recap",
+    "season": 2026,
+    "week": 15
+  },
+  {
+    "edition": "loog",
+    "writer": "gannon",
+    "teamIds": [
+      4,
+      9
+    ],
+    "left": "The Route 22 Clubhouse",
+    "right": "For the Love of the Kraft",
+    "short": "The Defense Is Still on the Clock",
+    "matchup": "The Route 22 Clubhouse vs. For the Love of the Kraft",
+    "id": "f95ae6da2e8fdd3aeee5bf3641398723",
+    "kind": "recap",
+    "season": 2026,
+    "week": 15
+  },
+  {
+    "edition": "sunday-crew",
+    "writer": "march",
+    "teamIds": [
+      1,
+      4
+    ],
+    "left": "ZAYWATCH",
+    "right": "Croatian Sensation",
+    "short": "Change What Worked",
+    "matchup": "ZAYWATCH vs. Croatian Sensation",
+    "id": "50b7958759fe49066cbf1b592e68d48b",
+    "kind": "recap",
+    "season": 2026,
+    "week": 15
+  },
+  {
+    "edition": "sunday-crew",
+    "writer": "crane",
+    "teamIds": [
+      2,
+      9
+    ],
+    "left": "Scrump",
+    "right": "A Stroke of Bad Luck",
+    "short": "A Perfectly Good Sunday",
+    "matchup": "Scrump vs. A Stroke of Bad Luck",
+    "id": "bab0840b04f2c1ab35ccf149ecbae580",
+    "kind": "recap",
+    "season": 2026,
+    "week": 15
+  },
+  {
+    "edition": "doge",
+    "writer": "sorrell",
+    "teamIds": [
+      2,
+      9
+    ],
+    "left": "Extremely Tight Ends",
+    "right": "Gimothy Blossoms",
+    "short": "Fifty-Eight Points of Work",
+    "matchup": "Extremely Tight Ends vs. Gimothy Blossoms",
+    "id": "7884785e307e20c9c7537da380b5a9ab",
+    "kind": "recap",
+    "season": 2026,
+    "week": 15
+  },
+  {
+    "edition": "doge",
+    "writer": "pike",
+    "teamIds": [
+      6,
+      12
+    ],
+    "left": "McConkey Kong",
+    "right": "Nix in 5",
+    "short": "Naming Rights",
+    "matchup": "McConkey Kong vs. Nix in 5",
+    "id": "2ab46ad48e9018923f7bc055bbd40d9f",
+    "kind": "recap",
+    "season": 2026,
+    "week": 15
+  }
+]

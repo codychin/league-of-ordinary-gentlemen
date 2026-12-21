@@ -1,3 +1,4 @@
+import QuarterfinalShelf from '../QuarterfinalShelf';
 import {week10RecapReels} from '../../../lib/week10-recap-reels';
 import {week10PreviewReels} from '../../../lib/week10-preview-reels';
 import {week9PreviewReels} from '../../../lib/week9-preview-reels';
@@ -58,15 +59,18 @@ const currentPreviewReels=(week10Reels.length===6?week10Reels:week9PreviewReels(
     </header>
     <main data-weekly-media={completedWeek10Reels.length===6||currentPreviewReels.length===6||currentRecapReels.length===6||previewReels.length===6||reels.length>0?"present":"absent"}>
       <SundayLiveDesk editionSlug={slug} editionLabel={name.toUpperCase()} staffPath={root+"/newsroom"}/>
-      {completedWeek10Reels.length===6&&<ReelsShelf reels={completedWeek10Reels} releaseId={`${slug}-week10-recap-v1`} storageKey={`brief-${slug}-week10-recap-viewed-v1`} weekLabel="WEEK 10 • FINAL" title="Week 10, the recaps." modeLabel="WEEK 10 • RECAPS" mediaKind="recap"/>}
-{completedWeek10Reels.length!==6&&currentPreviewReels.length===6&&<ReelsShelf reels={currentPreviewReels} releaseId={`${slug}-week${previewWeek}-preview-v1`} storageKey={`brief-${slug}-week${previewWeek}-preview-viewed-v1`} weekLabel={`${name.toUpperCase()} • WEEK ${previewWeek}`} title={`Week ${previewWeek}, the previews.`} modeLabel={`WEEK ${previewWeek} • PREVIEWS`} mediaKind="preview" autoOpenFromQuery={false}/>}
-      {completedWeek10Reels.length!==6&&currentPreviewReels.length!==6&&currentRecapReels.length===6&&<ReelsShelf reels={currentRecapReels} releaseId={`${slug}-week8-recap-v1`} storageKey={`brief-${slug}-week8-recap-viewed-v1`} weekLabel={`${name.toUpperCase()} • WEEK 8`} title="Week 8, the recaps." modeLabel="WEEK 8 • RECAPS" mediaKind="recap"/>}
-      {completedWeek10Reels.length!==6&&currentPreviewReels.length!==6&&currentRecapReels.length!==6&&previewReels.length===6&&<ReelsShelf reels={previewReels} releaseId={`${slug}-week8-preview-v2`} storageKey={`brief-${slug}-week8-preview-viewed-v2`} weekLabel={`${name.toUpperCase()} • WEEK 8`} title="Week 8, the previews." modeLabel="WEEK 8 • PREVIEWS" mediaKind="preview" autoOpenFromQuery={false}/>}
-      {completedWeek10Reels.length!==6&&currentPreviewReels.length!==6&&currentRecapReels.length!==6&&previewReels.length!==6&&reels.length>0&&<ReelsShelf reels={reels} releaseId={config.reelRelease} storageKey={config.reelStorage||config.reelRelease+"-viewed"} weekLabel={config.reelLabel} title={config.reelTitle} modeLabel={config.reelLabel}/>}
+<QuarterfinalShelf edition={slug}/>
       <SharedEditorialFront root={root} archiveHref={root+"/archive"}/>
       <EditionBureau articles={localArticles} root={root} name={name}/>
       <EditionLeagueSurfaces edition={edition} headshots={headshots} config={config}/>
       <StartSitOfWeek edition={slug} headshots={headshots}/>
+<details className="section" id="regular-season-reel-archive"><summary>Regular-season reel archive</summary>
+      {completedWeek10Reels.length===6&&<ReelsShelf reels={completedWeek10Reels} releaseId={`${slug}-week10-recap-v1`} storageKey={`brief-${slug}-week10-recap-viewed-v1`} weekLabel="WEEK 10 • FINAL" title="Week 10, the recaps." modeLabel="WEEK 10 • RECAPS" mediaKind="recap" autoOpenFromQuery={false}/>}
+{completedWeek10Reels.length!==6&&currentPreviewReels.length===6&&<ReelsShelf reels={currentPreviewReels} releaseId={`${slug}-week${previewWeek}-preview-v1`} storageKey={`brief-${slug}-week${previewWeek}-preview-viewed-v1`} weekLabel={`${name.toUpperCase()} • WEEK ${previewWeek}`} title={`Week ${previewWeek}, the previews.`} modeLabel={`WEEK ${previewWeek} • PREVIEWS`} mediaKind="preview" autoOpenFromQuery={false}/>}
+      {completedWeek10Reels.length!==6&&currentPreviewReels.length!==6&&currentRecapReels.length===6&&<ReelsShelf reels={currentRecapReels} releaseId={`${slug}-week8-recap-v1`} storageKey={`brief-${slug}-week8-recap-viewed-v1`} weekLabel={`${name.toUpperCase()} • WEEK 8`} title="Week 8, the recaps." modeLabel="WEEK 8 • RECAPS" mediaKind="recap" autoOpenFromQuery={false}/>}
+      {completedWeek10Reels.length!==6&&currentPreviewReels.length!==6&&currentRecapReels.length!==6&&previewReels.length===6&&<ReelsShelf reels={previewReels} releaseId={`${slug}-week8-preview-v2`} storageKey={`brief-${slug}-week8-preview-viewed-v2`} weekLabel={`${name.toUpperCase()} • WEEK 8`} title="Week 8, the previews." modeLabel="WEEK 8 • PREVIEWS" mediaKind="preview" autoOpenFromQuery={false}/>}
+      {completedWeek10Reels.length!==6&&currentPreviewReels.length!==6&&currentRecapReels.length!==6&&previewReels.length!==6&&reels.length>0&&<ReelsShelf reels={reels} releaseId={config.reelRelease} storageKey={config.reelStorage||config.reelRelease+"-viewed"} weekLabel={config.reelLabel} title={config.reelTitle} modeLabel={config.reelLabel} autoOpenFromQuery={false}/>}
+</details>
       <AlsoShelf videos={loogArticleVideos}/>
       <CultureDesk globalOnly root={root} extraSlugs={slug==='doge'?['conrad-white-coaches-lose-individually']:[]}/>
     </main>
