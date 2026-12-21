@@ -7,7 +7,7 @@ import {selectWeek9PreviewCohort} from '../../lib/week9-preview-cohort.mjs';
 import {verifiedOrigin,scopedHeaders,assertNoRedirect} from './hosted-media-scope.mjs';
 export {AUTH_HEADER,verifiedOrigin,scopedHeaders,assertNoRedirect} from './hosted-media-scope.mjs';
 const need=(ok,code)=>{if(!ok)throw Error(code);};
-const diagnosticCodes=new Set(['CLOSE_SCROLL_POSITION_CHANGED', 'DOCUMENT_SCROLL_STILL_LOCKED', 'HEADER_CHANGED_AFTER_CLOSE', 'HISTORICAL_WATCH_COUNT_MISMATCH', 'HISTORICAL_WATCH_ID_MISMATCH', 'HLS_INIT_INVALID', 'HLS_NOT_COMPLETE', 'HLS_SEGMENT_PATH_INVALID', 'HOME_COHORT_MISMATCH', 'HOME_HTTP_FAILED', 'HOSTED_VERIFY_TIMEOUT', 'INCOMPLETE_HOSTED_RECEIPT', 'INVALID_RELEASE_SHA', 'MEDIA_HTTP_FAILED', 'MEDIA_ORIGIN_MISMATCH', 'METADATA_MISMATCH', 'PLAYER_ID_MISMATCH', 'SCOPED_REQUEST_FAILED', 'UNMUTED_PLAYBACK_REQUIRED', 'WATCH_COUNT_MISMATCH', 'WATCH_HTTP_FAILED', 'WATCH_ID_MISMATCH', 'WEEK10_COHORT_INVALID', 'WEEK15_COHORT_INVALID', 'WEEK9_COHORT_INVALID']);
+const diagnosticCodes=new Set(['CLOSE_SCROLL_POSITION_CHANGED', 'DOCUMENT_SCROLL_STILL_LOCKED', 'HEADER_CHANGED_AFTER_CLOSE', 'HISTORICAL_WATCH_COUNT_MISMATCH', 'HISTORICAL_WATCH_ID_MISMATCH', 'HLS_INIT_INVALID', 'HLS_NOT_COMPLETE', 'HLS_SEGMENT_PATH_INVALID', 'HOME_COHORT_MISMATCH', 'HOME_HTTP_FAILED', 'HOSTED_VERIFY_TIMEOUT', 'INCOMPLETE_HOSTED_RECEIPT', 'INVALID_RELEASE_SHA', 'MEDIA_HTTP_FAILED', 'MEDIA_ORIGIN_MISMATCH', 'METADATA_MISMATCH', 'PLAYER_ID_MISMATCH', 'SCOPED_REQUEST_FAILED', 'UNMUTED_PLAYBACK_REQUIRED', 'WATCH_COUNT_MISMATCH', 'WATCH_HTTP_FAILED', 'WATCH_ID_MISMATCH', 'WEEK10_COHORT_INVALID', 'WEEK15_ARTWORK_NOT_RENDERED', 'WEEK15_COHORT_INVALID', 'WEEK9_COHORT_INVALID']);
 export const safeDiagnosticCode=error=>diagnosticCodes.has(error?.message)?error.message:(error?.name==='TimeoutError'?'BROWSER_TIMEOUT':'VERIFICATION_ERROR');
 let diagnostic={stage:'initializing',browser:null,edition:null};
 const stage=value=>{diagnostic.stage=value;};
@@ -86,7 +86,20 @@ export async function verifyHostedWeek9Media(env=process.env){
       const disclosure=page.locator('#regular-season-reel-archive');
       need(await disclosure.evaluate(el=>!el.open),'HOME_COHORT_MISMATCH');
       for(const [idx,row] of current.entries()){
-       await picks.nth(idx).click();
+       stage('quarterfinal-thumbnail');
+       const card=picks.nth(idx);
+       await card.scrollIntoViewIfNeeded();
+       const art=card.locator('img[data-reel-cover-art]');
+       need(await art.count()===1,'WEEK15_ARTWORK_NOT_RENDERED');
+       need(await art.evaluate(async (img,expected)=>{
+        try{await img.decode();}catch{return false;}
+        const rect=img.getBoundingClientRect(), cardRect=img.parentElement.getBoundingClientRect(), style=getComputedStyle(img);
+        return img.currentSrc===expected&&img.naturalWidth>=320&&img.naturalHeight>=320&&
+         rect.width>0&&rect.height>0&&rect.width>=cardRect.width-3&&rect.height>=cardRect.height-3&&
+         style.display!=='none'&&style.visibility==='visible'&&Number(style.opacity)>0;
+       },origin+'/reels-hls/'+row.id+'/poster.jpg'),'WEEK15_ARTWORK_NOT_RENDERED');
+       stage('quarterfinals');
+       await card.click();
        const player=page.getByRole('dialog').locator('video:not([aria-hidden="true"])');
        await player.waitFor({state:'visible'});
        await page.waitForFunction(id=>Array.from(document.querySelectorAll('[role="dialog"] video:not([aria-hidden="true"])')).some(v=>v.currentSrc.includes(id)&&v.currentTime>.2&&!v.muted&&v.volume>0),row.id,{timeout:20000});

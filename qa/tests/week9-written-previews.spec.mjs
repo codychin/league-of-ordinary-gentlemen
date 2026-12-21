@@ -28,6 +28,16 @@ for(const phase of ['pregame','final'])for(const edition of ['loog','sunday-crew
  await page.goto('/',{waitUntil:'domcontentloaded'});
  const styles=await page.locator('link[rel="stylesheet"]').evaluateAll(links=>links.map(link=>link.outerHTML).join(''));
  expect(styles).not.toBe('');
+ // Don't overwrite a hydrating Next document with the fixture. Hydration can
+ // replace the fixture with the homepage (React #418). Keep the real stylesheet
+ // and font URLs same-origin by using a script-free document on the test server.
+ const fixtureUrl=new URL('/__qa/week9-styled-fixture',baseURL).href;
+ const fixtureDocument=route=>route.fulfill({contentType:'text/html; charset=utf-8',body:'<!doctype html><html><head></head><body></body></html>'});
+ await page.route(fixtureUrl,fixtureDocument);
+ try{
+  const response=await page.goto(fixtureUrl,{waitUntil:'domcontentloaded'});
+  expect(response?.ok()).toBe(true);
+ }finally{await page.unroute(fixtureUrl,fixtureDocument);}
  for(const c of columns){
   const html=await renderWeek9Matchup(c,phase);
   await page.setContent(`<!doctype html><html><head><base href="${baseURL}/"><meta name="viewport" content="width=device-width, initial-scale=1">${styles}</head><body>${html}</body></html>`);
