@@ -14,7 +14,6 @@ export default function ReelsShelf({reels=[],releaseId='week3-roundup-v1',storag
   const [progress,setProgress]=useState(0);
   const [nativeHls,setNativeHls]=useState(false);
   const [hasStarted,setHasStarted]=useState(false);
-  const [preloadAfterId,setPreloadAfterId]=useState(null);
   const [needsManualPlay,setNeedsManualPlay]=useState(false);
   const mutedIntent=useRef(muted);mutedIntent.current=muted;
   const [releaseReady,setReleaseReady]=useState(false);
@@ -76,7 +75,6 @@ export default function ReelsShelf({reels=[],releaseId='week3-roundup-v1',storag
     setShowMeta(true);
     setProgress(0);
     setHasStarted(false);
-    setPreloadAfterId(null);
     setNeedsManualPlay(false);
     const t=setTimeout(()=>setShowMeta(false),2800);
     return()=>clearTimeout(t);
@@ -179,9 +177,7 @@ export default function ReelsShelf({reels=[],releaseId='week3-roundup-v1',storag
   useEffect(()=>()=>clearTimeout(recoveryRef.current),[]);
 
   const reel=active===null?null:reels[active];
-  // Keep the active video as the only decoder during startup. Preload the
-  // next reel only after this exact reel has a genuinely advancing clock.
-  const nextReel=reel&&preloadAfterId===reel.id&&reels.length>1?reels[(active+1)%reels.length]:null;
+  const nextReel=active===null||!reels.length?null:reels[(active+1)%reels.length];
   const mediaSrc=r=>r.videoUrl||(nativeHls?`/reels-hls/${r.id}/index.m3u8`:`/reels/${r.id}.mp4?v=15`);
   const posterSrc=r=>r.videoUrl?undefined:`/reels-hls/${r.id}/poster.jpg`;
 
@@ -215,7 +211,7 @@ export default function ReelsShelf({reels=[],releaseId='week3-roundup-v1',storag
       <div className={styles.stage}>
         {/* Preload bytes only. Playing a hidden video can steal mobile playback from the visible reel. */}
         {nextReel&&<video key={nextReel.id} ref={preloadRef} className={`${styles.video} ${styles.nextVideo}`} src={mediaSrc(nextReel)} preload="auto" playsInline muted disablePictureInPicture aria-hidden="true"/>}
-        <video key={reel.id} ref={videoRef} className={styles.video} src={mediaSrc(reel)} autoPlay poster={posterSrc(reel)} muted={muted} playsInline preload="auto" disablePictureInPicture onLoadedData={()=>videoRef.current?.play().catch(()=>{})} onWaiting={e=>scheduleRecovery(e.currentTarget)} onStalled={e=>scheduleRecovery(e.currentTarget)} onTimeUpdate={e=>{const v=e.currentTarget;if(v===videoRef.current&&v.currentTime>=1)setPreloadAfterId(reel.id);if(v.currentTime>.2){clearTimeout(recoveryRef.current);setNeedsManualPlay(false);setHasStarted(true);}setProgress(v.duration?Math.min(1,v.currentTime/v.duration):0)}} onEnded={()=>move(1)}/>
+        <video key={reel.id} ref={videoRef} className={styles.video} src={mediaSrc(reel)} autoPlay poster={posterSrc(reel)} muted={muted} playsInline preload="auto" disablePictureInPicture onLoadedData={()=>videoRef.current?.play().catch(()=>{})} onWaiting={e=>scheduleRecovery(e.currentTarget)} onStalled={e=>scheduleRecovery(e.currentTarget)} onTimeUpdate={e=>{const v=e.currentTarget;if(v.currentTime>.2){clearTimeout(recoveryRef.current);setNeedsManualPlay(false);setHasStarted(true);}setProgress(v.duration?Math.min(1,v.currentTime/v.duration):0)}} onEnded={()=>move(1)}/>
         {needsManualPlay&&<button type="button" onClick={manualPlay} aria-label="Play video" style={{position:'absolute',left:'50%',top:'50%',transform:'translate(-50%,-50%)',zIndex:30,padding:'14px 22px',border:'1px solid white',borderRadius:24,background:'rgba(0,0,0,.85)',color:'white',fontWeight:700}}>Play video</button>}
         {!hasStarted&&!reel.videoUrl&&<img className={styles.posterCover} src={posterSrc(reel)} alt="" aria-hidden="true"/>}
         <button className={styles.soundToggle} onClick={e=>{e.stopPropagation();setMuted(v=>!v)}} aria-label={muted?'Turn sound on':'Mute'}>
