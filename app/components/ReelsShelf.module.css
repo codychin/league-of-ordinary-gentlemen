@@ -7,6 +7,7 @@
 .rail::-webkit-scrollbar{display:none}
 .story{position:relative;appearance:none;border:0;background:transparent;color:inherit;padding:0;min-width:0;width:100%;cursor:pointer;text-align:left}
 .thumb{position:relative;display:block;width:100%;height:auto;aspect-ratio:112/132;border-radius:18px;overflow:hidden;background:#171613;border:1px solid rgba(17,16,14,.32);box-shadow:0 7px 18px rgba(17,16,14,.12);transition:transform .18s ease,opacity .18s ease}
+.storyArtwork{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center 28%}
 .story:hover .thumb{transform:translateY(-2px)}
 .unseen .thumb{outline:2px solid #a52a22;outline-offset:2px}
 .seen .thumb{opacity:.72}

@@ -79,3 +79,14 @@ test('hosted gate requires six unique Week 15 quarterfinal reels across all leag
  assert.throws(()=>validatedQuarterfinals([reels[1],...reels.slice(1)]),/WEEK15_COHORT_INVALID/);
  assert.throws(()=>validatedQuarterfinals([{...reels[0],week:10},...reels.slice(1)]),/WEEK15_COHORT_INVALID/);
 });
+
+
+test('Week 15 artwork gate checks the real card image before opening playback',()=>{
+ const read=p=>fs.readFileSync(p,'utf8');
+ const check=read('scripts/operations/verify-hosted-week9-media.mjs');
+ assert.ok(check.indexOf("stage('quarterfinal-thumbnail')")<check.indexOf('await card.click()'));
+ assert.match(check,/await img\.decode\(\)/);
+ assert.match(check,/img\.currentSrc===expected/);
+ assert.match(check,/WEEK15_ARTWORK_NOT_RENDERED/);
+ assert.match(read('app/components/ReelsShelf.jsx'),/data-reel-cover-art="" src=\{r\.coverArt\}/);
+});
