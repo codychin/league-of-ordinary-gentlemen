@@ -20,7 +20,7 @@ import {writers} from '../../articles/writers';
 export const dynamic='force-dynamic';
 
 export default async function Home({config}){
-  const {root,name,slug,publicationName}=config;
+  const {root,name,slug}=config;
   const [edition,localArticles,headshots]=await Promise.all([getEditionData(slug),getEditionArticles(slug),getNflHeadshotsByYahooId()]);
   if(!edition?.league) return <main><h1>{name} edition unavailable</h1></main>;
   const rosters=edition?.snapshots?.rosters?.data?.data||[];
@@ -53,7 +53,7 @@ const currentPreviewReels=(week10Reels.length===6?week10Reels:week9PreviewReels(
   return <>
     <header>
       <div className="utility"><span className="utilityMain">{name.toUpperCase()} EDITION <i>•</i> JOURNALISM WITHOUT PURPOSE</span></div>
-      <div className="mast"><h1>{edition.tenant.publication_name}</h1><div className="dek">Fantasy football, personal grievances, forensic accounting and other matters of irrelevance.</div></div>
+      <div className="mast"><h1>The Brief</h1><div className="dek">Fantasy football, personal grievances, forensic accounting and other matters of irrelevance.</div></div>
       <nav className="siteNav" aria-label="Primary navigation"><Link href={root+""}>HOME</Link>{LIVE_DESK_ENABLED&&<Link href={root+"#live-desk"}>LIVE DESK</Link>}<Link href={root+"#league"}>THE LEAGUE</Link><Link href={root+"/teams"}>FRANCHISES</Link><Link href={root+"#standings"}>STANDINGS</Link><Link href={root+"#transactions"}>THE WIRE</Link><Link href={root+"/archive"}>THE CRATES</Link><Link href={root+"#scores"}>SCORES</Link></nav>
     </header>
     <main data-weekly-media={completedWeek10Reels.length===6||currentPreviewReels.length===6||currentRecapReels.length===6||previewReels.length===6||reels.length>0?"present":"absent"}>

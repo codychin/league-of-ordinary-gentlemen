@@ -25,7 +25,7 @@ const scores=[['I’m a Skatt man','160.75'],['Shake ’N Baker','159.56']];
 export default function Fantasy(){
  const interestMode=fantasyInterestMode(process.env);
  return <>
-  <header className="articleHeader"><Link href="/" className="miniMast">The Brief of Ordinary Gentleman</Link><SiteNav/></header>
+  <header className="articleHeader"><Link href="/" className="miniMast">The Brief</Link><SiteNav/></header>
   <main className={styles.page}>
    <section className={styles.hero} aria-labelledby="fantasy-title" id="early-access">
     <div className={styles.heroIntro}>
