@@ -397,14 +397,30 @@ for(const root of ['', '/sunday-crew', '/doge'])test(`Current reel plays and all
  for(const row of [...current,...rows]){
   const observed=await page.evaluate(({id})=>new Promise((resolve,reject)=>{
    const v=document.createElement('video');v.preload='metadata';v.muted=true;v.playsInline=true;
-   const cleanup=()=>{clearTimeout(timer);v.removeAttribute('src');v.load();v.remove();};
-   const timer=setTimeout(()=>{cleanup();reject(Error('Real MP4 metadata timed out: '+id));},15000);
-   v.onloadedmetadata=()=>{const result={duration:v.duration,width:v.videoWidth,height:v.videoHeight};cleanup();resolve(result);};
-   v.onerror=()=>{const code=v.error?.code;cleanup();reject(Error('Real MP4 decode error '+code+': '+id));};
+   const events=['loadedmetadata','loadeddata','resize','canplay'];
+   const snapshot=()=>({duration:v.duration,width:v.videoWidth,height:v.videoHeight,ready:v.readyState});
+   const cleanup=()=>{
+    clearTimeout(timer);clearInterval(poll);
+    events.forEach(event=>v.removeEventListener(event,check));v.onerror=null;
+    v.removeAttribute('src');v.load();v.remove();
+   };
+   const check=()=>{
+    const state=snapshot();
+    // WebKit can announce duration before exposing video geometry. Require
+    // both on this exact MP4; request a frame if a metadata-only load stops early.
+    if(state.ready<1||!Number.isFinite(state.duration))return;
+    if(state.width>0&&state.height>0){cleanup();resolve(state);return;}
+    if(v.preload==='metadata')v.preload='auto';
+   };
+   const timer=setTimeout(()=>{const state=snapshot();cleanup();reject(Error('Real MP4 dimensions timed out: '+id+' '+JSON.stringify(state)));},15000);
+   const poll=setInterval(check,100);
+   events.forEach(event=>v.addEventListener(event,check));
+   v.onerror=()=>{const code=v.error?.code;const state=snapshot();cleanup();reject(Error('Real MP4 decode error '+code+': '+id+' '+JSON.stringify(state)));};
    document.body.append(v);v.src='/reels/'+id+'.mp4';
   }),{id:row.id});
-  if(row.durationSeconds)expect(Math.abs(observed.duration-row.durationSeconds)).toBeLessThan(.2);
-  else expect(observed.duration).toBeGreaterThan(10);
-  expect(observed.width).toBeGreaterThan(0);expect(observed.height).toBeGreaterThan(observed.width);
+  if(row.durationSeconds)expect(Math.abs(observed.duration-row.durationSeconds),row.id).toBeLessThan(.2);
+  else expect(observed.duration,row.id).toBeGreaterThan(10);
+  expect(observed.width,row.id).toBeGreaterThan(0);
+  expect(observed.height,row.id).toBeGreaterThan(observed.width);
  }
 });
