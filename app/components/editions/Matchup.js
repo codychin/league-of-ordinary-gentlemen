@@ -18,7 +18,7 @@ const fmt=n=>Number(n??0).toFixed(2).replace(/\.00$/,'');
 const order={QB:0,RB:1,WR:2,TE:3,'W/R/T':4,DEF:5,K:6,BN:20,IR:30};
 
 export default async function Matchup({params,searchParams,config}){
-  const {root,name:editionName,slug:editionSlug,publicationName}=config;
+  const {root,name:editionName,slug:editionSlug}=config;
   const {a,b}=await params;
   const [currentEdition,headshots]=await Promise.all([getEditionData(editionSlug),getNflHeadshotsByYahooId()]);
   const rawWeek=(await searchParams)?.week;
@@ -46,7 +46,7 @@ export default async function Matchup({params,searchParams,config}){
   const pregame=!isFinal&&Number(ls.points||0)===0&&Number(rs.points||0)===0;
   const phase=isFinal?'FINAL':game.closeoutPending?'AWAITING PROVIDER FINAL':'IN PROGRESS';
   return <>
-    <header className="articleHeader"><Link href={root+""} className="miniMast">{publicationName}</Link><EditionSiteNav root={root+""}/></header>
+    <header className="articleHeader"><Link href={root+""} className="miniMast">The Brief</Link><EditionSiteNav root={root+""}/></header>
     <main className="matchupPage">
       <section className="matchupLead">
         <div className="matchupHeroKicker">{editionName.toUpperCase()} • WEEK {week} • {isFinal?"FINAL RESULT":"LATEST SCORE"}</div>

@@ -23,7 +23,7 @@ function inline(text){
 // Approved production article; preserve the complete editorial copy.
 export default function BakerDraft({editionRoot=""}){
   return <>
-    <header className="articleHeader"><Link href={editionRoot||"/"} className="miniMast">The Brief of Ordinary Gentleman</Link>{editionRoot?<EditionSiteNav root={editionRoot}/>:<SiteNav/>}</header>
+    <header className="articleHeader"><Link href={editionRoot||"/"} className="miniMast">The Brief</Link>{editionRoot?<EditionSiteNav root={editionRoot}/>:<SiteNav/>}</header>
     <main className="articleMain" data-editorial-system="a" data-app-section="league">
       <div className="eyebrow">FOOTBALL • STRATEGY &amp; BAD PROCESS</div>
       <h1 className="articleTitle">{draft.title}</h1>
