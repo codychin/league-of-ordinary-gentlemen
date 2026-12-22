@@ -202,8 +202,9 @@ test('Fantasy correspondent names stay undecorated with a visible card focus sta
     await sabine.hover();
     await expect(sabine.locator('strong')).toHaveCSS('text-decoration-line','none');
   }
-  await newsroom.getByRole('link',{name:/Conrad Sorrell/}).focus();
+  // Set keyboard input modality without depending on the browser's link tabbing preference.
   await page.keyboard.press('Tab');
+  await sabine.focus();
   await expect(sabine).toBeFocused();
   await expect(sabine).toHaveCSS('outline-style','solid');
   await expect(sabine.locator('strong')).toHaveCSS('text-decoration-line','none');
