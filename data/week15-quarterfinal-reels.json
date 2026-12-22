@@ -3,8 +3,8 @@
     "edition": "loog",
     "writer": "kells",
     "teamIds": [
-      2,
-      5
+      5,
+      2
     ],
     "left": "I’m a Skatt man",
     "right": "DarkHorse Danir",
@@ -13,7 +13,20 @@
     "id": "34a991f586c95083df4c48383e102798",
     "kind": "recap",
     "season": 2026,
-    "week": 15
+    "week": 15,
+    "thumbnail": {
+      "format": "matchup-pair-v1",
+      "left": {
+        "teamId": 5,
+        "player": "Bryce Young",
+        "espnId": "4685720"
+      },
+      "right": {
+        "teamId": 2,
+        "player": "Jahmyr Gibbs",
+        "espnId": "4429795"
+      }
+    }
   },
   {
     "edition": "loog",
@@ -29,7 +42,20 @@
     "id": "f95ae6da2e8fdd3aeee5bf3641398723",
     "kind": "recap",
     "season": 2026,
-    "week": 15
+    "week": 15,
+    "thumbnail": {
+      "format": "matchup-pair-v1",
+      "left": {
+        "teamId": 4,
+        "player": "Tetairoa McMillan",
+        "espnId": "4685472"
+      },
+      "right": {
+        "teamId": 9,
+        "player": "Blake Corum",
+        "espnId": "4429096"
+      }
+    }
   },
   {
     "edition": "sunday-crew",
@@ -45,14 +71,27 @@
     "id": "50b7958759fe49066cbf1b592e68d48b",
     "kind": "recap",
     "season": 2026,
-    "week": 15
+    "week": 15,
+    "thumbnail": {
+      "format": "matchup-pair-v1",
+      "left": {
+        "teamId": 1,
+        "player": "Jordan Love",
+        "espnId": "4036378"
+      },
+      "right": {
+        "teamId": 4,
+        "player": "Tee Higgins",
+        "espnId": "4239993"
+      }
+    }
   },
   {
     "edition": "sunday-crew",
     "writer": "crane",
     "teamIds": [
-      2,
-      9
+      9,
+      2
     ],
     "left": "Scrump",
     "right": "A Stroke of Bad Luck",
@@ -61,14 +100,27 @@
     "id": "bab0840b04f2c1ab35ccf149ecbae580",
     "kind": "recap",
     "season": 2026,
-    "week": 15
+    "week": 15,
+    "thumbnail": {
+      "format": "matchup-pair-v1",
+      "left": {
+        "teamId": 9,
+        "player": "Jahmyr Gibbs",
+        "espnId": "4429795"
+      },
+      "right": {
+        "teamId": 2,
+        "player": "Justin Jefferson",
+        "espnId": "4262921"
+      }
+    }
   },
   {
     "edition": "doge",
     "writer": "sorrell",
     "teamIds": [
-      2,
-      9
+      9,
+      2
     ],
     "left": "Extremely Tight Ends",
     "right": "Gimothy Blossoms",
@@ -77,7 +129,20 @@
     "id": "7884785e307e20c9c7537da380b5a9ab",
     "kind": "recap",
     "season": 2026,
-    "week": 15
+    "week": 15,
+    "thumbnail": {
+      "format": "matchup-pair-v1",
+      "left": {
+        "teamId": 9,
+        "player": "Harold Fannin Jr.",
+        "espnId": "5083076"
+      },
+      "right": {
+        "teamId": 2,
+        "player": "C.J. Stroud",
+        "espnId": "4432577"
+      }
+    }
   },
   {
     "edition": "doge",
@@ -93,6 +158,19 @@
     "id": "2ab46ad48e9018923f7bc055bbd40d9f",
     "kind": "recap",
     "season": 2026,
-    "week": 15
+    "week": 15,
+    "thumbnail": {
+      "format": "matchup-pair-v1",
+      "left": {
+        "teamId": 6,
+        "player": "Ladd McConkey",
+        "espnId": "4612826"
+      },
+      "right": {
+        "teamId": 12,
+        "player": "Bo Nix",
+        "espnId": "4426338"
+      }
+    }
   }
 ]
