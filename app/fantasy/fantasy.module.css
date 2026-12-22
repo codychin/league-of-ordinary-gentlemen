@@ -83,7 +83,7 @@
 .newsroom ul{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
 .newsroom li{min-width:0}
 .newsroom li a{display:flex;flex-direction:column;min-height:100%;text-decoration:none;background:#efe6d7;color:var(--ink)}
-.newsroom li a:hover strong,.newsroom li a:focus-visible strong{text-decoration:underline;text-underline-offset:3px}
+.newsroom li a:focus-visible{outline:2px solid var(--fantasy-red);outline-offset:2px}
 .newsroom li img{width:100%;height:auto;aspect-ratio:1.22;object-fit:cover;object-position:center 28%;display:block;background:#d8cbb7}
 .newsroom li span{display:grid;gap:3px;padding:9px}
 .newsroom li strong{font:700 clamp(16px,1.65vw,23px)/1.03 var(--display)}
