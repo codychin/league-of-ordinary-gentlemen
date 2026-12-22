@@ -28,12 +28,17 @@ test('pre-hydration app shell marks all archive and watch routes as crates',()=>
  }
 });
 
-test('edition homepage and newsroom inline navigation include the edition archive',()=>{
- for(const name of ['Home.js','Newsroom.js']){
+test('all edition page shells share one primary navigation',()=>{
+ for(const name of ['Home.js','Newsroom.js','Teams.js','Team.js','Matchup.js','Archive.js']){
   const source=read('app/components/editions/'+name);
-  const nav=source.match(/<nav className="siteNav"[^>]*>(.*?)<\/nav>/s)[1];
-  assert.equal((nav.match(/THE CRATES/g)||[]).length,1,name);
-  assert.match(nav,/<Link href=\{root\+"\/archive"\}>THE CRATES<\/Link>/);
-  assert.ok(nav.indexOf('THE CRATES')<nav.indexOf('>SCORES<'));
+  assert.match(source,/<EditionSiteNav root=\{root(?:\+""|)\}\/>/,name);
+  assert.doesNotMatch(source,/<nav className="siteNav"/,name);
+ }
+ const nav=read('app/components/EditionSiteNav.js');
+ const labels=[...nav.matchAll(/>(HOME|LIVE DESK|THE LEAGUE|FRANCHISES|STANDINGS|THE WIRE|THE CRATES|SCORES|MORE|MASTHEAD)</g)].map(m=>m[1]);
+ assert.deepEqual(labels,['HOME','LIVE DESK','THE LEAGUE','FRANCHISES','STANDINGS','THE WIRE','THE CRATES','SCORES','MORE','MASTHEAD']);
+ assert.match(nav,/LIVE_DESK_ENABLED&&<Link href=\{root\+'#live-desk'\}/);
+ for(const [hash,label] of [['league','THE LEAGUE'],['standings','STANDINGS'],['transactions','THE WIRE'],['scores','SCORES']]){
+  assert.ok(nav.includes("href={root+'#"+hash+"'}>"+label),label);
  }
 });
