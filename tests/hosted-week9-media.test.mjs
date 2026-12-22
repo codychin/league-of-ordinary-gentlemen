@@ -81,12 +81,18 @@ test('hosted gate requires six unique Week 15 quarterfinal reels across all leag
 });
 
 
-test('Week 15 artwork gate checks the real card image before opening playback',()=>{
- const read=p=>fs.readFileSync(p,'utf8');
- const check=read('scripts/operations/verify-hosted-week9-media.mjs');
+test('matchup format rejects missing, swapped, duplicate and generic artwork',async()=>{
+ const {matchupThumbnail}=await import('../lib/matchup-thumbnail-contract.mjs');
+ const {validatedQuarterfinals}=await import('../scripts/operations/verify-hosted-week9-media.mjs');
+ const rows=JSON.parse(fs.readFileSync('data/week15-quarterfinal-reels.json','utf8'));
+ const row=rows[0], art=row.thumbnail;
+ assert.equal(matchupThumbnail(row).left.player,art.left.player);
+ for(const thumbnail of [undefined,{...art,left:undefined},{...art,left:art.right,right:art.left},{...art,right:{...art.right,espnId:art.left.espnId}},{format:'poster',src:'/video/poster.jpg'}]){
+  assert.throws(()=>validatedQuarterfinals([{...row,thumbnail},...rows.slice(1)]),/MATCHUP_PORTRAITS_INVALID/);
+ }
+ const check=fs.readFileSync('scripts/operations/verify-hosted-week9-media.mjs','utf8');
  assert.ok(check.indexOf("stage('quarterfinal-thumbnail')")<check.indexOf('await card.click()'));
- assert.match(check,/await img\.decode\(\)/);
- assert.match(check,/img\.currentSrc===expected/);
- assert.match(check,/WEEK15_ARTWORK_NOT_RENDERED/);
- assert.match(read('app/components/ReelsShelf.jsx'),/data-reel-cover-art="" src=\{r\.coverArt\}/);
+ assert.match(check,/portraits\.map\(\(\[img\]\)=>img\)/);
+ assert.match(check,/img\.currentSrc===s\.src/);
+ assert.match(check,/MATCHUP_PAIR_NOT_RENDERED/);
 });

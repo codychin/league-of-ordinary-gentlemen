@@ -4,10 +4,11 @@ import {pathToFileURL} from 'node:url';
 import {selectWeek10RecapCohort} from '../../lib/week10-recap-cohort.mjs';
 import {selectWeek10PreviewCohort} from '../../lib/week10-preview-cohort.mjs';
 import {selectWeek9PreviewCohort} from '../../lib/week9-preview-cohort.mjs';
+import {matchupThumbnail} from '../../lib/matchup-thumbnail-contract.mjs';
 import {verifiedOrigin,scopedHeaders,assertNoRedirect} from './hosted-media-scope.mjs';
 export {AUTH_HEADER,verifiedOrigin,scopedHeaders,assertNoRedirect} from './hosted-media-scope.mjs';
 const need=(ok,code)=>{if(!ok)throw Error(code);};
-const diagnosticCodes=new Set(['CLOSE_SCROLL_POSITION_CHANGED', 'DOCUMENT_SCROLL_STILL_LOCKED', 'HEADER_CHANGED_AFTER_CLOSE', 'HISTORICAL_WATCH_COUNT_MISMATCH', 'HISTORICAL_WATCH_ID_MISMATCH', 'HLS_INIT_INVALID', 'HLS_NOT_COMPLETE', 'HLS_SEGMENT_PATH_INVALID', 'HOME_COHORT_MISMATCH', 'HOME_HTTP_FAILED', 'HOSTED_VERIFY_TIMEOUT', 'INCOMPLETE_HOSTED_RECEIPT', 'INVALID_RELEASE_SHA', 'MEDIA_HTTP_FAILED', 'MEDIA_ORIGIN_MISMATCH', 'METADATA_MISMATCH', 'PLAYER_ID_MISMATCH', 'SCOPED_REQUEST_FAILED', 'UNMUTED_PLAYBACK_REQUIRED', 'WATCH_COUNT_MISMATCH', 'WATCH_HTTP_FAILED', 'WATCH_ID_MISMATCH', 'WEEK10_COHORT_INVALID', 'WEEK15_ARTWORK_NOT_RENDERED', 'WEEK15_COHORT_INVALID', 'WEEK9_COHORT_INVALID']);
+const diagnosticCodes=new Set(['CLOSE_SCROLL_POSITION_CHANGED', 'DOCUMENT_SCROLL_STILL_LOCKED', 'HEADER_CHANGED_AFTER_CLOSE', 'HISTORICAL_WATCH_COUNT_MISMATCH', 'HISTORICAL_WATCH_ID_MISMATCH', 'HLS_INIT_INVALID', 'HLS_NOT_COMPLETE', 'HLS_SEGMENT_PATH_INVALID', 'HOME_COHORT_MISMATCH', 'HOME_HTTP_FAILED', 'HOSTED_VERIFY_TIMEOUT', 'INCOMPLETE_HOSTED_RECEIPT', 'INVALID_RELEASE_SHA', 'MEDIA_HTTP_FAILED', 'MEDIA_ORIGIN_MISMATCH', 'METADATA_MISMATCH', 'PLAYER_ID_MISMATCH', 'SCOPED_REQUEST_FAILED', 'UNMUTED_PLAYBACK_REQUIRED', 'WATCH_COUNT_MISMATCH', 'WATCH_HTTP_FAILED', 'WATCH_ID_MISMATCH', 'WEEK10_COHORT_INVALID', 'MATCHUP_PORTRAITS_INVALID', 'MATCHUP_PAIR_NOT_RENDERED', 'WEEK15_COHORT_INVALID', 'WEEK9_COHORT_INVALID']);
 export const safeDiagnosticCode=error=>diagnosticCodes.has(error?.message)?error.message:(error?.name==='TimeoutError'?'BROWSER_TIMEOUT':'VERIFICATION_ERROR');
 let diagnostic={stage:'initializing',browser:null,edition:null};
 const stage=value=>{diagnostic.stage=value;};
@@ -36,6 +37,7 @@ export function validatedQuarterfinals(rows){
   editions.every(e=>rows.filter(r=>r?.edition===e).length===2)&&
   rows.every(r=>r?.season===2026&&r?.week===15&&r?.kind==='recap'&&/^[a-f0-9]{32}$/.test(r.id)),
   'WEEK15_COHORT_INVALID');
+ need(rows.every(row=>matchupThumbnail(row)!==null),'MATCHUP_PORTRAITS_INVALID');
  return rows;
 }
 export async function verifyHostedWeek9Media(env=process.env){
@@ -89,15 +91,26 @@ export async function verifyHostedWeek9Media(env=process.env){
        stage('quarterfinal-thumbnail');
        const card=picks.nth(idx);
        await card.scrollIntoViewIfNeeded();
-       const art=card.locator('img[data-reel-cover-art]');
-       need(await art.count()===1,'WEEK15_ARTWORK_NOT_RENDERED');
-       need(await art.evaluate(async (img,expected)=>{
-        try{await img.decode();}catch{return false;}
-        const rect=img.getBoundingClientRect(), cardRect=img.parentElement.getBoundingClientRect(), style=getComputedStyle(img);
-        return img.currentSrc===expected&&img.naturalWidth>=320&&img.naturalHeight>=320&&
-         rect.width>0&&rect.height>0&&rect.width>=cardRect.width-3&&rect.height>=cardRect.height-3&&
-         style.display!=='none'&&style.visibility==='visible'&&Number(style.opacity)>0;
-       },origin+'/reels-hls/'+row.id+'/poster.jpg'),'WEEK15_ARTWORK_NOT_RENDERED');
+       const expected=matchupThumbnail(row);
+       need(await card.locator('img[data-matchup-portrait]').count()===2,'MATCHUP_PAIR_NOT_RENDERED');
+       need(await card.evaluate(async (button,art)=>{
+        const portraits=Object.entries(art).map(([side,s])=>[button.querySelector('img[data-matchup-portrait="'+side+'"]'),s]);
+        const avatar=button.querySelector('img[data-matchup-avatar]');
+        const vs=button.querySelector('[data-matchup-vs]');
+        if(!avatar||vs?.textContent!=='VS'||portraits.some(([img])=>!img))return false;
+        try{await Promise.all([avatar,...portraits.map(([img])=>img)].map(img=>img.decode()));}catch{return false;}
+        const visible=el=>{
+         const b=el.getBoundingClientRect(),s=getComputedStyle(el);
+         return b.width>0&&b.height>0&&s.display!=='none'&&s.visibility==='visible'&&Number(s.opacity)>0;
+        };
+        const boxes=portraits.map(([img])=>img.parentElement.getBoundingClientRect());
+        const thumb=avatar.parentElement.getBoundingClientRect(), a=avatar.getBoundingClientRect();
+        return visible(avatar)&&avatar.naturalWidth>0&&a.width<thumb.width/2&&a.left>=thumb.left+thumb.width/2&&a.top<thumb.top+thumb.height/3&&visible(vs)&&
+         boxes[0].right<=boxes[1].left+2&&Math.abs(boxes[0].width-boxes[1].width)<=2&&
+         boxes.every(b=>b.width>=thumb.width*.4&&b.height>=thumb.height*.9)&&
+         portraits.every(([img,s])=>visible(img)&&visible(img.parentElement)&&img.currentSrc===s.src&&img.naturalWidth>=200&&img.naturalHeight>=200&&
+          img.dataset.teamId===String(s.teamId)&&img.dataset.player===s.player&&getComputedStyle(img).objectFit==='cover');
+       },expected),'MATCHUP_PAIR_NOT_RENDERED');
        stage('quarterfinals');
        await card.click();
        const player=page.getByRole('dialog').locator('video:not([aria-hidden="true"])');
