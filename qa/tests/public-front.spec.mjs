@@ -190,3 +190,22 @@ test('Fantasy presents real samples, signup and existing league access',async({p
   await expect(page.getByRole('status')).toHaveText('No information was saved.');
   expect(posts).toEqual([{action:'signup',email:'commissioner@example.com',website:''},{action:'answer',token:'a'.repeat(43),commissioner:true}]);
 });
+
+test('Fantasy correspondent names stay undecorated with a visible card focus state',async({page})=>{
+  await page.goto('/fantasy',{waitUntil:'domcontentloaded'});
+  const newsroom=page.getByRole('region',{name:'Meet the beat reporters'});
+  const names=newsroom.locator('li a strong');
+  await expect(names).toHaveCount(6);
+  for(const name of await names.all()) await expect(name).toHaveCSS('text-decoration-line','none');
+  const sabine=newsroom.getByRole('link',{name:/Sabine March/});
+  if(await page.evaluate(()=>matchMedia('(hover: hover)').matches)){
+    await sabine.hover();
+    await expect(sabine.locator('strong')).toHaveCSS('text-decoration-line','none');
+  }
+  // Set keyboard input modality without depending on the browser's link tabbing preference.
+  await page.keyboard.press('Tab');
+  await sabine.focus();
+  await expect(sabine).toBeFocused();
+  await expect(sabine).toHaveCSS('outline-style','solid');
+  await expect(sabine.locator('strong')).toHaveCSS('text-decoration-line','none');
+});
