@@ -3190,5 +3190,599 @@
       "packetSha256": "7c9626292bbffffdb4059fbdbe5e20c3accd800c439a4f5638ae173289ced657",
       "scope": "18 written recaps and league weekly sections; no new video publication"
     }
+  },
+  {
+    "edition": "loog",
+    "season": 2026,
+    "week": 11,
+    "teamIds": [
+      "5",
+      "11"
+    ],
+    "writer": "kells",
+    "headline": "Two feet, no points",
+    "body": "Last week Skatt won by 1.19. This week Parker Washington went up for a pass at the back of the end zone and the circumstances called for a much finer instrument. The officials ruled it incomplete. The NFL’s replay chief said both feet were in, but Washington didn’t have full control of the ball until he was out of bounds. Washington had eight catches for 103 yards without it, a good afternoon nobody is going to remember as eight catches for 103 yards.\n\nThe appealing thing about playing Washington and Trevor Lawrence together is that an end-zone catch can arrive twice. It did last week, when both put up more than thirty. On Sunday Lawrence’s only touchdown pass went to Brian Thomas Jr., who was not in New Team Name’s lineup. New Team Name got 19.3 from Washington and 14.04 from Lawrence. I can imagine wanting to take the eight catches as a compliment and go home. At 95.94 against Skatt’s 96.76, I’m afraid I’d be looking for the frame where the ball stopped moving, too.\n\nThere was also a much less delicate possibility. Dak Prescott threw four touchdowns and ran for another in Dallas. All five were indisputably touchdowns, and all five had the courtesy to occur on New Team Name’s bench. He finished with 39.3, a margin of error the starting lineup could have lent out to friends.\n\nSkatt is 7–4. The last two wins together came to 2.01 points. If I had owned either of those losses, I would by now have a very strong position on the wording of the catch rule.",
+    "kind": "recap",
+    "editorialVersion": "week11-loog-recaps-v1a-20261128",
+    "source": {
+      "capturedAt": "2026-11-26T13:04:46.647335Z",
+      "status": "FINAL",
+      "scores": [
+        {
+          "teamId": "11",
+          "points": 95.94
+        },
+        {
+          "teamId": "5",
+          "points": 96.76
+        }
+      ],
+      "winnerTeamId": "5"
+    },
+    "approval": {
+      "source": "Cody’s exact Week 11 written-only release approval: Sentinel_208aa891c0888191884cc54bde245318",
+      "scope": "18 Week 11 written recaps, staging then production; no video or spend"
+    }
+  },
+  {
+    "edition": "loog",
+    "season": 2026,
+    "week": 11,
+    "teamIds": [
+      "1",
+      "8"
+    ],
+    "writer": "sorrell",
+    "headline": "The defense gets to speak",
+    "body": "Chuba Hubbard went for 120 yards and two touchdowns against Baltimore. It was 32.7 for Shake ’N Baker, a reasonable follow-up to last week’s 37.9 by the standards of a profoundly unreasonable workplace. Bijan Robinson had a bye. Baker asked for one more Sunday from Hubbard and got it. Imagine my surprise at where the rest of this conversation needs to take place.\n\nThe Chosen Ones had four offensive starters above twenty-three, with Javonte Williams leading at 26.9. McCaffrey gave them 16.4 instead of last week’s 56.6, and their offense still beat Baker’s by 9.4. Travis Kelce’s 26.4 helped keep Baker in it. It is possible to give the skill players their full credit and still be obliged to call a meeting they have nothing to do with.\n\nBuffalo allowed nine to Miami and produced 13.5 fantasy points for Baker. The Vikings defense gave the Chosen Ones minus 1.5. The 49ers, facing those same Vikings, were on the Chosen Ones’ bench and scored 16.5. I am not giving anybody an award for knowing which defense to start on Tuesday. I am saying the alternative was already in the building.\n\nBaker won 147.86–143.26 and moved to 5–6. A week ago Hubbard had a bigger day and still went home with a loss. This time he gave them enough to let somebody else finish the job. I hope somebody bothered to tell the defense what an honor it was to be included.",
+    "kind": "recap",
+    "editorialVersion": "week11-loog-recaps-v1a-20261128",
+    "source": {
+      "capturedAt": "2026-11-26T13:04:46.647335Z",
+      "status": "FINAL",
+      "scores": [
+        {
+          "teamId": "8",
+          "points": 147.86
+        },
+        {
+          "teamId": "1",
+          "points": 143.26
+        }
+      ],
+      "winnerTeamId": "8"
+    },
+    "approval": {
+      "source": "Cody’s exact Week 11 written-only release approval: Sentinel_208aa891c0888191884cc54bde245318",
+      "scope": "18 Week 11 written recaps, staging then production; no video or spend"
+    }
+  },
+  {
+    "edition": "loog",
+    "season": 2026,
+    "week": 11,
+    "teamIds": [
+      "6",
+      "10"
+    ],
+    "writer": "gannon",
+    "headline": "The quarterback cannot explain the other fifty-five",
+    "body": "Denver blitzed Fernando Mendoza on more than two fifths of his dropbacks and sacked him five times. The Raiders lost by fourteen. That is one defensible way to evaluate the second start of Mendoza’s NFL career. Here is another: he threw three touchdowns and gave Pollard Greens 24.28 while Drake Maye and Jordan Love were on bye. Neither evaluation requires the other to be wrong.\n\nPollard won 144.73–71.70. The difference at quarterback was 17.78. Remove both quarterbacks and the margin is still 55.25. I mention this because there is a temptation to explain a win this large with the decision everyone had to discuss on Thursday. Pollard did need a quarterback. Pollard also needed somebody to replace weekly production from Jaxon Smith-Njigba and Drake London. Antonio Williams put up 24.2 out of the flex, and Chris Olave caught nine balls for 102 yards against Chicago. There is nothing procedural about those points.\n\nRoyrek did take Jordan Addison out of the lineup. The two flexes that actually played combined for six. Calvin Ridley’s 16.8 on the bench looks substantial until you put it back in the game in place of DK Metcalf’s 0.2. Royrek still loses by 56.43.\n\nThe preliminary lineups presented two problems involving availability. Both managers fielded ten starters. Only one had a lineup for which that solved very much.",
+    "kind": "recap",
+    "editorialVersion": "week11-loog-recaps-v1a-20261128",
+    "source": {
+      "capturedAt": "2026-11-26T13:04:46.647335Z",
+      "status": "FINAL",
+      "scores": [
+        {
+          "teamId": "10",
+          "points": 71.7
+        },
+        {
+          "teamId": "6",
+          "points": 144.73
+        }
+      ],
+      "winnerTeamId": "6"
+    },
+    "approval": {
+      "source": "Cody’s exact Week 11 written-only release approval: Sentinel_208aa891c0888191884cc54bde245318",
+      "scope": "18 Week 11 written recaps, staging then production; no video or spend"
+    }
+  },
+  {
+    "edition": "loog",
+    "season": 2026,
+    "week": 11,
+    "teamIds": [
+      "9",
+      "12"
+    ],
+    "writer": "pike",
+    "headline": "A good Thursday, unfortunately",
+    "body": "The Texans gave Kraft everything you would want to get out of a Thursday investment. Nico Collins caught a 43-yard touchdown. Houston’s defense scored 21 in LOOG, and Ka’imi Fairbairn kicked in another seven. Kraft got 46.8 from the game. CeeDeep got 7.2 from Tank Dell. If you had been told only that, you might have thought the rest of the weekend would require less capital.\n\nI’d examine what Kraft had left to collect. Jonah Coleman put up 41.3, more than anyone in the matchup, and Joe Burrow added 21.1. Count those two with the Texans contingent and five starters supplied 109.2. The other five contributed 26.6. A genuinely successful opening position still left Kraft depending on an extraordinary return from a running back just to get to 135.8.\n\nCeeDeep found production in the places you’re allowed to overlook only when they’re doing their job. Tyler Bass made field goals from 43 and 54 yards in the first quarter against Miami and two more in the fourth. He and the Denver defense combined for 33.5, slightly more than CeeDee Lamb’s 33.2. Justice Hill put up 17.2. Nobody in that group had to be Jonah Coleman.\n\nCeeDeep won 168.31–135.80. If Kraft could buy exactly that Thursday again, I’d tell them to do it. I would also ask what they plan to do with the rest of the money.",
+    "kind": "recap",
+    "editorialVersion": "week11-loog-recaps-v1a-20261128",
+    "source": {
+      "capturedAt": "2026-11-26T13:04:46.647335Z",
+      "status": "FINAL",
+      "scores": [
+        {
+          "teamId": "12",
+          "points": 168.31
+        },
+        {
+          "teamId": "9",
+          "points": 135.8
+        }
+      ],
+      "winnerTeamId": "12"
+    },
+    "approval": {
+      "source": "Cody’s exact Week 11 written-only release approval: Sentinel_208aa891c0888191884cc54bde245318",
+      "scope": "18 Week 11 written recaps, staging then production; no video or spend"
+    }
+  },
+  {
+    "edition": "loog",
+    "season": 2026,
+    "week": 11,
+    "teamIds": [
+      "2",
+      "3"
+    ],
+    "writer": "crane",
+    "headline": "The rescue equipment works",
+    "body": "Cam Little kicked for twelve points this week. That’s perfectly good work. It was good work last week, too, when he and the Rams defense gave All Ugly 41.5 and got the team out of a loss to Route 22. The trouble with escaping through a window is that you start to include the window in your plans for the building.\n\nThis week the Rams were off. All Ugly got seven from the Lions defense beside Little’s twelve and lost 137.80–105.64. Give the two specialist jobs the whole 41.5 again and All Ugly still loses. I take some comfort in that. There’s no need to check whether a larger ladder would have reached.\n\nJahmyr Gibbs scored twice in the fourth quarter against Tampa Bay, once from a yard out and once from four. That’s five yards of scoring runs, which is a narrow stretch of turf on which to make somebody else’s Sunday look like a structural problem. In the fantasy game, Gibbs and Breece Hall gave Danir 53.1. Malik Nabers added 19.5. All Ugly got no individual score as high as sixteen.\n\nJared Goff had 23.86 on All Ugly’s bench. Give him Caleb Williams’s place and make the other generous adjustment to the specialists, and the team still falls 1.54 short. At some point you have to let Cam Little get back to being a guy who kicks. He was rather good at it again.",
+    "kind": "recap",
+    "editorialVersion": "week11-loog-recaps-v1a-20261128",
+    "source": {
+      "capturedAt": "2026-11-26T13:04:46.647335Z",
+      "status": "FINAL",
+      "scores": [
+        {
+          "teamId": "2",
+          "points": 137.8
+        },
+        {
+          "teamId": "3",
+          "points": 105.64
+        }
+      ],
+      "winnerTeamId": "2"
+    },
+    "approval": {
+      "source": "Cody’s exact Week 11 written-only release approval: Sentinel_208aa891c0888191884cc54bde245318",
+      "scope": "18 Week 11 written recaps, staging then production; no video or spend"
+    }
+  },
+  {
+    "edition": "loog",
+    "season": 2026,
+    "week": 11,
+    "teamIds": [
+      "4",
+      "7"
+    ],
+    "writer": "march",
+    "headline": "After the first arrival",
+    "body": "Jonathan Taylor played Thursday. He gave Hopkins 6.8, and for a time the league leader had that small sum entirely to himself. It was not particularly useful. There is a difference between being the first person in a room and the person the room has been arranged for.\n\nTyler Shough started for Route with Matthew Stafford on bye. Chicago sacked him six times, one of them for a safety, and his fantasy return was 13.58. Patrick Mahomes produced 27.96 for Hopkins. If the week had actually been about the accommodations Route was forced to make at quarterback, Hopkins would have been entitled to a pleasant Sunday.\n\nInstead, James Cook, Ashton Jeanty and Emmett Johnson supplied 82. Jeanty caught a 68-yard touchdown in Denver. Johnson, who gave Route 41.3 in a loss the previous week, gave them 30.6 this time and was not even their highest scorer. The difference in his circumstances was not that he had finally outdone himself. It was that he had company.\n\nRoute won 168.93–124.76, the biggest score in the league, and moved to 6–5. Hopkins remains first at 8–3. Nobody has taken his place. It was nevertheless an unusually good evening to spend with people who saw no need to wait for him to offer them one.",
+    "kind": "recap",
+    "editorialVersion": "week11-loog-recaps-v1a-20261128",
+    "source": {
+      "capturedAt": "2026-11-26T13:04:46.647335Z",
+      "status": "FINAL",
+      "scores": [
+        {
+          "teamId": "7",
+          "points": 124.76
+        },
+        {
+          "teamId": "4",
+          "points": 168.93
+        }
+      ],
+      "winnerTeamId": "4"
+    },
+    "approval": {
+      "source": "Cody’s exact Week 11 written-only release approval: Sentinel_208aa891c0888191884cc54bde245318",
+      "scope": "18 Week 11 written recaps, staging then production; no video or spend"
+    }
+  },
+  {
+    "edition": "sunday-crew",
+    "season": 2026,
+    "week": 11,
+    "teamIds": [
+      "1",
+      "12"
+    ],
+    "writer": "march",
+    "headline": "The guest who made the room",
+    "body": "The Bears did come. They brought 18.5 points, which was rather more than could reasonably have been asked of the guest I was worried Runit might forget to invite. Leave the place empty and RBs are Overrated still wins by 20.70. A week of anticipating awkwardness over the seating arrangement and, in the end, everyone could have sat wherever they liked.\n\nWhat made the evening comfortable was the part of the team Runit insists on introducing with a disclaimer. Chuba Hubbard, Tony Pollard and Bucky Irving supplied 58.5 between the two running-back places and the flex. Sandy got 18.6 from the corresponding spots. The difference there was 39.9, seven tenths larger than the whole margin. George Pickens brought a further 22.3; Brock Bowers’s zero was an absence nobody was obliged to remark upon.\n\nIt was not that the receivers who scored 103.1 for Sandy a week ago had become indistinguishable. Parker Washington provided 16.3, and Jared Goff actually outscored Josh Allen. There just wasn't another part of the lineup that could carry the afternoon once ZAYWATCH's receivers stopped doing the work of several departments. The two clubs combined for 358.80 against different opponents last week. This time one of them did the better part of the entertaining.\n\nRunit leads the league at 8–3 after a 134.46–95.26 win. I suppose the Bears were under no obligation to arrive with a gift. It’s nice that they did.",
+    "kind": "recap",
+    "editorialVersion": "week11-sunday-crew-recaps-v1-20261124",
+    "source": {
+      "capturedAt": "2026-11-24T09:01:12.196Z",
+      "status": "FINAL",
+      "scores": [
+        {
+          "teamId": "1",
+          "points": 95.26
+        },
+        {
+          "teamId": "12",
+          "points": 134.46
+        }
+      ],
+      "winnerTeamId": "12"
+    },
+    "approval": {
+      "source": "Cody’s exact Week 11 written-only release approval: Sentinel_208aa891c0888191884cc54bde245318",
+      "scope": "18 Week 11 written recaps, staging then production; no video or spend"
+    }
+  },
+  {
+    "edition": "sunday-crew",
+    "season": 2026,
+    "week": 11,
+    "teamIds": [
+      "2",
+      "9"
+    ],
+    "writer": "crane",
+    "headline": "The chairs were still empty",
+    "body": "I was worried about an empty chair. A Stroke of Bad Luck finished with two. Rachaad White and Kenneth Walker III occupied both running-back slots without scoring a point between them. David Montgomery was on the bench with 15.9. There is a version of this document where I put those three facts in a pile and explain a defeat. Andrew went ahead and won the damn thing.\n\nC.J. Stroud provided 23.46. That was only 1.26 more than Brock Purdy supplied for Drew, so the man I’d warned not to ask for a double shift wasn’t actually the one doing the overtime. Justin Jefferson, Chris Olave and Khalil Shakir together scored 41.7. The three receivers across from them scored 3.5. The distance between those two groups was wider than anything Jahmyr Gibbs could make up by going for 25.8 himself.\n\nDrew had Brian Thomas Jr.’s 8.3 sitting behind those three receiver spots. Thomas in for even the highest scorer of the three would have added 5.5, more than enough in a 2.86-point loss. This is useful as a description of how fragile Andrew's win was. It is considerably less useful as evidence that Drew ought to have known exactly where the floor would fall out.\n\nThe score was 104.16–101.30, and both teams are 5–6. I’d come to make sure Stroud wasn’t being held responsible for everybody who failed to show up. I left looking for the receivers who’d been there the whole time.",
+    "kind": "recap",
+    "editorialVersion": "week11-sunday-crew-recaps-v1-20261124",
+    "source": {
+      "capturedAt": "2026-11-24T09:01:12.196Z",
+      "status": "FINAL",
+      "scores": [
+        {
+          "teamId": "2",
+          "points": 104.16
+        },
+        {
+          "teamId": "9",
+          "points": 101.3
+        }
+      ],
+      "winnerTeamId": "2"
+    },
+    "approval": {
+      "source": "Cody’s exact Week 11 written-only release approval: Sentinel_208aa891c0888191884cc54bde245318",
+      "scope": "18 Week 11 written recaps, staging then production; no video or spend"
+    }
+  },
+  {
+    "edition": "sunday-crew",
+    "season": 2026,
+    "week": 11,
+    "teamIds": [
+      "3",
+      "11"
+    ],
+    "writer": "sorrell",
+    "headline": "The second fifty-five",
+    "body": "Dak Prescott and DJ Moore scored exactly 55 points for Patrick. They had scored nearly 55 the week before, too. Last time that left everybody else with less than 40. It is possible for a man to throw four touchdowns, run for another, and come out of the building having learned nothing about whether the people he works with are any good. This time there was something to look at besides Dak.\n\nSaquon Barkley had been on the bench when we looked on Thursday. He started and scored 13.5. Jakobi Meyers and Devaughn Vele contributed 21.6 together. Tyler Warren supplied 2.7. We did not get the big announcement from Indianapolis. We got 60.5 from the rest of the lineup, which seems more useful than having to infer a general revival from the first game on the schedule.\n\nGreg got 22.6 from Javonte Williams. Kirk Cousins and the three starting receivers didn’t get to 26 between them. Ladd McConkey had 18.2 on the bench. Put him in for Emeka Egbuka, and Tolbert’s Cookies gains 15.4 and still loses by 18. That is a mistake you can point to afterward without making it responsible for the entire afternoon. Greg still has two games on Patrick in the standings.\n\nRhamondre took it 115.50–82.10. I don’t have to announce a new era every time the guys who aren’t on the poster score. I would like to see them do it again.",
+    "kind": "recap",
+    "editorialVersion": "week11-sunday-crew-recaps-v1-20261124",
+    "source": {
+      "capturedAt": "2026-11-24T09:01:12.196Z",
+      "status": "FINAL",
+      "scores": [
+        {
+          "teamId": "3",
+          "points": 115.5
+        },
+        {
+          "teamId": "11",
+          "points": 82.1
+        }
+      ],
+      "winnerTeamId": "3"
+    },
+    "approval": {
+      "source": "Cody’s exact Week 11 written-only release approval: Sentinel_208aa891c0888191884cc54bde245318",
+      "scope": "18 Week 11 written recaps, staging then production; no video or spend"
+    }
+  },
+  {
+    "edition": "sunday-crew",
+    "season": 2026,
+    "week": 11,
+    "teamIds": [
+      "4",
+      "8"
+    ],
+    "writer": "gannon",
+    "headline": "The two sides of Mexico City",
+    "body": "Mike Evans caught a four-yard touchdown one-handed in Mexico City. Deebo Samuel was on the same side of that game, but not the same side of this one. Evans gave Poon 21.9 and Samuel gave Paul 6.2. San Francisco can put both performances in the win column. Sunday Crew has to decide whether there was another 0.78 somewhere else.\n\nThere was. Cam Ward outscored Trevor Lawrence by 9.48, Travis Kelce outscored Chig Okonkwo by 13.8, and Houston’s defense outscored the Jets by 11.1. Poon had the better backs by 17.4 before counting Aaron Jones in the flex. The receiver result didn't undo those three other differences, even with Evans's considerable contribution. Croatian won 122.62–121.84.\n\nI’d asked what this team could offer beyond James Cook and Samuel. They provided close to 60 percent of Paul’s Week 10 score. Here they provided 22.4 of 122.62, a little over 18 percent. Ward was starting with Drake Maye off. He didn’t have to supply enough to make that comparison disappear on his own; he just had to win the one he was actually in. Kelce and the Texans did the same.\n\nPoon scored 18.76 more than he did in last week’s loss and lost again. I wouldn’t put the two losses in the same category, unless the category is simply games somebody else won. This week 121.84 would have beaten eight of the other ten teams. That isn't a small distinction just because Yahoo writes the same letter beside both scores.",
+    "kind": "recap",
+    "editorialVersion": "week11-sunday-crew-recaps-v1-20261124",
+    "source": {
+      "capturedAt": "2026-11-24T09:01:12.196Z",
+      "status": "FINAL",
+      "scores": [
+        {
+          "teamId": "4",
+          "points": 122.62
+        },
+        {
+          "teamId": "8",
+          "points": 121.84
+        }
+      ],
+      "winnerTeamId": "4"
+    },
+    "approval": {
+      "source": "Cody’s exact Week 11 written-only release approval: Sentinel_208aa891c0888191884cc54bde245318",
+      "scope": "18 Week 11 written recaps, staging then production; no video or spend"
+    }
+  },
+  {
+    "edition": "sunday-crew",
+    "season": 2026,
+    "week": 11,
+    "teamIds": [
+      "5",
+      "6"
+    ],
+    "writer": "kells",
+    "headline": "Everyone sat where they were supposed to",
+    "body": "Isaiah Likely moved to tight end. Tucker Kraft sat out the bye. The Chargers took Seattle’s place for Ravi. I am pleased to report that both parties consulted a calendar, which was about as much trouble as I’d hoped anybody would have to take over the seating chart. Likely scored four; the Chargers scored 1.1. Nobody from the events staff needs to be called back to explain what happened next.\n\nCeeDee Lamb and Jameson Williams together provided 46 points for ALLENtown. They could have stopped there, and they would still have scored more than Matt’s three receivers and his tight end combined. It was a particularly bad afternoon to be trying to solve Forte inch Ditka position by position. Each solution was as handsome as a new place card and had about the same effect on the proceedings.\n\nThere is another thing sitting where you’d expect it: the large score from one of Matt’s other quarterbacks. Patrick Mahomes put up 24.96 on the bench. Caleb Williams started and scored 15.34. I know where this conversation goes because last week we had Patrick Mahomes on the bench with 37.42, and Matt won. Here, even the good version of that decision leaves him 7.84 short. It’s a fine grievance. It just isn't a satisfactory explanation.\n\nALLENtown won 111.50–94.04 and moved to 7–4. I don’t think we need to rearrange the furniture any further. The two men in the middle are doing something.",
+    "kind": "recap",
+    "editorialVersion": "week11-sunday-crew-recaps-v1-20261124",
+    "source": {
+      "capturedAt": "2026-11-24T09:01:12.196Z",
+      "status": "FINAL",
+      "scores": [
+        {
+          "teamId": "5",
+          "points": 94.04
+        },
+        {
+          "teamId": "6",
+          "points": 111.5
+        }
+      ],
+      "winnerTeamId": "6"
+    },
+    "approval": {
+      "source": "Cody’s exact Week 11 written-only release approval: Sentinel_208aa891c0888191884cc54bde245318",
+      "scope": "18 Week 11 written recaps, staging then production; no video or spend"
+    }
+  },
+  {
+    "edition": "sunday-crew",
+    "season": 2026,
+    "week": 11,
+    "teamIds": [
+      "7",
+      "10"
+    ],
+    "writer": "pike",
+    "headline": "The position wasn't really overnight",
+    "body": "J Bird got 26 points from Joe Burrow and Chase Brown on Monday night. That sounds like a respectable return on two starters until you remember there was a quarterback on the other side of the same football game. Jayden Daniels scored 17.06 for CHANE GANG. I’d spent Thursday considering what Joe could make up by holding those two spots overnight. The actual gain over Daniels was 8.94. His opponent had a position in the same game.\n\nJonah Coleman scored 34.9 from Cody’s flex and Emmett Johnson added 24.3. That is 59.2 without Jaxon Smith-Njigba, whose 36.1 on a losing team last week was the output that looked hardest to replace. Most of the value at the top of this scorecard came from two other names. Cody didn’t have to extract a Smith-Njigba performance from the receivers in his place. Tet McMillan and Carnell Tate each scored in the teens, which was quite enough.\n\nJoe’s 17 points from Tyler Bass were more than he got from any of his non-quarterback starters. That was real scoring, not a consolation, but it made me look for what the rest of his lineup had done to require so much of it. His kicker and defense together scored 9.9 more than Cody’s. It’s a real advantage and in no way an answer to Coleman and Johnson.\n\nCHANE GANG won 136.86–105.50. They’re both 4–7 now. For all the time we spent looking at the Monday exposure, the thing worth retaining is who Cody could start when his biggest receiver was unavailable.",
+    "kind": "recap",
+    "editorialVersion": "week11-sunday-crew-recaps-v1-20261124",
+    "source": {
+      "capturedAt": "2026-11-24T09:01:12.196Z",
+      "status": "FINAL",
+      "scores": [
+        {
+          "teamId": "7",
+          "points": 105.5
+        },
+        {
+          "teamId": "10",
+          "points": 136.86
+        }
+      ],
+      "winnerTeamId": "10"
+    },
+    "approval": {
+      "source": "Cody’s exact Week 11 written-only release approval: Sentinel_208aa891c0888191884cc54bde245318",
+      "scope": "18 Week 11 written recaps, staging then production; no video or spend"
+    }
+  },
+  {
+    "edition": "doge",
+    "season": 2026,
+    "week": 11,
+    "teamIds": [
+      "1",
+      "10"
+    ],
+    "writer": "crane",
+    "headline": "The audition stayed open",
+    "body": "The quarterback audition for De’Coldest Hassan drew no successful applicant. I checked again after the scores were final, on the theory that there must be a name by now. There was no name. There wasn't one at defense, either. The only thing the two vacancies got wrong was their estimate of how much attention I would pay to them. Moe won 119.60–86.94.\n\nThere are three separate games inside that number. CeeDee Lamb caught eleven balls against Tennessee. Travis Kelce scored twice against Arizona. Mike Evans caught a touchdown in Mexico City. Those three accounted for 67 points in DOGE4; Lamb was the highest scorer of the three on a Dallas offense that opened with six straight touchdown drives. I had expected to spend Sunday accounting for a missing worker. There was a great deal of work going on.\n\nCody had all ten positions filled. His quarterback did perfectly respectable work: Caleb Williams scored 16.34, a shade more than Tet McMillan's 16.10. Nothing on the eligible bench comes close to making this a blown lineup decision. What the two teams did with their receivers and tight ends did far more for the result than anything either could have done with a quarterback.\n\nThe standings have both teams at 4–7. I spent Thursday looking at the one thing Moe could not produce with the roster he had. The league table has a different deficiency to explain: he has now scored 135.08 more points than Cody and has exactly the same number of wins. At least this week, the quarterback vacancy wasn't the part that needed explaining.",
+    "kind": "recap",
+    "editorialVersion": "week11-doge-recaps-v1-20261124",
+    "source": {
+      "capturedAt": "2026-11-24T09:01:12.196Z",
+      "status": "FINAL",
+      "scores": [
+        {
+          "teamId": "1",
+          "points": 86.94
+        },
+        {
+          "teamId": "10",
+          "points": 119.6
+        }
+      ],
+      "winnerTeamId": "10"
+    },
+    "approval": {
+      "source": "Cody’s exact Week 11 written-only release approval: Sentinel_208aa891c0888191884cc54bde245318",
+      "scope": "18 Week 11 written recaps, staging then production; no video or spend"
+    }
+  },
+  {
+    "edition": "doge",
+    "season": 2026,
+    "week": 11,
+    "teamIds": [
+      "2",
+      "8"
+    ],
+    "writer": "pike",
+    "headline": "Thursday earned its keep",
+    "body": "If you were T. Ocellus on Thursday, you needed the Texans to run out of reasons to keep handing David Montgomery the ball. You also needed one or two reasons for Indianapolis to keep handing it to Jonathan Taylor. Houston won 26–3. Montgomery ran for 124 yards; Taylor got 21 on eleven carries. That left C.J. Stroud with enough to do to throw three touchdowns. Sometimes the outcomes you thought you had bought separately turn out to be delivered in the same box.\n\nStroud and Montgomery earned Gimothy Blossoms 38.36 points against Taylor’s 4.70. The 33.66-point difference was more than four times the final margin. Take those three players off the ledger and T. Ocellus outscored Gimothy by 25.90. This isn't a neutral replay of the game with everyone replaced; it shows where Gimothy received the points it had to spend. By the time the other games were done, it had spent most of them.\n\nJoe Burrow and DJ Moore supplied exactly 40 points for Ocellus. That's real work on a roster that reached 94.00. Gimothy carried a zero from Courtland Sutton and got 4.20 from Jordan Mason; the team still reached 101.76. Its margin came with enough imperfections to be useful as a lesson: a combination of players can make a good bet feel broad when it really depends on one team controlling one football game.\n\nBoth teams entered 4–6. Gimothy now sits sixth at 5–6; Ocellus is 4–7. Houston didn't need to be the best team in football for the bet to pay. It just had to make Indianapolis spend Thursday trying to get its own ball back.",
+    "kind": "recap",
+    "editorialVersion": "week11-doge-recaps-v1-20261124",
+    "source": {
+      "capturedAt": "2026-11-24T09:01:12.196Z",
+      "status": "FINAL",
+      "scores": [
+        {
+          "teamId": "2",
+          "points": 101.76
+        },
+        {
+          "teamId": "8",
+          "points": 94
+        }
+      ],
+      "winnerTeamId": "2"
+    },
+    "approval": {
+      "source": "Cody’s exact Week 11 written-only release approval: Sentinel_208aa891c0888191884cc54bde245318",
+      "scope": "18 Week 11 written recaps, staging then production; no video or spend"
+    }
+  },
+  {
+    "edition": "doge",
+    "season": 2026,
+    "week": 11,
+    "teamIds": [
+      "3",
+      "5"
+    ],
+    "writer": "sorrell",
+    "headline": "Mahomes did enough in Arizona",
+    "body": "Patrick Mahomes gave Jerruh’s World three touchdowns and 324 passing yards against Arizona. He didn't throw an interception. Kansas City won 34–7. If you would like to ask him for a fourth touchdown because Jerruh lost a fantasy game by 3.80, please at least state the request out loud first. The man gave you exactly the kind of Sunday the Arizona matchup was supposed to offer.\n\nJerruh beat Josh Allen 24.96–14.16 at quarterback. Tyler Bass and the Kansas City defense contributed another 24 combined; the Bears got six from their kicker and defense. Those are real advantages. RFK Jr’s Bears came to the scoring column with zeros at two starting positions, which ordinarily leaves the opponent with a fairly modest list of things still required of him. Two wide receivers, for example, might give him more than 2.40.\n\nThat's what Ryan Flournoy and Makai Lemon produced in Jerruh’s two designated receiver slots. Jameson Williams scored 19.30 for the Bears and Jakobi Meyers gave them another 10.50. Williams's actual touchdown went 57 yards. It took one play to establish the scale of the disagreement. This is the second week in a row that a perfectly good Mahomes line belongs to a losing score, and this one came with a legible place to look for the rest of the argument.\n\nThe Bears won 85.16–81.36. They're 5–6, and Jerruh's 4–7. There is a perfectly good case for asking where the other points went. Jerruh can make it without stopping Patrick Mahomes for an interview.",
+    "kind": "recap",
+    "editorialVersion": "week11-doge-recaps-v1-20261124",
+    "source": {
+      "capturedAt": "2026-11-24T09:01:12.196Z",
+      "status": "FINAL",
+      "scores": [
+        {
+          "teamId": "3",
+          "points": 85.16
+        },
+        {
+          "teamId": "5",
+          "points": 81.36
+        }
+      ],
+      "winnerTeamId": "3"
+    },
+    "approval": {
+      "source": "Cody’s exact Week 11 written-only release approval: Sentinel_208aa891c0888191884cc54bde245318",
+      "scope": "18 Week 11 written recaps, staging then production; no video or spend"
+    }
+  },
+  {
+    "edition": "doge",
+    "season": 2026,
+    "week": 11,
+    "teamIds": [
+      "4",
+      "7"
+    ],
+    "writer": "march",
+    "headline": "The guests covered the evening",
+    "body": "On Thursday, Tranimal had Kyren Williams and Josh Jacobs listed for a visit neither was going to make. The Rams and Packers had the week off. Given the absence of Jaxon Smith-Njigba on the other side, it looked for a moment as if both parties might concede an evening of reduced expectations. The final lineup showed how differently two households can receive the same notice.\n\nTranimal played Jahmyr Gibbs and Bucky Irving at running back. Gibbs scored twice in the fourth quarter against Tampa Bay and finished with 25.80 fantasy points. Irving provided another 17.50 in the same game, so Tranimal could make use of both backfields without requiring either of them to have a quiet afternoon. The two had 43.30 between them. Dak Prescott, already quite occupied with a 51-point Dallas afternoon, contributed 35.90 more. El Niño scored 81.12; those three scored 79.20.\n\nEl Niño was already used to having its good scoring nights meet someone else's. It entered the week second in season points and first in points faced. There's an unfortunately close resemblance between that problem and the actual treatment of the Seattle bye here. The Houston defense did its bit with 15. The rest included 12.40 from Zay Flowers and 14.22 from J.J. McCarthy; nowhere in it was the sort of evening that let El Niño afford the other team's arrangements.\n\nTranimal won 137.40–81.12 to reach 9–2. El Niño is 3–8 and still fourth in season points. The absences were real on both sides. Tranimal put the two missing backs on the bench, where their names looked impressively reassuring and neither was needed.",
+    "kind": "recap",
+    "editorialVersion": "week11-doge-recaps-v1-20261124",
+    "source": {
+      "capturedAt": "2026-11-24T09:01:12.196Z",
+      "status": "FINAL",
+      "scores": [
+        {
+          "teamId": "4",
+          "points": 81.12
+        },
+        {
+          "teamId": "7",
+          "points": 137.4
+        }
+      ],
+      "winnerTeamId": "7"
+    },
+    "approval": {
+      "source": "Cody’s exact Week 11 written-only release approval: Sentinel_208aa891c0888191884cc54bde245318",
+      "scope": "18 Week 11 written recaps, staging then production; no video or spend"
+    }
+  },
+  {
+    "edition": "doge",
+    "season": 2026,
+    "week": 11,
+    "teamIds": [
+      "6",
+      "9"
+    ],
+    "writer": "gannon",
+    "headline": "Denver had another answer",
+    "body": "The cases for James Cook and Christian McCaffrey were easy to present before the game. Cook had the sustained workload; McCaffrey had just delivered 50.30 on two exceptionally long touchdown catches. One of my questions was what would happen when neither team could count on another such play. Cook scored 16.20 and McCaffrey scored 13.20. That accounted for three points of a 30.06-point win.\n\nThe largest answer came from Denver. Jonah Coleman carried 24 times for 111 yards and scored three rushing touchdowns against the Raiders. His 34.90 for Extremely Tight Ends was an unusual result. His 24 carries were also 24 chances to accumulate one. The first touchdown came on a one-yard run; for all the work we did last week discussing whether a sixty-five-yard catch is repeatable, Denver could make its rookie useful without needing him to travel the length of a small airport.\n\nMcConkey Kong had substantial football from two places we weren't staring at on Thursday: Emmett Johnson put up 24.30 and George Pickens put up 20.30. It got a single point from its defense where Extremely Tight Ends got 15. If you remove all of Coleman's points and make no substitution, Extremely Tight Ends still has 97.24, 4.84 points shy. Antonio Williams's 18.70 sat on the winner's bench. Coleman was the loudest reason it won; the rest of the lineup had already given him a manageable job.\n\nExtremely Tight Ends won 132.14–102.08 and reached 7–4. McConkey Kong fell to 5–6. The comparison worth taking forward is which teams kept giving their backs useful work. I'm much less interested in asking any of them to score three touchdowns next Sunday.",
+    "kind": "recap",
+    "editorialVersion": "week11-doge-recaps-v1-20261124",
+    "source": {
+      "capturedAt": "2026-11-24T09:01:12.196Z",
+      "status": "FINAL",
+      "scores": [
+        {
+          "teamId": "6",
+          "points": 102.08
+        },
+        {
+          "teamId": "9",
+          "points": 132.14
+        }
+      ],
+      "winnerTeamId": "9"
+    },
+    "approval": {
+      "source": "Cody’s exact Week 11 written-only release approval: Sentinel_208aa891c0888191884cc54bde245318",
+      "scope": "18 Week 11 written recaps, staging then production; no video or spend"
+    }
+  },
+  {
+    "edition": "doge",
+    "season": 2026,
+    "week": 11,
+    "teamIds": [
+      "11",
+      "12"
+    ],
+    "writer": "kells",
+    "headline": "Detroit can have its ball back",
+    "body": "On Thursday, I gave the most interesting job in this matchup to an imaginary Detroit defender. Ordway and Son would want him to return a pick all the way; Nix in 5 would want him down somewhere useful for Amon-Ra St. Brown. Detroit beat Tampa Bay. St. Brown caught a touchdown and scored 12.20. The Lions defense scored four. Here I should probably introduce another Ordway starter, Detroit’s actual tight end Sam LaPorta, who earned 9.70 while I was busy assigning duties to a hypothetical defensive back.\n\nOrdway's two Detroit entries therefore edged St. Brown by a point and a half. Ordway won the whole game by 1.66, 122.86–121.20. I could take a bow on the basis of that decimal, except there was a rather better example of the conflict elsewhere. In Denver, Ashton Jeanty caught a 68-yard touchdown for the Raiders against the team quarterbacked by Bo Nix. There was a perfectly good chance to disagree about the football without even changing channels.\n\nJeanty put up 29.40 for Ordway and Chuba Hubbard supplied 28.00. Nix in 5 got 12.50 from Nix, while Geno Smith's 19.44 stayed on the bench. Change just that slot with the rest of Sunday held in place and the result reverses. No one gets to pick a quarterback on Tuesday, an administrative courtesy to anyone called Nix in 5.\n\nOrdway is 10–1 after eight straight wins. Nix in 5 is 6–5 after its five-game streak ended. I'd still watch Detroit with both of them. Next time I'd ask whose quarterback is on beforehand.",
+    "kind": "recap",
+    "editorialVersion": "week11-doge-recaps-v1-20261124",
+    "source": {
+      "capturedAt": "2026-11-24T09:01:12.196Z",
+      "status": "FINAL",
+      "scores": [
+        {
+          "teamId": "11",
+          "points": 122.86
+        },
+        {
+          "teamId": "12",
+          "points": 121.2
+        }
+      ],
+      "winnerTeamId": "11"
+    },
+    "approval": {
+      "source": "Cody’s exact Week 11 written-only release approval: Sentinel_208aa891c0888191884cc54bde245318",
+      "scope": "18 Week 11 written recaps, staging then production; no video or spend"
+    }
   }
 ]

@@ -28,5 +28,13 @@ test('Week10 matchup selection cannot leak another league, week, or pair',()=>{
 });
 test('archival shelves retained and approved written recap bytes unchanged',()=>{
  const archive=fs.readFileSync('lib/watch-library.js','utf8');for(const s of ['week10RecapRows(edition)','week10PreviewRows(edition)','week9PreviewRows(edition)','week8RecapRows(edition)','week8PreviewRows(edition)'])assert.ok(archive.includes(s));
- assert.equal(createHash('sha256').update(fs.readFileSync('data/matchup-recaps.json')).digest('hex'),'ac0ce5687f3965faa68945892b41283acae895b8b670e08d0ed916164176ef29');
+ const raw=fs.readFileSync('data/matchup-recaps.json','utf8');
+ const registry=JSON.parse(raw);
+ const archived=registry.filter(row=>Number(row.week)<=10);
+ assert.equal(archived.length,90);
+ const locked=JSON.stringify(archived,null,2)+'\n';
+ assert.equal(createHash('sha256').update(locked).digest('hex'),'ac0ce5687f3965faa68945892b41283acae895b8b670e08d0ed916164176ef29');
+ // Protect the original serialized prefix as well, without freezing later weeks.
+ assert.ok(raw.startsWith(locked.slice(0,-3)+(registry.length===archived.length?'\n]\n':',\n')));
+ assert.ok(registry.slice(archived.length).every(row=>Number.isInteger(row.week)&&row.week>10));
 });
